@@ -1,0 +1,5 @@
+InterPro Database Terms of Use Notification
+Date: 2026-12-04
+Please review the InterPro and EMBL-EBI terms of use at:
+  - https://www.ebi.ac.uk/interpro/
+  - https://www.ebi.ac.uk/about/terms-of-use/

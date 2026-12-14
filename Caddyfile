@@ -1,0 +1,7 @@
+# Caddyfile for deploying RustAtlas on a VPS (e.g. Hetzner / University Linux server)
+# Replace wheatrustatlas.org with your own domain, then run: caddy run --config Caddyfile
+
+wheatrustatlas.org, www.wheatrustatlas.org {
+    encode gzip zstd
+    reverse_proxy 127.0.0.1:8765
+}

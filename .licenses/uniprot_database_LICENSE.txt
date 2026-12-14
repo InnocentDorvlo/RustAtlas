@@ -1,0 +1,5 @@
+UniProt Database License & API Terms Notification
+Date: 2026-12-04
+Please review the UniProt license and API query guidelines at:
+  - https://www.uniprot.org/help/license
+  - https://www.uniprot.org/help/api_queries
