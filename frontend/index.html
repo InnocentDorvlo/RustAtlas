@@ -1529,36 +1529,114 @@
         <!-- Resources: Phenotyping Scales & Stock Centers -->
         <div id="resources-protocols" class="sub-panel hidden">
           <div class="grid-2">
+            <!-- Stakman 0-4 Card -->
             <div class="card">
-              <h3 class="card-title mb-1">Stakman 0–4 Seedling Infection Type (IT) Scale (Stem &amp; Leaf Rust)</h3>
+              <div class="flex-between mb-1">
+                <h3 class="card-title" style="margin:0;">Stakman 0–4 Seedling Infection Type (IT) Scale (Stem &amp; Leaf Rust)</h3>
+                <button class="btn btn-outline btn-xs" onclick="copyScaleBibtex()">Copy Scale BibTeX</button>
+              </div>
+              <p class="xs muted mb-2">Standard greenhouse seedling scoring (10–14 days post-inoculation) for <span class="italic">Puccinia graminis</span> f. sp. <span class="italic">tritici</span> (stem rust) and <span class="italic">P. triticina</span> (leaf rust). Click any phenotype plate to inspect pustule morphology at full resolution.</p>
+
+              <!-- Real Leaf Rust Phenotype Plate (CC BY 4.0) -->
+              <div class="phenotype-plate-box">
+                <div class="phenotype-plate-imgwrap" onclick="openPhenotypeLightbox('assets/phenotypes/leaf_rust_scale_ccby.jpg', 'Cereal Leaf Rust Seedling Infection Type Gradient (0–9 Linearized / Stakman 0–4 Equivalent)', 'Real cereal leaf rust (Puccinia recondita) seedling infection phenotype scale (0 = immune, 1–2 = flecks/necrosis [Stakman ;], 3 = minute uredinia [Stakman 1], 4 = small uredinia in green islands [Stakman 2], 5–6 = medium uredinia + chlorosis [Stakman 3-/3], 7–9 = large coalescing uredinia without chlorosis [Stakman 3+/4]). Source: Vendelbo, Mahmood, Steuernagel et al. (2022) Cells 11(8):1273, Fig. 1 (doi:10.3390/cells11081273, CC BY 4.0).')">
+                  <img src="assets/phenotypes/leaf_rust_scale_ccby.jpg" alt="Real cereal leaf rust seedling infection type scale from 0 immune to 9 highly susceptible" loading="lazy" />
+                  <span class="phenotype-zoom-pill">Click to zoom ⤢</span>
+                </div>
+                <div class="stakman-map-strip">
+                  <div class="stakman-map-cell"><strong>0</strong><br />Immune (Lin 0)</div>
+                  <div class="stakman-map-cell"><strong>;</strong><br />Fleck (Lin 1–2)</div>
+                  <div class="stakman-map-cell"><strong>1</strong><br />Minute (Lin 3)</div>
+                  <div class="stakman-map-cell"><strong>2</strong><br />Green isl. (Lin 4)</div>
+                  <div class="stakman-map-cell"><strong>3</strong><br />Medium (Lin 5–7)</div>
+                  <div class="stakman-map-cell"><strong>4</strong><br />Large (Lin 8–9)</div>
+                </div>
+                <div class="phenotype-plate-cap">
+                  <strong>Real Phenotype Reference (Leaf Rust Gradient):</strong> Cereal leaf rust (<span class="italic">P. recondita</span>) linearized 0–9 progression illustrating the exact Stakman 0–4 pustule &amp; chlorosis transition. Adapted under <strong>CC BY 4.0</strong> from Vendelbo et al. (2022) <span class="italic">Cells</span> 11:1273, Fig. 1 (<a href="https://doi.org/10.3390/cells11081273" target="_blank" rel="noopener">doi:10.3390/cells11081273 ↗</a>).
+                </div>
+              </div>
+
+              <!-- Real Wheat Stem Rust Phenotype Plate (CC BY 4.0) -->
+              <div class="phenotype-plate-box">
+                <div class="phenotype-plate-imgwrap" style="background:#ffffff;padding:0.35rem;" onclick="openPhenotypeLightbox('assets/phenotypes/wheat_stem_rust_ccby.jpg', 'Bread Wheat Seedling Stem Rust (Pgt & Ug99 TTKSK) — Susceptible (S: IT 3–4) vs Resistant (R: IT 0;–2)', 'Bread wheat / Amblyopyrum muticum introgression seedlings inoculated with Puccinia graminis f. sp. tritici (a) QFCSC/RKQQC composite and (b) Ug99 race TTKSK, contrasting large coalescing dark brick-red stem rust uredinia (S, Stakman 3+–4) against restricted flecks and small uredinia (R, Stakman 0;–2). Source: Fellers, Matthews, Fritz et al. (2020) Crop Science 60:1957–1964, Fig. 2 (doi:10.1002/csc2.20120, CC BY 4.0).')">
+                  <img src="assets/phenotypes/wheat_stem_rust_ccby.jpg" alt="Real bread wheat stem rust Pgt and Ug99 TTKSK resistant versus susceptible seedling phenotypes" loading="lazy" />
+                  <span class="phenotype-zoom-pill">Click to zoom ⤢</span>
+                </div>
+                <div class="phenotype-plate-cap">
+                  <strong>Real Wheat Stem Rust (<span class="italic">Pgt</span> &amp; Ug99 <span class="mono">TTKSK</span>):</strong> Contrasting large rupturing brick-red susceptible pustules (<span class="mono">S</span>, IT 3–4) vs. resistant low ITs (<span class="mono">R</span>, IT 0;–2) on bread wheat seedlings. <strong>CC BY 4.0</strong> — Fellers et al. (2020) <span class="italic">Crop Sci.</span> 60:1957–1964, Fig. 2 (<a href="https://doi.org/10.1002/csc2.20120" target="_blank" rel="noopener">doi:10.1002/csc2.20120 ↗</a>).
+                </div>
+              </div>
+
               <div class="table-wrap">
                 <table class="data-table">
-                  <thead><tr><th>IT</th><th>Reaction Class</th><th>Symptom Description</th></tr></thead>
+                  <thead><tr><th>IT</th><th>0–9 Lin.</th><th>Reaction Class</th><th>Symptom Description</th></tr></thead>
                   <tbody>
-                    <tr><td class="mono"><strong>0</strong></td><td><span class="badge badge-teal">Immune</span></td><td>No visible uredinia or macroscopic signs of infection.</td></tr>
-                    <tr><td class="mono"><strong>;</strong></td><td><span class="badge badge-teal">Resistant (Fleck)</span></td><td>Hypersensitive necrotic/chlorotic flecks; no sporulation.</td></tr>
-                    <tr><td class="mono"><strong>1</strong></td><td><span class="badge badge-teal">Resistant</span></td><td>Minute uredinia surrounded by distinct necrosis/chlorosis.</td></tr>
-                    <tr><td class="mono"><strong>2</strong></td><td><span class="badge badge-emerald">Mod. Resistant</span></td><td>Small-to-medium uredinia in green islands ringed by chlorosis/necrosis.</td></tr>
-                    <tr><td class="mono"><strong>3</strong></td><td><span class="badge badge-amber">Susceptible</span></td><td>Medium-sized uredinia with slight chlorosis, no necrosis.</td></tr>
-                    <tr><td class="mono"><strong>4</strong></td><td><span class="badge badge-rose">Highly Susceptible</span></td><td>Large coalescing uredinia without chlorosis or necrosis.</td></tr>
-                    <tr><td class="mono"><strong>X</strong></td><td><span class="badge badge-indigo">Mesothetic</span></td><td>Heterogeneous mix of resistant &amp; susceptible ITs on same leaf.</td></tr>
+                    <tr><td class="mono"><strong>0</strong></td><td class="mono">0</td><td><span class="badge badge-teal">Immune</span></td><td>No visible uredinia or macroscopic signs of infection.</td></tr>
+                    <tr><td class="mono"><strong>;</strong></td><td class="mono">0–1</td><td><span class="badge badge-teal">Resistant (Fleck)</span></td><td>Hypersensitive necrotic/chlorotic flecks; no sporulation.</td></tr>
+                    <tr><td class="mono"><strong>1</strong></td><td class="mono">2–4</td><td><span class="badge badge-teal">Resistant</span></td><td>Minute uredinia surrounded by distinct necrosis/chlorosis.</td></tr>
+                    <tr><td class="mono"><strong>2</strong></td><td class="mono">5–6</td><td><span class="badge badge-emerald">Mod. Resistant</span></td><td>Small-to-medium uredinia in green islands ringed by chlorosis/necrosis.</td></tr>
+                    <tr><td class="mono"><strong>3</strong></td><td class="mono">7–8</td><td><span class="badge badge-amber">Susceptible</span></td><td>Medium-sized uredinia with slight chlorosis, no necrosis.</td></tr>
+                    <tr><td class="mono"><strong>4</strong></td><td class="mono">9</td><td><span class="badge badge-rose">Highly Susceptible</span></td><td>Large coalescing uredinia without chlorosis or necrosis.</td></tr>
+                    <tr><td class="mono"><strong>X</strong></td><td class="mono">Var.</td><td><span class="badge badge-indigo">Mesothetic</span></td><td>Heterogeneous mix of resistant &amp; susceptible ITs on same leaf.</td></tr>
                   </tbody>
                 </table>
               </div>
+
+              <div class="modifier-pills">
+                <span class="modifier-pill"><code>=</code> Lower size limit</span>
+                <span class="modifier-pill"><code>−</code> Smaller than typical</span>
+                <span class="modifier-pill"><code>+</code> Larger than typical</span>
+                <span class="modifier-pill"><code>C</code> Extra chlorosis</span>
+                <span class="modifier-pill"><code>N</code> Extra necrosis</span>
+                <span class="modifier-pill"><code>;1 / 23</code> Mixed (predominant first)</span>
+              </div>
+
+              <div class="scale-citation-box">
+                <h4 class="scale-citation-title">Verified Classification Citations (Stakman 0–4 Scale)</h4>
+                <ol class="scale-citation-list">
+                  <li><strong>Stakman, E. C., Stewart, D. M., &amp; Loegering, W. Q. (1962).</strong> <span class="italic">Identification of physiologic races of Puccinia graminis var. tritici.</span> USDA-ARS Publication E-617 (Rev.), pp. 1–53.</li>
+                  <li><strong>Roelfs, A. P., Singh, R. P., &amp; Saari, E. E. (1992).</strong> <span class="italic">Rust Diseases of Wheat: Concepts and Methods of Disease Management.</span> CIMMYT, Mexico, D.F. (ISBN 968-6127-47-X).</li>
+                  <li><strong>Long, D. L., &amp; Kolmer, J. A. (1989).</strong> A North American system of nomenclature for <span class="italic">Puccinia recondita</span> f. sp. <span class="italic">tritici</span>. <span class="italic">Phytopathology</span> 79:525–529. <a href="https://doi.org/10.1094/Phyto-79-525" target="_blank" rel="noopener">doi:10.1094/Phyto-79-525 ↗</a></li>
+                  <li><strong>McIntosh, R. A., Wellings, C. R., &amp; Park, R. F. (1995).</strong> <span class="italic">Wheat Rusts: An Atlas of Resistance Genes.</span> CSIRO / Springer Netherlands. <a href="https://doi.org/10.1007/978-94-011-0083-0" target="_blank" rel="noopener">doi:10.1007/978-94-011-0083-0 ↗</a></li>
+                </ol>
+              </div>
             </div>
 
+            <!-- McNeal 0-9 Card -->
             <div class="card">
               <h3 class="card-title mb-1">McNeal 0–9 Infection Type Scale (Stripe Rust — <span class="italic">Pst</span>)</h3>
+              <p class="xs muted mb-2">Standard 0–9 visual infection type scoring for wheat stripe (yellow) rust (<span class="italic">Puccinia striiformis</span> f. sp. <span class="italic">tritici</span>), scored 14–18 days post-inoculation at cool diurnal temperatures (10–18 °C).</p>
+
+              <!-- Real Wheat Stripe Rust 0-9 Phenotype Plate (CC BY 4.0) -->
+              <div class="phenotype-plate-box">
+                <div class="phenotype-plate-imgwrap" onclick="openPhenotypeLightbox('assets/phenotypes/wheat_stripe_rust_0_9_ccby.jpg', 'Wheat Stripe Rust (Puccinia striiformis f. sp. tritici) — Real 0–9 Infection Type Scale', 'Real wheat seedling leaves showing the complete 0–9 stripe rust infection type (IT) scale from immune (0), hypersensitive flecks/chlorosis without sporulation (1–2), trace to moderate sporulation with necrosis/chlorosis (3–6), to abundant yellow-orange urediniospore stripes (7–9), following McNeal et al. (1971), Line & Qayoum (1992), and Chen (2005). Source: Zakaria, Atia, Ali et al. (2023) Plants 12(16):2954, Fig. 6 (doi:10.3390/plants12162954, CC BY 4.0).')">
+                  <img src="assets/phenotypes/wheat_stripe_rust_0_9_ccby.jpg" alt="Real wheat stripe rust seedling infection type scale from 0 to 9" loading="lazy" />
+                  <span class="phenotype-zoom-pill">Click to zoom ⤢</span>
+                </div>
+                <div class="phenotype-plate-cap">
+                  <strong>Real Wheat Stripe Rust (<span class="italic">Pst</span>) 0–9 Seedling Plate:</strong> Complete visual spectrum from immune (<span class="mono">0</span>) through necrotic/chlorotic flecks (<span class="mono">1–3</span>) and intermediate sporulation (<span class="mono">4–6</span>) to dense yellow-orange pustule stripes (<span class="mono">7–9</span>). <strong>CC BY 4.0</strong> — Zakaria et al. (2023) <span class="italic">Plants</span> 12:2954, Fig. 6 (<a href="https://doi.org/10.3390/plants12162954" target="_blank" rel="noopener">doi:10.3390/plants12162954 ↗</a>).
+                </div>
+              </div>
+
               <div class="table-wrap">
                 <table class="data-table">
                   <thead><tr><th>IT</th><th>Class</th><th>Symptom Description</th></tr></thead>
                   <tbody>
-                    <tr><td class="mono"><strong>0</strong></td><td><span class="badge badge-teal">Immune</span></td><td>No visible signs or symptoms.</td></tr>
-                    <tr><td class="mono"><strong>1–3</strong></td><td><span class="badge badge-teal">Resistant</span></td><td>Necrotic/chlorotic flecks to blotches with zero to trace sporulation.</td></tr>
-                    <tr><td class="mono"><strong>4–6</strong></td><td><span class="badge badge-amber">Intermediate</span></td><td>Chlorotic/necrotic stripes with light-to-moderate sporulation.</td></tr>
-                    <tr><td class="mono"><strong>7–9</strong></td><td><span class="badge badge-rose">Susceptible</span></td><td>Abundant urediniospore stripes with minor (7) to zero (9) chlorosis.</td></tr>
+                    <tr><td class="mono"><strong>0</strong></td><td><span class="badge badge-teal">Immune</span></td><td>No visible signs or symptoms on leaf blade.</td></tr>
+                    <tr><td class="mono"><strong>1–3</strong></td><td><span class="badge badge-teal">Resistant (Low IT)</span></td><td>Necrotic/chlorotic flecks (1) to blotches (2) with zero to trace sporulation (3).</td></tr>
+                    <tr><td class="mono"><strong>4–6</strong></td><td><span class="badge badge-amber">Intermediate</span></td><td>Chlorotic/necrotic stripes with light (4), moderate (5), to intermediate (6) sporulation.</td></tr>
+                    <tr><td class="mono"><strong>7–9</strong></td><td><span class="badge badge-rose">Susceptible (High IT)</span></td><td>Abundant urediniospore stripes with moderate chlorosis (7), slight chlorosis (8), or zero chlorosis (9).</td></tr>
                   </tbody>
                 </table>
+              </div>
+
+              <div class="scale-citation-box">
+                <h4 class="scale-citation-title">Verified Classification Citations (McNeal 0–9 Scale)</h4>
+                <ol class="scale-citation-list">
+                  <li><strong>McNeal, F. H., Konzak, C. F., Smith, E. P., Tate, W. S., &amp; Russell, T. S. (1971).</strong> <span class="italic">A uniform system for recording and processing cereal research data.</span> USDA-ARS Bulletin 34-121, 42 pp.</li>
+                  <li><strong>Line, R. F., &amp; Qayoum, A. (1992).</strong> <span class="italic">Virulence, aggressiveness, evolution, and distribution of races of Puccinia striiformis (the cause of stripe rust of wheat) in North America, 1968–87.</span> USDA Technical Bulletin No. 1788.</li>
+                  <li><strong>Chen, X. M. (2005).</strong> Epidemiology and control of stripe rust [<span class="italic">Puccinia striiformis</span> f. sp. <span class="italic">tritici</span>] on wheat. <span class="italic">Can. J. Plant Pathol.</span> 27:314–337. <a href="https://doi.org/10.1080/07060660509507230" target="_blank" rel="noopener">doi:10.1080/07060660509507230 ↗</a></li>
+                </ol>
               </div>
 
               <h3 class="card-title mt-3 mb-1">Verified Germplasm &amp; Differential Stock Centers</h3>
@@ -1569,6 +1647,38 @@
                 <a class="ext-pill ext-pill-ipr" href="https://wheat.pw.usda.gov/GG3/" target="_blank" rel="noopener">GrainGenes 3.0 ↗</a>
                 <a class="ext-pill ext-pill-ipr" href="https://globalrust.org/" target="_blank" rel="noopener">Borlaug Global Rust Initiative ↗</a>
               </div>
+            </div>
+          </div>
+
+          <!-- Adult-Plant Field Scoring (Modified Cobb Scale + Host Response) -->
+          <div class="card mt-2">
+            <div class="flex-between mb-1">
+              <div>
+                <h3 class="card-title" style="margin:0;">Adult-Plant Field Scoring — Modified Cobb Severity (0–100%) &amp; Host Response (R–S)</h3>
+                <p class="xs muted" style="margin:0.15rem 0 0;">Used in field nurseries &amp; APR evaluations (<span class="italic">Lr34, Lr46, Lr67, Sr2, Yr18, Yr29, Yr36</span>) by combining % leaf/stem area affected (1–100%) with host response class to compute Coefficient of Infection (<span class="mono">CI = Severity × Constant</span>).</p>
+              </div>
+              <button class="btn btn-outline btn-xs" onclick="copyScaleBibtex()">Copy All Citations (.bib)</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Code</th><th>Host Response</th><th>CI Constant</th><th>Field Phenotype Diagnostic Criteria</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono"><strong>0</strong></td><td><span class="badge badge-teal">Immune</span></td><td class="mono">0.0</td><td>No visible infection on flag leaf or stem.</td></tr>
+                  <tr><td class="mono"><strong>R</strong></td><td><span class="badge badge-teal">Resistant</span></td><td class="mono">0.2</td><td>Visible chlorosis or necrosis; no uredinia or minute uredinia enclosed in necrosis.</td></tr>
+                  <tr><td class="mono"><strong>MR</strong></td><td><span class="badge badge-emerald">Mod. Resistant</span></td><td class="mono">0.4</td><td>Small uredinia clearly surrounded by necrotic or chlorotic areas.</td></tr>
+                  <tr><td class="mono"><strong>M</strong></td><td><span class="badge badge-indigo">Intermediate</span></td><td class="mono">0.6</td><td>Variable pustule sizes with overlapping MR and MS reactions on the same leaf.</td></tr>
+                  <tr><td class="mono"><strong>MS</strong></td><td><span class="badge badge-amber">Mod. Susceptible</span></td><td class="mono">0.8</td><td>Medium-sized uredinia with slight chlorosis; no necrosis.</td></tr>
+                  <tr><td class="mono"><strong>S</strong></td><td><span class="badge badge-rose">Susceptible</span></td><td class="mono">1.0</td><td>Large compatible uredinia coalescing freely without chlorosis or necrosis.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="scale-citation-box">
+              <h4 class="scale-citation-title">Verified Field Severity &amp; Race Nomenclature Citations</h4>
+              <ol class="scale-citation-list">
+                <li><strong>Peterson, R. F., Campbell, A. B., &amp; Hannah, A. E. (1948).</strong> A diagrammatic scale for estimating rust intensity on leaves and stems of cereals. <span class="italic">Can. J. Res.</span> 26c(5):496–500. <a href="https://doi.org/10.1139/cjr48c-033" target="_blank" rel="noopener">doi:10.1139/cjr48c-033 ↗</a></li>
+                <li><strong>Roelfs, A. P., Singh, R. P., &amp; Saari, E. E. (1992).</strong> <span class="italic">Rust Diseases of Wheat: Concepts and Methods of Disease Management.</span> CIMMYT, Mexico, D.F. (ISBN 968-6127-47-X).</li>
+                <li><strong>Jin, Y., Szabo, L. J., Pretorius, Z. A., Singh, R. P., Ward, R., &amp; Fetch, T. (2008).</strong> Detection of virulence to resistance gene <span class="italic">Sr24</span> within race TTKS of <span class="italic">Puccinia graminis</span> f. sp. <span class="italic">tritici</span>. <span class="italic">Plant Disease</span> 92(6):923–926. <a href="https://doi.org/10.1094/PDIS-92-6-0923" target="_blank" rel="noopener">doi:10.1094/PDIS-92-6-0923 ↗</a></li>
+              </ol>
             </div>
           </div>
         </div>
@@ -1812,6 +1922,20 @@
       </div>
     </div>
   </footer>
+
+  <!-- Phenotype Image Zoom Lightbox -->
+  <div id="phenotype-lightbox" class="img-lightbox hidden" onclick="if(event.target===this) closePhenotypeLightbox()">
+    <div class="img-lightbox-card">
+      <div class="img-lightbox-head">
+        <strong id="lightbox-title" style="font-size:0.88rem;">Phenotype Reference Plate</strong>
+        <button class="btn btn-outline btn-xs" style="color:#ffffff;border-color:rgba(255,255,255,0.4);" onclick="closePhenotypeLightbox()">Close ✕</button>
+      </div>
+      <div class="img-lightbox-body">
+        <img id="lightbox-img" src="" alt="Full resolution rust phenotype plate" />
+      </div>
+      <div id="lightbox-cap" class="img-lightbox-cap"></div>
+    </div>
+  </div>
 
   <script src="/app.js"></script>
 </body>

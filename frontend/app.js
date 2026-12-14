@@ -2969,4 +2969,111 @@ async function fetchAndRouteSequence(accession, sourceDb, action) {
   }
 }
 
+function openPhenotypeLightbox(src, title, caption) {
+  const lb = document.getElementById('phenotype-lightbox');
+  if (!lb) return;
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-title').textContent = title || 'Phenotype Reference Plate';
+  document.getElementById('lightbox-cap').textContent = caption || '';
+  lb.classList.remove('hidden');
+}
+
+function closePhenotypeLightbox() {
+  const lb = document.getElementById('phenotype-lightbox');
+  if (lb) lb.classList.add('hidden');
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePhenotypeLightbox();
+});
+
+function copyScaleBibtex() {
+  const bib = `@techreport{Stakman1962,
+  author      = {Stakman, E. C. and Stewart, D. M. and Loegering, W. Q.},
+  title       = {Identification of physiologic races of Puccinia graminis var. tritici},
+  institution = {USDA Agricultural Research Service},
+  number      = {E-617 (Revised)},
+  pages       = {1--53},
+  year        = {1962}
+}
+
+@book{Roelfs1992,
+  author    = {Roelfs, A. P. and Singh, R. P. and Saari, E. E.},
+  title     = {Rust Diseases of Wheat: Concepts and Methods of Disease Management},
+  publisher = {CIMMYT},
+  address   = {Mexico, D.F.},
+  isbn      = {968-6127-47-X},
+  year      = {1992}
+}
+
+@article{Long1989,
+  author  = {Long, D. L. and Kolmer, J. A.},
+  title   = {A North American system of nomenclature for Puccinia recondita f. sp. tritici},
+  journal = {Phytopathology},
+  volume  = {79},
+  pages   = {525--529},
+  year    = {1989},
+  doi     = {10.1094/Phyto-79-525}
+}
+
+@book{McIntosh1995,
+  author    = {McIntosh, R. A. and Wellings, C. R. and Park, R. F.},
+  title     = {Wheat Rusts: An Atlas of Resistance Genes},
+  publisher = {CSIRO / Springer Netherlands},
+  year      = {1995},
+  doi       = {10.1007/978-94-011-0083-0}
+}
+
+@techreport{McNeal1971,
+  author      = {McNeal, F. H. and Konzak, C. F. and Smith, E. P. and Tate, W. S. and Russell, T. S.},
+  title       = {A uniform system for recording and processing cereal research data},
+  institution = {USDA Agricultural Research Service},
+  number      = {ARS 34-121},
+  pages       = {1--42},
+  year        = {1971}
+}
+
+@techreport{Line1992,
+  author      = {Line, R. F. and Qayoum, A.},
+  title       = {Virulence, aggressiveness, evolution, and distribution of races of Puccinia striiformis (the cause of stripe rust of wheat) in North America, 1968--87},
+  institution = {USDA},
+  number      = {Technical Bulletin No. 1788},
+  year        = {1992}
+}
+
+@article{Chen2005,
+  author  = {Chen, X. M.},
+  title   = {Epidemiology and control of stripe rust [Puccinia striiformis f. sp. tritici] on wheat},
+  journal = {Canadian Journal of Plant Pathology},
+  volume  = {27},
+  number  = {3},
+  pages   = {314--337},
+  year    = {2005},
+  doi     = {10.1080/07060660509507230}
+}
+
+@article{Peterson1948,
+  author  = {Peterson, R. F. and Campbell, A. B. and Hannah, A. E.},
+  title   = {A diagrammatic scale for estimating rust intensity on leaves and stems of cereals},
+  journal = {Canadian Journal of Research},
+  volume  = {26c},
+  number  = {5},
+  pages   = {496--500},
+  year    = {1948},
+  doi     = {10.1139/cjr48c-033}
+}
+
+@article{Jin2008,
+  author  = {Jin, Y. and Szabo, L. J. and Pretorius, Z. A. and Singh, R. P. and Ward, R. and Fetch, T.},
+  title   = {Detection of virulence to resistance gene Sr24 within race TTKS of Puccinia graminis f. sp. tritici},
+  journal = {Plant Disease},
+  volume  = {92},
+  number  = {6},
+  pages   = {923--926},
+  year    = {2008},
+  doi     = {10.1094/PDIS-92-6-0923}
+}`;
+  copyText(bib, 'All 9 phenotyping scale BibTeX citations copied!');
+}
+
 document.addEventListener('DOMContentLoaded', initApp);
