@@ -204,7 +204,7 @@ async function apiPost(url, payload) {
    NAVIGATION & HERO GLOBAL SEARCH
    ========================================================================== */
 const GROUP_ALIAS = { markers: 'breeding', literature: 'resources' };
-const GROUP_DEFAULTS = {
+const GROUP_DEFAULTS = window.GROUP_DEFAULTS = {
   home: 'overview',
   genes: 'cloned',
   pangenome: 'matrix',
@@ -212,7 +212,7 @@ const GROUP_DEFAULTS = {
   breeding: 'registry',
   resources: 'papers',
 };
-const GROUP_LABELS = {
+const GROUP_LABELS = window.GROUP_LABELS = {
   home: 'Home',
   genes: 'Genes',
   pangenome: 'Pangenome',
@@ -221,8 +221,8 @@ const GROUP_LABELS = {
   resources: 'Resources',
 };
 
-// Dedicated Page Metadata for all 20 standalone routes (#/group/page)
-const PAGE_META = {
+// Dedicated Page Metadata for all 24 standalone routes (#/group/page)
+const PAGE_META = window.PAGE_META = {
   'home/overview': { title: 'Overview & Metrics', sub: '', hideHeader: true },
   'home/mission': { title: 'Scientific Mission', sub: 'Bridging Triticeae rust functional cloning, polyploid pangenomics, and durable breeding.' },
   'home/about': { title: 'About & Curation Standards', sub: 'Live NCBI GenBank/GenPept verification, EMBL-EBI InterPro validation, and strict cloned vs. uncloned separation.' },
@@ -405,6 +405,9 @@ function navigateTo(rawGroup, rawSub = null, pushHash = true) {
   if (pushHash && window.location.hash !== targetHash) {
     history.pushState(null, '', targetHash);
   }
+  if (typeof window.applyCurrentLanguage === 'function') {
+    window.applyCurrentLanguage();
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -546,6 +549,9 @@ async function initApp() {
     loadLicGeneSequence();
     loadProteinForInterproScan();
     applyRouteFromHash();
+    if (typeof window.applyCurrentLanguage === 'function') {
+      window.applyCurrentLanguage();
+    }
   } catch (err) {
     console.error(err);
     showToast(`Initialization error: ${err.message}`);

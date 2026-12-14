@@ -1288,3 +1288,35 @@ footer.site-footer {
   color: var(--text-muted);
   background: #f8fbf9;
 }
+
+/* Bilingual EN / 中文 Header Switcher */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: #f1f5f3;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.lang-opt {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.28rem 0.56rem;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.1;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.lang-opt:hover {
+  color: var(--primary-dark);
+}
+.lang-opt.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(17, 62, 44, 0.25);
+}

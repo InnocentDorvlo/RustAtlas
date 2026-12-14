@@ -135,6 +135,10 @@
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button class="lang-opt active" data-lang="en" onclick="setLanguage('en')" title="Switch to English">EN</button>
+          <button class="lang-opt" data-lang="zh" onclick="setLanguage('zh')" title="切换为简体中文">中文</button>
+        </div>
         <button class="stack-pill-btn" onclick="navigateTo('breeding','pyramid')" title="Open Gene Pyramiding & Durability Simulator">
           Stack Builder <span class="stack-count-badge" id="header-stack-count">4</span>
         </button>
@@ -1938,5 +1942,6 @@
   </div>
 
   <script src="/app.js"></script>
+  <script src="/i18n.js"></script>
 </body>
 </html>
