@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RustAtlas — Wheat Rust Resistance Genomics &amp; Molecular Breeding Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" onclick="event.preventDefault(); navigateTo('home', 'overview');">
+        <div class="brand-icon" aria-hidden="true">RA</div>
+        <div>
+          <div class="brand-title">RustAtlas <span class="brand-badge">v2.5</span></div>
+          <span class="brand-sub">Wheat Rust Resistance Genomics &amp; Molecular Breeding Portal</span>
+        </div>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <!-- 1. Home -->
+        <div class="nav-item" data-nav-group="home">
+          <button class="nav-btn active" data-tab="home" onclick="toggleNavDropdown(event, 'home')">Home <span class="nav-caret">▾</span></button>
+          <div class="nav-dropdown"><div class="nav-dropdown-inner">
+            <button class="dropdown-item active" data-group="home" data-sub="overview" onclick="navigateTo('home','overview')">
+              <span>Overview &amp; Metrics</span><span class="dropdown-sub">KPIs, distribution charts &amp; Zenodo citation</span>
+            </button>
+            <button class="dropdown-item" data-group="home" data-sub="mission" onclick="navigateTo('home','mission')">
+              <span>Mission</span><span class="dropdown-sub">Triticeae immunity &amp; breeding scope</span>
+            </button>
+            <button class="dropdown-item" data-group="home" data-sub="about" onclick="navigateTo('home','about')">
+              <span>About &amp; Curation</span><span class="dropdown-sub">NCBI, InterPro &amp; BLAST+ audit rules</span>
+            </button>
+            <button class="dropdown-item" data-group="home" data-sub="news" onclick="navigateTo('home','news')">
+              <span>News &amp; Changelog</span><span class="dropdown-sub">Version releases &amp; platform updates</span>
+            </button>
+          </div></div>
+        </div>
+
+        <!-- 2. Genes -->
+        <div class="nav-item" data-nav-group="genes">
+          <button class="nav-btn" data-tab="genes" onclick="toggleNavDropdown(event, 'genes')">Genes <span class="nav-caret">▾</span></button>
+          <div class="nav-dropdown"><div class="nav-dropdown-inner">
+            <button class="dropdown-item active" data-group="genes" data-sub="cloned" onclick="navigateTo('genes','cloned')">
+              <span>Cloned R-Genes</span><span class="dropdown-sub">48 verified cloned Lr / Sr / Yr genes</span>
+            </button>
+            <button class="dropdown-item" data-group="genes" data-sub="uncloned" onclick="navigateTo('genes','uncloned')">
+              <span>Uncloned Loci</span><span class="dropdown-sub">34 separated loci (Lr28, Lr46, Sr2, etc.)</span>
+            </button>
+            <button class="dropdown-item" data-group="genes" data-sub="idiogram" onclick="navigateTo('genes','idiogram')">
+              <span>21-Chr Idiogram</span><span class="dropdown-sub">Interactive A / B / D chromosome map</span>
+            </button>
+          </div></div>
+        </div>
+
+        <!-- 3. Pangenome -->
+        <div class="nav-item" data-nav-group="pangenome">
+          <button class="nav-btn" data-tab="pangenome" onclick="toggleNavDropdown(event, 'pangenome')">Pangenome <span class="nav-caret">▾</span></button>
+          <div class="nav-dropdown"><div class="nav-dropdown-inner">
+            <button class="dropdown-item active" data-group="pangenome" data-sub="matrix" onclick="navigateTo('pangenome','matrix')">
+              <span>56-Subgenome Matrix</span><span class="dropdown-sub">30 orthogroups × 56 Triticeae subgenomes</span>
+            </button>
+            <button class="dropdown-item" data-group="pangenome" data-sub="expression" onclick="navigateTo('pangenome','expression')">
+              <span>Expression Atlas</span><span class="dropdown-sub">0–120 hpi log₂(TPM+1) &amp; Row Z-Score</span>
+            </button>
+          </div></div>
+        </div>
+
+        <!-- 4. Tools -->
+        <div class="nav-item" data-nav-group="tools">
+          <button class="nav-btn" data-tab="tools" onclick="toggleNavDropdown(event, 'tools')">Tools <span class="nav-caret">▾</span></button>
+          <div class="nav-dropdown"><div class="nav-dropdown-inner">
+            <button class="dropdown-item active" data-group="tools" data-sub="blast" onclick="navigateTo('tools','blast')">
+              <span>NCBI BLAST+ &amp; Genomes</span><span class="dropdown-sub">Local BLAST+ 2.17 &amp; .fa.gz genome indexer</span>
+            </button>
+            <button class="dropdown-item" data-group="tools" data-sub="primerblast" onclick="navigateTo('tools','primerblast')">
+              <span>Primer-BLAST &amp; KASP</span><span class="dropdown-sub">SantaLucia NN4, Virtual Gel &amp; FAM/HEX KASP</span>
+            </button>
+            <button class="dropdown-item" data-group="tools" data-sub="lic" onclick="navigateTo('tools','lic')">
+              <span>Cloning &amp; LIC Primers</span><span class="dropdown-sub">Full-length pCAMBIA, pBSMV &amp; pET LIC</span>
+            </button>
+            <button class="dropdown-item" data-group="tools" data-sub="vigs" onclick="navigateTo('tools','vigs')">
+              <span>VIGS (si-Fi21) &amp; Upload</span><span class="dropdown-sub">21-nt off-target scan, upload ref &amp; qRT-PCR</span>
+            </button>
+            <button class="dropdown-item" data-group="tools" data-sub="interpro" onclick="navigateTo('tools','interpro')">
+              <span>InterProScan 5</span><span class="dropdown-sub">1-click EBI directory &amp; 3-tier domain scan</span>
+            </button>
+            <button class="dropdown-item" data-group="tools" data-sub="ems" onclick="navigateTo('tools','ems')">
+              <span>EMS Variant Checker</span><span class="dropdown-sub">WT vs Mutant codon/P-loop &amp; EMS catalog</span>
+            </button>
+            <button class="dropdown-item" data-group="tools" data-sub="workbench" onclick="navigateTo('tools','workbench')">
+              <span>Receptor &amp; Effector Scan</span><span class="dropdown-sub">Live PhytoPathKit NLR / WTK / Avr scan</span>
+            </button>
+            <button class="dropdown-item" data-group="tools" data-sub="proteinsearch" onclick="navigateTo('tools','proteinsearch')">
+              <span>NCBI &amp; UniProt Live Search</span><span class="dropdown-sub">Live NCBI Nucleotide, Protein, Gene, PubMed &amp; UniProt</span>
+            </button>
+          </div></div>
+        </div>
+
+        <!-- 5. Breeding -->
+        <div class="nav-item align-right" data-nav-group="breeding">
+          <button class="nav-btn" data-tab="breeding" onclick="toggleNavDropdown(event, 'breeding')">Breeding <span class="nav-caret">▾</span></button>
+          <div class="nav-dropdown"><div class="nav-dropdown-inner">
+            <button class="dropdown-item active" data-group="breeding" data-sub="registry" onclick="navigateTo('breeding','registry')">
+              <span>Marker Registry</span><span class="dropdown-sub">KASP / STS / SSR / CAPS assays &amp; TSV</span>
+            </button>
+            <button class="dropdown-item" data-group="breeding" data-sub="pyramid" onclick="navigateTo('breeding','pyramid')">
+              <span>Pyramiding &amp; Durability</span><span class="dropdown-sub">Conflict advisor &amp; 20-season simulation</span>
+            </button>
+            <button class="dropdown-item" data-group="breeding" data-sub="avr" onclick="navigateTo('breeding','avr')">
+              <span>Host R – Avr Structures</span><span class="dropdown-sub">Cryo-EM PDB (7XE0, 7MQQ) &amp; escape routes</span>
+            </button>
+          </div></div>
+        </div>
+
+        <!-- 6. Resources -->
+        <div class="nav-item align-right" data-nav-group="resources">
+          <button class="nav-btn" data-tab="resources" onclick="toggleNavDropdown(event, 'resources')">Resources <span class="nav-caret">▾</span></button>
+          <div class="nav-dropdown"><div class="nav-dropdown-inner">
+            <button class="dropdown-item active" data-group="resources" data-sub="papers" onclick="navigateTo('resources','papers')">
+              <span>Cloning Literature</span><span class="dropdown-sub">61 verified papers (2003–2026) &amp; BibTeX</span>
+            </button>
+            <button class="dropdown-item" data-group="resources" data-sub="protocols" onclick="navigateTo('resources','protocols')">
+              <span>Phenotyping &amp; Stocks</span><span class="dropdown-sub">Stakman 0–4, McNeal 0–9, GRIN &amp; SeedStor</span>
+            </button>
+            <button class="dropdown-item" data-group="resources" data-sub="api" onclick="navigateTo('resources','api')">
+              <span>REST API Explorer</span><span class="dropdown-sub">Interactive JSON preview, cURL &amp; Python</span>
+            </button>
+            <button class="dropdown-item" data-group="resources" data-sub="downloads" onclick="navigateTo('resources','downloads')">
+              <span>Downloads &amp; Submit</span><span class="dropdown-sub">Verified FASTA/CSV bundles &amp; submission</span>
+            </button>
+          </div></div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button class="lang-opt active" data-lang="en" onclick="setLanguage('en')" title="Switch to English">EN</button>
+          <button class="lang-opt" data-lang="zh" onclick="setLanguage('zh')" title="切换为简体中文">中文</button>
+        </div>
+        <button class="stack-pill-btn" onclick="navigateTo('breeding','pyramid')" title="Open Gene Pyramiding & Durability Simulator">
+          Stack Builder <span class="stack-count-badge" id="header-stack-count">4</span>
+        </button>
+        <button class="mobile-toggle" id="mobile-menu-btn" onclick="toggleMobileNav()">Menu ☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Dedicated Standalone Page Header & Breadcrumb (shown on every page except Home Overview) -->
+    <div id="page-header-bar" class="page-header-bar hidden">
+      <div class="container flex-between">
+        <div>
+          <nav class="breadcrumb" id="page-breadcrumb" aria-label="Breadcrumb"></nav>
+          <h1 class="section-title" id="page-title">Page Title</h1>
+          <p class="section-subtitle" id="page-subtitle"></p>
+        </div>
+        <div class="flex-row" id="page-actions"></div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         GROUP 1: HOME
+    ========================================================= -->
+    <section id="sec-home" class="page-section">
+      <div class="hero-banner" id="home-hero-banner">
+        <div class="container">
+          <div class="hero-kicker">Triticeae Immunity Portal · Live NCBI &amp; EMBL-EBI Verified</div>
+          <h1 class="hero-title">Integrated Wheat Rust Resistance Genomics, Super-Pangenome &amp; Molecular Breeding Workbench</h1>
+          <p class="hero-desc">
+            A live, sequence-verified atlas uniting cloned wheat leaf, stripe, and stem rust resistance genes with strictly separated mapped uncloned loci, 56-subgenome Triticeae CNV dynamics, local NCBI BLAST+ 2.17, SantaLucia NN4 Primer-BLAST, si-Fi21 VIGS/LIC design, and EMBL-EBI InterProScan 5.
+          </p>
+          <div class="hero-search-wrap">
+            <input type="text" id="hero-search-input" class="hero-search-input"
+                   placeholder="Search gene (Sr35, Yr15, Lr34, Lr28), chromosome arm (2BS, 7DS), accession (KC573058.1), or class (WTK)..."
+                   onkeydown="if(event.key==='Enter') runHeroSearch();" />
+            <button class="hero-search-btn" onclick="runHeroSearch()">Search Atlas</button>
+          </div>
+          <div class="hero-quick-tags">
+            <span>Quick Jump:</span>
+            <button class="tag-pill" onclick="quickJumpGene('Yr15/WTK1')">Yr15/WTK1</button>
+            <button class="tag-pill" onclick="quickJumpGene('Sr35')">Sr35</button>
+            <button class="tag-pill" onclick="quickJumpGene('Lr34')">Lr34</button>
+            <button class="tag-pill" onclick="quickJumpGene('Lr47')">Lr47</button>
+            <button class="tag-pill" onclick="quickJumpUncloned('Lr28')">Lr28 (Uncloned)</button>
+            <button class="tag-pill" onclick="navigateTo('tools','primerblast')">Primer-BLAST</button>
+            <button class="tag-pill" onclick="navigateTo('tools','vigs')">si-Fi21 VIGS</button>
+            <button class="tag-pill" onclick="navigateTo('tools','interpro')">InterProScan 5</button>
+            <button class="tag-pill" onclick="navigateTo('tools','proteinsearch')">NCBI Live Search</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container mt-3">
+        <div class="subnav-bar" data-group="home">
+          <button class="sub-btn active" data-sub="overview" onclick="setSubTab('home','overview')">Overview &amp; Metrics</button>
+          <button class="sub-btn" data-sub="mission" onclick="setSubTab('home','mission')">Mission</button>
+          <button class="sub-btn" data-sub="about" onclick="setSubTab('home','about')">About &amp; Curation Standards</button>
+          <button class="sub-btn" data-sub="news" onclick="setSubTab('home','news')">News &amp; Release Blog</button>
+        </div>
+
+        <!-- Home: Overview -->
+        <div id="home-overview" class="sub-panel">
+          <div class="grid-5" id="home-kpi-grid">
+            <div class="metric-card clickable" onclick="navigateTo('genes','cloned')">
+              <div class="metric-value" id="kpi-cloned">—</div>
+              <div class="metric-label">Cloned R-Genes</div>
+              <div class="metric-note">Full-length verified catalog (Lr, Sr, Yr)</div>
+            </div>
+            <div class="metric-card clickable" onclick="navigateTo('genes','uncloned')">
+              <div class="metric-value" id="kpi-uncloned">—</div>
+              <div class="metric-label">Uncloned Mapped Loci</div>
+              <div class="metric-note">Strictly separated from cloned genes</div>
+            </div>
+            <div class="metric-card clickable" onclick="navigateTo('tools','blast')">
+              <div class="metric-value" id="kpi-verified-seq">—</div>
+              <div class="metric-label">NCBI-Verified CDS/Prot</div>
+              <div class="metric-note">Exact CDS = 3×AA+3 verified</div>
+            </div>
+            <div class="metric-card clickable" onclick="navigateTo('pangenome','matrix')">
+              <div class="metric-value" id="kpi-subgenomes">—</div>
+              <div class="metric-label">Assemblies / Subgenomes</div>
+              <div class="metric-note">Diploid, tetraploid &amp; hexaploid wheat</div>
+            </div>
+            <div class="metric-card clickable" onclick="navigateTo('markers','avr')">
+              <div class="metric-value" id="kpi-ems-avr">—</div>
+              <div class="metric-label">EMS &amp; R–Avr Records</div>
+              <div class="metric-note">Validated mutants &amp; cryo-EM resistosomes</div>
+            </div>
+          </div>
+
+          <div class="grid-3 mt-3" id="home-breakdown-charts">
+            <div class="card">
+              <div class="card-header mb-1"><h3 class="card-title">Cloned R-Genes by Rust Disease</h3><span class="badge badge-teal">Live SQLite</span></div>
+              <div id="chart-by-disease"></div>
+            </div>
+            <div class="card">
+              <div class="card-header mb-1"><h3 class="card-title">Structural Immunity Classes</h3><span class="badge badge-amber">NLR / WTK / APR</span></div>
+              <div id="chart-by-class"></div>
+            </div>
+            <div class="card">
+              <div class="card-header mb-1"><h3 class="card-title">Super-Pangenome Distribution Tiers</h3><span class="badge badge-indigo">56 Subgenomes</span></div>
+              <div id="chart-by-tier"></div>
+            </div>
+          </div>
+
+          <div class="grid-3 mt-3">
+            <div class="card">
+              <div class="badge badge-teal mb-1">1. Gene Discovery &amp; Mapping</div>
+              <h3 class="card-title">Cloned Genes, Uncloned Loci &amp; 21-Chr Map</h3>
+              <p class="small muted">Browse strictly separated cloned wheat rust resistance genes and uncloned breeding loci with clickable A/B/D chromosome arms, NCBI GenBank/GenPept links, and 1-click EMBL-EBI InterPro accessions.</p>
+              <div class="flex-row mt-2">
+                <button class="btn btn-primary btn-sm" onclick="navigateTo('genes','cloned')">Cloned Catalog</button>
+                <button class="btn btn-outline btn-sm" onclick="navigateTo('genes','idiogram')">21-Chr Idiogram</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="badge badge-indigo mb-1">2. Live Sequence &amp; Bench Tools</div>
+              <h3 class="card-title">BLAST+, Primer-BLAST, si-Fi21 &amp; InterProScan</h3>
+              <p class="small muted">Run live local NCBI BLAST+ 2.17 against curated R-genes or indexed wheat reference genomes, design specific SantaLucia NN4 PCR/KASP primers, upload FASTA references to si-Fi21 VIGS/LIC, and run 3-tier InterProScan 5.</p>
+              <div class="flex-row mt-2">
+                <button class="btn btn-primary btn-sm" onclick="navigateTo('tools','blast')">NCBI BLAST+</button>
+                <button class="btn btn-outline btn-sm" onclick="navigateTo('tools','primerblast')">Primer-BLAST</button>
+                <button class="btn btn-outline btn-sm" onclick="navigateTo('tools','vigs')">si-Fi21</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="badge badge-amber mb-1">3. Durable Stacking &amp; Breeding</div>
+              <h3 class="card-title">Pyramiding Advisor &amp; Durability Simulator</h3>
+              <p class="small muted">Check allelism and chromosome-arm linkage conflicts before crossing, export diagnostic MAS marker panels, and simulate 20-season dikaryotic rust co-evolution durability with PhytoPathKit.</p>
+              <div class="flex-row mt-2">
+                <button class="btn btn-primary btn-sm" onclick="navigateTo('markers','pyramid')">Pyramiding Advisor</button>
+                <button class="btn btn-outline btn-sm" onclick="navigateTo('markers','registry')">Marker Registry</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-3">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Recent Curation &amp; Platform Updates</h3>
+                <span class="badge badge-teal">Live DB Synced</span>
+              </div>
+              <div class="small" style="display:flex; flex-direction:column; gap:0.65rem;">
+                <div><strong>v2.5 Portal Architecture:</strong> Unified Navy-950 &amp; Teal-600 6-tab interface uniting all live NCBI BLAST+, Primer-BLAST, si-Fi21 FASTA Uploader, 3-tier InterProScan 5, and PhytoPathKit engines.</div>
+                <div><strong>Complete Cloned Lr/Sr/Yr Audit:</strong> Verified 43 live NCBI GenBank/GenPept sequences (exact CDS = 3×AA+3), covering all 13 cloned leaf rust genes (<span class="italic">Lr1, Lr9/WTK6-vWA, Lr10, Lr13/Ne2, Lr14a, Lr21, Lr22a, Lr30, Lr34, Lr42, Lr47, Lr58, Lr67</span>), plus <span class="italic">Sr9h, Sr27, Sr39/Sr32 (PKCL1), YrNAM, Yr6</span>.</div>
+                <div><strong>Strict Cloned vs. Uncloned Split:</strong> 34 mapped/uncloned breeding loci (<span class="italic">Lr28, Lr46, Lr37, Sr2, Yr17</span>, etc.) cleanly isolated from cloned genes with bottleneck and cloning-strategy metadata.</div>
+                <div><strong>3-Tier InterProScan 5 &amp; si-Fi21 Speedup:</strong> UniParc MD5 pre-computed domain lookup (~2 s) + fast core-domain live EBI scan, and 5× faster ungapped pigeonhole si-Fi21 off-target scanning.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">How to Cite RustAtlas</h3>
+                <span class="badge badge-navy mono">DOI: 10.5281/zenodo.24669076</span>
+              </div>
+              <p class="small muted mb-2">If you use RustAtlas curated sequences, pangenome CNV matrices, Primer-BLAST, si-Fi21 VIGS/LIC designs, or durability simulations in your research, please cite:</p>
+              <pre class="code-box" id="citation-text">Dorvlo, I. K. (2026). RustAtlas: An Integrated Wheat Rust Resistance Genomics, Super-Pangenome, and Molecular Breeding Portal (v2.5). Zenodo. https://doi.org/10.5281/zenodo.24669076</pre>
+              <div class="flex-row mt-2">
+                <button class="btn btn-dark btn-sm" onclick="copyText(document.getElementById('citation-text').textContent, 'Citation copied to clipboard')">Copy Citation</button>
+                <button class="btn btn-outline btn-sm" onclick="copyRustAtlasBibtex()">Copy BibTeX</button>
+                <button class="btn btn-outline btn-sm" onclick="navigateTo('literature','downloads')">Bulk Data Downloads</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home: Mission -->
+        <div id="home-mission" class="sub-panel hidden">
+          <div class="card">
+            <h2 class="section-title mb-1">Our Mission</h2>
+            <p class="muted">Wheat rust fungi (<span class="italic">Puccinia triticina</span>, <span class="italic">P. striiformis</span> f. sp. <span class="italic">tritici</span>, and <span class="italic">P. graminis</span> f. sp. <span class="italic">tritici</span>) threaten global food security through rapid dikaryotic virulence evolution. RustAtlas bridges the gap between functional cloning literature, polyploid Triticeae pangenomics, and everyday bench &amp; breeding deployment.</p>
+            <div class="grid-3 mt-2">
+              <div class="card-subtle">
+                <h4 class="card-title mb-1">1. Zero-Hallucination Sequence Curation</h4>
+                <p class="small muted">Every nucleotide CDS and protein accession in our BLAST, Primer-BLAST, and si-Fi21 engines is fetched live from NCBI GenBank/GenPept and programmatically verified for organism identity and exact translation length (<span class="mono">CDS = 3×AA + 3</span>).</p>
+              </div>
+              <div class="card-subtle">
+                <h4 class="card-title mb-1">2. Polyploid-Aware Bench Design</h4>
+                <p class="small muted">Designing PCR, KASP, LIC, and VIGS oligos in hexaploid wheat (<span class="mono">AABBDD</span>) fails without homeolog specificity. RustAtlas integrates local multi-volume NCBI BLAST+ indexing so breeders can screen against Chinese Spring and wild-relative references directly.</p>
+              </div>
+              <div class="card-subtle">
+                <h4 class="card-title mb-1">3. Mechanism-Guided Durable Stacking</h4>
+                <p class="small muted">Combining broad-spectrum APR backbones (<span class="italic">Lr34, Lr67</span>) with mechanistically orthogonal major receptors (CC-NLRs + WTKs) and avoiding allelic/repulsion traps protects field durability across seasons.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home: About & Curation Standards -->
+        <div id="home-about" class="sub-panel hidden">
+          <div class="card">
+            <h2 class="section-title mb-1">About RustAtlas &amp; Curation Standards</h2>
+            <p class="muted">RustAtlas v2.5 is built on a transparent SQLite + Python + NCBI BLAST+ 2.17.0+ architecture paired with live EMBL-EBI InterPro / UniProtKB / UniParc REST APIs and PhytoPathKit immunity modules.</p>
+            <div class="grid-2 mt-2">
+              <div class="card-subtle">
+                <h4 class="card-title mb-1">Strict Sequence &amp; Database Verification Rules</h4>
+                <ul class="small muted" style="padding-left:1.1rem; margin:0.4rem 0;">
+                  <li><strong>Strict Cloned vs. Uncloned Separation:</strong> Only genes with molecularly cloned, functionally validated causal sequences reside in the Cloned catalog. Mapped loci awaiting gene isolation (e.g., <span class="italic">Lr28, Lr46, Sr2, Lr37</span>) reside in a dedicated Uncloned table with zero overlap.</li>
+                  <li><strong>Live NCBI Accessions:</strong> All nucleotide &amp; protein accessions are cross-verified via NCBI E-utilities with direct clickable links to GenBank and GenPept.</li>
+                  <li><strong>EMBL-EBI InterPro &amp; UniProtKB:</strong> 20 curated entries link directly to verified InterPro-active UniProtKB records; recently cloned genes not yet indexed in UniProtKB link to canonical InterPro family entries and support instant protein-sequence InterProScan 5 submission.</li>
+                </ul>
+              </div>
+              <div class="card-subtle">
+                <h4 class="card-title mb-1">Computational Engines Under the Hood</h4>
+                <ul class="small muted" style="padding-left:1.1rem; margin:0.4rem 0;">
+                  <li><strong>NCBI BLAST+ 2.17.0+:</strong> Automatic DNA/protein detection with mismatch guards (<span class="mono">blastn -task blastn, blastx, blastp, tblastn, tblastx</span>) + streaming <span class="mono">.fa/.fa.gz</span> multi-volume reference genome indexing.</li>
+                  <li><strong>Primer-BLAST:</strong> SantaLucia (1998) <span class="mono">DNA_NN4</span> + Owczarzy salt correction + batched <span class="mono">blastn-short</span> in silico PCR reconstructing full-length 3′-terminal mismatches.</li>
+                  <li><strong>si-Fi21 VIGS &amp; LIC:</strong> 21-nt AGO1 strand-asymmetry efficiency scoring + pigeonhole-optimal ungapped off-target screening + browser FASTA upload (up to 550 MB) + external RT-qPCR validation primer placement.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home: News & Release Blog -->
+        <div id="home-news" class="sub-panel hidden">
+          <div class="card">
+            <h2 class="section-title mb-1">News &amp; Release Changelog</h2>
+            <div style="display:flex; flex-direction:column; gap:1rem; margin-top:1rem;">
+              <div class="card-subtle">
+                <div class="flex-between"><strong>RustAtlas v2.5 — Unified 6-Tab Navy-Teal Portal &amp; Full Bench Integration</strong><span class="badge badge-teal">Current Release</span></div>
+                <p class="small muted mt-1">Rebuilt the portal interface into the streamlined 6-tab RustAtlas architecture (Home, Genes &amp; Map, Pangenome &amp; Expression, Tools, Markers &amp; Pathogens, Literature &amp; API) with interactive 21-chromosome A/B/D Idiogram, full-length LIC Cloning Designer, live EMS Walker-A P-loop impact checker, BibTeX literature cards, REST API Explorer, bulk FASTA/CSV exports, and persistent community locus submissions.</p>
+              </div>
+              <div class="card-subtle">
+                <div class="flex-between"><strong>RustAtlas v2.4 — si-Fi21 Reference FASTA Uploader &amp; 3-Tier InterProScan 5</strong><span class="badge badge-navy">Backend Milestone</span></div>
+                <p class="small muted mt-1">Added drag-and-drop custom reference FASTA upload (up to 550 MB) directly inside si-Fi21 with automatic self-hit exclusion and 5× faster ungapped BLAST scanning. Upgraded InterProScan 5 to a 3-tier pipeline (SQLite cache → UniParc MD5 pre-computed lookup in ~2 s → fast core-domain live EBI scan).</p>
+              </div>
+              <div class="card-subtle">
+                <div class="flex-between"><strong>RustAtlas v2.3 — Complete Cloned Lr/Sr/Yr Verification &amp; Uncloned Separation</strong><span class="badge badge-navy">Data Audit</span></div>
+                <p class="small muted mt-1">Replaced legacy unverified accessions with 43 live-verified NCBI GenBank/GenPept records covering all 13 cloned leaf rust genes (<span class="italic">Lr1–Lr67</span> including <span class="italic">Lr30, Lr47, Lr58</span>) plus <span class="italic">Sr9h, Sr27, Sr39/Sr32, YrNAM, Yr6</span>, and cleanly separated 34 uncloned mapped loci.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GROUP 2: GENES
+    ========================================================= -->
+    <section id="sec-genes" class="page-section hidden">
+      <div class="container">
+        <!-- Genes: Cloned -->
+        <div id="genes-cloned" class="sub-panel">
+          <div class="card">
+            <div class="filter-bar">
+              <div>
+                <label class="field-label">Search Cloned Genes</label>
+                <input type="text" id="filter-cloned-q" class="input" placeholder="Symbol, domain, donor, accession, arm..." oninput="renderClonedTable()" />
+              </div>
+              <div>
+                <label class="field-label">Pathogen / Rust</label>
+                <select id="filter-cloned-disease" class="select" onchange="renderClonedTable()">
+                  <option value="all">All Rust Diseases</option>
+                  <option value="Leaf">Leaf rust (Pt)</option>
+                  <option value="Stripe">Stripe rust (Pst)</option>
+                  <option value="Stem">Stem rust (Pgt)</option>
+                  <option value="Multi">Multi-rust APR</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Structural Class</label>
+                <select id="filter-cloned-class" class="select" onchange="renderClonedTable()">
+                  <option value="all">All Classes</option>
+                  <option value="CC-NLR">CC-NLR</option>
+                  <option value="NLR-ID">NLR-ID (BED/WRKY/Kinase)</option>
+                  <option value="TKP/TKF">WTK / Tandem Kinase</option>
+                  <option value="APR">APR / Transporter</option>
+                  <option value="Ankyrin">Ankyrin / Membrane</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Subgenome / Source</label>
+                <select id="filter-cloned-subg" class="select" onchange="renderClonedTable()">
+                  <option value="all">All Subgenomes</option>
+                  <option value="A">A subgenome</option>
+                  <option value="B">B subgenome</option>
+                  <option value="D">D subgenome</option>
+                  <option value="Alien">Alien / Wild Relative</option>
+                </select>
+              </div>
+              <button class="btn btn-outline" onclick="resetClonedFilters()">Reset</button>
+            </div>
+
+            <div class="flex-between mb-1 small muted">
+              <span id="cloned-result-count">Loading verified catalog...</span>
+              <span>Click any gene row or <strong>Inspect</strong> for verified FASTA, domain SVG, CNV chart, KASP &amp; InterProScan 5</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Gene</th>
+                    <th>Disease &amp; Type</th>
+                    <th>Class &amp; Architecture</th>
+                    <th>Chr Arm</th>
+                    <th>Origin Taxon</th>
+                    <th>Verified NCBI &amp; 1-Click InterPro</th>
+                    <th>Efficacy</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="cloned-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Genes: Uncloned -->
+        <div id="genes-uncloned" class="sub-panel hidden">
+          <div class="callout callout-amber mb-2">
+            <strong>Strict Scientific Separation:</strong> Every locus listed below is genetically mapped and/or deployed in wheat breeding but <strong>has NOT yet been molecularly cloned</strong> (e.g., <span class="italic">Lr28, Lr46, Sr2, Lr37</span>). They are deliberately excluded from the cloned sequence BLAST/Primer databases to prevent false positive molecular claims.
+          </div>
+          <div class="card">
+            <div class="filter-bar">
+              <div>
+                <label class="field-label">Search Uncloned Loci</label>
+                <input type="text" id="filter-uncloned-q" class="input" placeholder="Lr28, Sr2, 4AL, marker, bottleneck..." oninput="renderUnclonedTable()" />
+              </div>
+              <div>
+                <label class="field-label">Rust Disease</label>
+                <select id="filter-uncloned-disease" class="select" onchange="renderUnclonedTable()">
+                  <option value="all">All Diseases</option>
+                  <option value="Leaf">Leaf rust (Pt)</option>
+                  <option value="Stripe">Stripe rust (Pst)</option>
+                  <option value="Stem">Stem rust (Pgt)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Resistance Stage</label>
+                <select id="filter-uncloned-rtype" class="select" onchange="renderUnclonedTable()">
+                  <option value="all">All Stages (ASR &amp; APR)</option>
+                  <option value="ASR">ASR (All-Stage)</option>
+                  <option value="APR">APR (Adult Plant)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Recommended Cloning Pipeline</label>
+                <select id="filter-uncloned-strategy" class="select" onchange="renderUnclonedTable()">
+                  <option value="all">All Strategies</option>
+                  <option value="MutChromSeq">MutChromSeq</option>
+                  <option value="MutIsoSeq">MutIsoSeq / PacBio</option>
+                  <option value="MutRenSeq">MutRenSeq / AgRenSeq</option>
+                  <option value="HiFi">HiFi Pangenome / Fine-mapping</option>
+                </select>
+              </div>
+              <button class="btn btn-outline" onclick="resetUnclonedFilters()">Reset</button>
+            </div>
+
+            <div class="small muted mb-1" id="uncloned-result-count">Loading uncloned loci...</div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Locus</th>
+                    <th>Linked / Pleiotropic</th>
+                    <th>Disease &amp; Stage</th>
+                    <th>Chr Arm</th>
+                    <th>Donor Taxon</th>
+                    <th>Diagnostic Markers</th>
+                    <th>Cloning Bottleneck &amp; Strategy</th>
+                    <th>Key Reference</th>
+                  </tr>
+                </thead>
+                <tbody id="uncloned-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Genes: 21-Chr Idiogram -->
+        <div id="genes-idiogram" class="sub-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Interactive Hexaploid Wheat 21-Chromosome Idiogram (A / B / D Subgenomes)</h3>
+                <p class="small muted" style="margin:0.2rem 0 0;">Click any short (S) or long (L) chromosome arm to inspect all curated Cloned R-genes and Mapped/Uncloned loci residing on that arm.</p>
+              </div>
+              <div class="flex-row xs">
+                <span class="badge badge-rose">Hotspot (≥4 loci)</span>
+                <span class="badge badge-teal">Mapped (1–3 loci)</span>
+                <span class="badge badge-navy">No Curated Loci (0)</span>
+              </div>
+            </div>
+
+            <div class="idiogram-columns" id="idiogram-grid"></div>
+
+            <div class="card-subtle mt-2">
+              <div class="flex-between mb-1">
+                <strong class="small">Wild-Relative / Alien Translocation &amp; Non-ABD Arms</strong>
+                <span class="xs muted">Click any alien arm pill to inspect</span>
+              </div>
+              <div class="flex-row" id="alien-arms-row"></div>
+            </div>
+
+            <div class="card mt-2" id="idiogram-zoom-box" style="border-color: var(--teal-500); background: #f8fafc;">
+              <div class="small muted">Select a chromosome arm above to display Cloned R-genes and Uncloned loci on that arm.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GROUP 3: PANGENOME
+    ========================================================= -->
+    <section id="sec-pangenome" class="page-section hidden">
+      <div class="container">
+        <!-- Pangenome: 56-Subgenome Matrix -->
+        <div id="pangenome-matrix" class="sub-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Triticeae Super-Pangenome Orthogroup Copy-Number Heatmap (30 Clusters × 56 Subgenomes)</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Live SQLite matrix spanning diploid (<span class="italic">T. urartu, T. monococcum, Ae. tauschii, Ae. sharonensis</span>), tetraploid (<span class="italic">T. dicoccoides, Svevo, Kronos</span>), and 10+ Wheat Genomes hexaploid cultivars.</p>
+              </div>
+              <div class="flex-row">
+                <select id="pan-class-filter" class="select" style="width:auto;" onchange="renderPangenomeHeatmap()">
+                  <option value="all">All Structural Classes</option>
+                  <option value="CC-NLR">CC-NLR</option>
+                  <option value="TKP">WTK / Tandem Kinase</option>
+                  <option value="APR">APR / Transporter</option>
+                  <option value="NLR-ID">NLR-ID</option>
+                </select>
+                <select id="pan-tier-filter" class="select" style="width:auto;" onchange="renderPangenomeHeatmap()">
+                  <option value="all">All Pangenome Tiers</option>
+                  <option value="Core">Core (≥95%)</option>
+                  <option value="Soft-core">Soft-core (80–94%)</option>
+                  <option value="Shell">Shell (20–79%)</option>
+                  <option value="Cloud">Cloud (&lt;20%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex-between mb-1 small">
+              <div class="flex-row xs">
+                <span>Copy Number Legend:</span>
+                <span class="badge" style="background:#e2e8f0;color:#475569;">0 Absent</span>
+                <span class="badge" style="background:#99f6e4;color:#0f766e;">1 Single</span>
+                <span class="badge" style="background:#0d9488;color:#ffffff;">2–3 Copies</span>
+                <span class="badge" style="background:#0f172a;color:#5eead4;">4+ Expanded Cluster</span>
+              </div>
+              <div id="pan-hover-info" class="mono xs muted">Hover or click any heatmap cell to inspect orthogroup &amp; assembly details</div>
+            </div>
+
+            <div class="heatmap-scroll" id="pangenome-svg-wrap">
+              <div class="small muted">Loading 56-subgenome matrix...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pangenome: Expression -->
+        <div id="pangenome-expression" class="sub-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Infection-Stage Transcriptional Profiles (0–120 hpi)</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Representative time-course induction dynamics across early haustorial penetration (12–24 hpi) and hypersensitive/APR responses (48–120 hpi).</p>
+              </div>
+              <div class="flex-row">
+                <select id="expr-disease-filter" class="select" style="width:auto;" onchange="renderExpressionHeatmap()">
+                  <option value="all">All Pathogens</option>
+                  <option value="Pst">Stripe rust (Pst)</option>
+                  <option value="Pt">Leaf rust (Pt)</option>
+                  <option value="Pgt">Stem rust (Pgt)</option>
+                </select>
+                <div class="mode-switch">
+                  <button class="mode-btn active" id="expr-mode-tpm" onclick="setExprMode('tpm')">log₂(TPM+1)</button>
+                  <button class="mode-btn" id="expr-mode-z" onclick="setExprMode('zscore')">Row Z-Score</button>
+                </div>
+              </div>
+            </div>
+            <div class="callout callout-indigo mb-2 xs">
+              <strong>Data Provenance Note:</strong> Profiles reflect curated literature time-course expression patterns (constitutive surveillance NLRs vs. pathogen-induced WTKs &amp; adult-plant transporters) compiled from published wheat–rust RNA-seq studies (WheatExp / expVIP reference baselines).
+            </div>
+            <div class="table-wrap" id="expression-table-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GROUP 4: TOOLS
+    ========================================================= -->
+    <section id="sec-tools" class="page-section hidden">
+      <div class="container">
+        <!-- Tool 1: NCBI BLAST+ & Reference Genome Registry -->
+        <div id="tools-blast" class="sub-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">NCBI BLAST+ Engine (Local RustAtlas &amp; In-Portal Remote NCBI BLAST)</h3>
+                <p class="small muted" id="blast-db-banner" style="margin:0.15rem 0 0;">Loading verified BLAST databases...</p>
+              </div>
+              <div class="mode-switch" id="blast-engine-switch">
+                <button class="mode-btn active" id="blast-eng-local" onclick="setBlastEngine('local')">Local RustAtlas BLAST+ (Instant)</button>
+                <button class="mode-btn" id="blast-eng-ncbi" onclick="setBlastEngine('ncbi_remote')">NCBI Remote Live BLAST (nr / nt / RefSeq)</button>
+              </div>
+            </div>
+
+            <div class="flex-between mb-2">
+              <div class="flex-row">
+                <button class="btn btn-outline btn-xs" onclick="loadBlastSample('dna_lr1')">Sample DNA (Lr1)</button>
+                <button class="btn btn-outline btn-xs" onclick="loadBlastSample('prot_sr35')">Sample Protein (Sr35)</button>
+                <button class="btn btn-outline btn-xs" onclick="loadBlastSample('prot_avrsr50')">Sample Effector (AvrSr50)</button>
+              </div>
+              <button class="btn btn-dark btn-xs" onclick="navigateTo('tools','proteinsearch')">NCBI &amp; UniProt Keyword Search</button>
+            </div>
+
+            <!-- Local BLAST+ controls -->
+            <div id="blast-local-controls" class="grid-4 mb-2">
+              <div>
+                <label class="field-label">BLAST Program (Auto-Guard Enabled)</label>
+                <select id="blast-program" class="select">
+                  <option value="auto" selected>Auto-Detect (Recommended)</option>
+                  <option value="blastn">blastn (DNA vs DNA, -task blastn)</option>
+                  <option value="blastx">blastx (DNA vs Protein)</option>
+                  <option value="blastp">blastp (Protein vs Protein)</option>
+                  <option value="tblastn">tblastn (Protein vs Translated DNA)</option>
+                  <option value="tblastx">tblastx (Translated DNA vs DNA)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Local Target Database</label>
+                <select id="blast-target-db" class="select" onchange="toggleBlastCustomSubject()">
+                  <option value="all">All Verified R-Genes + Avrs (43 seqs)</option>
+                  <option value="rgene">Cloned Wheat Rust R-Genes Only (41 seqs)</option>
+                  <option value="avr">Cloned Rust Avr Effectors Only</option>
+                  <option value="custom">Custom Subject FASTA (Pairwise bl2seq)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">E-value Cutoff</label>
+                <select id="blast-evalue" class="select">
+                  <option value="1e-10">1e-10 (Strict)</option>
+                  <option value="1e-3" selected>1e-3 (Standard)</option>
+                  <option value="1e-1">0.1 (Sensitive)</option>
+                  <option value="10">10 (Very Permissive)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Max Hits</label>
+                <input type="number" id="blast-maxhits" class="input" value="20" min="1" max="100" />
+              </div>
+            </div>
+
+            <!-- In-Portal Remote NCBI BLAST controls -->
+            <div id="blast-remote-controls" class="hidden">
+              <div class="callout callout-teal mb-2 xs">
+                <strong>In-Portal Remote NCBI BLAST:</strong> Submits directly to NCBI's official BLAST servers and renders the graphic coverage track, summary table, and red/gold pairwise alignments <strong>right inside RustAtlas</strong> (typical runtime: 15–45 s for Wheat/Triticeae RefSeq or Swiss-Prot).
+              </div>
+              <div class="grid-4 mb-2">
+                <div>
+                  <label class="field-label">NCBI Remote Program</label>
+                  <select id="ncbi-blast-program" class="select">
+                    <option value="auto" selected>Auto-Detect (Recommended)</option>
+                    <option value="blastp">blastp (Protein vs Protein)</option>
+                    <option value="blastx">blastx (DNA vs Protein)</option>
+                    <option value="blastn">blastn (DNA vs DNA)</option>
+                    <option value="tblastn">tblastn (Protein vs Translated DNA)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Remote Hosted Database</label>
+                  <select id="ncbi-blast-db" class="select">
+                    <optgroup label="Fast Cloud NCBI BLAST+ 2.16 (@ EMBL-EBI, ~6–20s)">
+                      <option value="ebi:uniprotkb_viridiplantae" selected>All Plant &amp; Wheat Proteins (Fast — Viridiplantae)</option>
+                      <option value="ebi:uniprotkb_fungi">All Fungal &amp; Rust Pathogen Proteins (Fast — Fungi)</option>
+                      <option value="ebi:uniprotkb_swissprot">Curated UniProtKB / Swiss-Prot (~6s)</option>
+                      <option value="ebi:pdb">PDB 3D Experimental Structures (~6s)</option>
+                      <option value="ebi:uniprotkb">Full UniProtKB (Swiss-Prot + TrEMBL)</option>
+                    </optgroup>
+                    <optgroup label="Direct NCBI Servers (RefSeq / nr / nt — 1–4 min)">
+                      <option value="refseq_protein">NCBI RefSeq Protein</option>
+                      <option value="nr">NCBI nr (All Non-Redundant Proteins)</option>
+                      <option value="refseq_rna">NCBI RefSeq RNA / Transcripts (DNA)</option>
+                      <option value="core_nt">NCBI core_nt (Core Nucleotide Collection)</option>
+                      <option value="nt">NCBI nt (Full Nucleotide Collection)</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Organism Scope (Speeds up NCBI)</label>
+                  <select id="ncbi-blast-org" class="select">
+                    <option value="wheat">Triticum aestivum (Bread Wheat — Fastest)</option>
+                    <option value="triticeae" selected>Triticeae (Wheat / Barley / Rye / Aegilops)</option>
+                    <option value="puccinia">Puccinia (Rust Fungi)</option>
+                    <option value="plants">All Plants (Viridiplantae)</option>
+                    <option value="all">All Organisms (Slower)</option>
+                  </select>
+                </div>
+                <div class="grid-2" style="gap:0.45rem;">
+                  <div>
+                    <label class="field-label">E-value</label>
+                    <select id="ncbi-blast-evalue" class="select">
+                      <option value="1e-10">1e-10</option>
+                      <option value="1e-3" selected>1e-3</option>
+                      <option value="1">1</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label">Hits</label>
+                    <input type="number" id="ncbi-blast-maxhits" class="input" value="15" min="1" max="50" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-2">
+              <div class="flex-between mb-1">
+                <label class="field-label" style="margin:0;">Query Sequence (DNA or Protein FASTA)</label>
+                <label class="btn btn-outline btn-xs" style="cursor:pointer;">
+                  Upload Query FASTA
+                  <input type="file" accept=".fa,.fasta,.fna,.faa,.txt" style="display:none;" onchange="loadFastaIntoTextarea(event, 'blast-query')" />
+                </label>
+              </div>
+              <textarea id="blast-query" class="textarea" rows="5" placeholder=">Query_Sequence&#10;Paste DNA or protein sequence here..."></textarea>
+            </div>
+
+            <div id="blast-custom-subject-wrap" class="mb-2 hidden">
+              <label class="field-label">Custom Subject FASTA</label>
+              <textarea id="blast-subject" class="textarea" rows="4" placeholder=">Subject_1&#10;Paste custom reference sequence..."></textarea>
+            </div>
+
+            <div class="flex-row">
+              <button class="btn btn-primary" id="btn-run-blast" onclick="runBlastSearch()">Run Local BLAST+</button>
+              <button class="btn btn-danger hidden" id="btn-cancel-ncbi-blast" onclick="cancelNcbiRemoteBlast()">Cancel Remote Job</button>
+              <button class="btn btn-outline hidden" id="btn-dl-blast-tsv" onclick="downloadBlastTsv()">Download Hits TSV</button>
+              <span id="blast-status-msg" class="small muted"></span>
+            </div>
+
+            <div id="blast-results" class="mt-3"></div>
+          </div>
+
+          <!-- Reference Genome Registry -->
+          <div class="card mt-3">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Wheat Reference Genome Registry (Chinese Spring IWGSC RefSeq v2.1 &amp; Pangenome Indexing)</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Index local multi-GB <span class="mono">.fa</span> / <span class="mono">.fa.gz</span> wheat reference genomes (zero decompression RAM spike) into multi-volume BLAST databases available across BLAST+, Primer-BLAST, and si-Fi21.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="refreshGenomeRegistry()">Refresh Registry</button>
+            </div>
+
+            <div class="grid-4 mb-2">
+              <div>
+                <label class="field-label">Database ID</label>
+                <input type="text" id="reg-db-id" class="input" placeholder="e.g. IWGSC_CS_v2.1_CDS" />
+              </div>
+              <div>
+                <label class="field-label">Display Name</label>
+                <input type="text" id="reg-display-name" class="input" placeholder="Chinese Spring IWGSC v2.1 HC CDS" />
+              </div>
+              <div>
+                <label class="field-label">Local FASTA Path (.fa / .fa.gz)</label>
+                <input type="text" id="reg-fasta-path" class="input mono" placeholder="/path/to/iwgsc_refseqv2.1_hc_cds.fa.gz" />
+              </div>
+              <div>
+                <label class="field-label">Tier</label>
+                <select id="reg-tier" class="select">
+                  <option value="cds">CDS Transcripts (nucl)</option>
+                  <option value="protein">Proteome (prot)</option>
+                  <option value="genome">Whole Genome Assembly (nucl)</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex-row mb-2">
+              <button class="btn btn-dark btn-sm" onclick="registerLocalGenome()">Index Local FASTA Genome</button>
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                Upload Proteome / FASTA (.faa/.fa/.gz)
+                <input type="file" id="blast-up-ref-file" accept=".fa,.fasta,.fna,.faa,.pep,.gz,.txt" style="display:none;" onchange="uploadBlastRefFile(this.files[0])" />
+              </label>
+              <span id="reg-job-status" class="small muted"></span>
+            </div>
+            <div id="genome-registry-table"></div>
+          </div>
+        </div>
+
+        <!-- Tool 2: Primer-BLAST & KASP -->
+        <div id="tools-primerblast" class="sub-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">SantaLucia NN4 Primer-BLAST &amp; Polyploid In Silico PCR</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Unified Nearest-Neighbor <span class="mono">DNA_NN4</span> + Owczarzy salt correction + batched NCBI <span class="mono">blastn-short</span> specificity audit with full-length 3′-terminal mismatch reconstruction &amp; Virtual Agarose Gel.</p>
+              </div>
+              <div class="mode-switch">
+                <button class="mode-btn active" id="pb-tab-design" onclick="setPrimerBlastMode('design')">Mode 1: Design Specific Primers</button>
+                <button class="mode-btn" id="pb-tab-check" onclick="setPrimerBlastMode('check')">Mode 2: Check Existing Primers</button>
+              </div>
+            </div>
+
+            <!-- Mode 1: Design -->
+            <div id="pb-panel-design">
+              <div class="grid-4 mb-2">
+                <div>
+                  <label class="field-label">Select Verified Cloned Gene</label>
+                  <select id="pb-gene-select" class="select" onchange="if(this.value) document.getElementById('pb-custom-seq').value='';"></select>
+                </div>
+                <div>
+                  <label class="field-label">Application Preset</label>
+                  <select id="pb-preset" class="select">
+                    <option value="standard_pcr">Standard PCR / Cloning (350–900 bp)</option>
+                    <option value="qrt_pcr">qRT-PCR SYBR Green (80–200 bp)</option>
+                    <option value="subgenome_specific">Wheat Subgenome-Specific (200–600 bp)</option>
+                    <option value="amplicon_seq">Amplicon / EMS Sequencing (500–1200 bp)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Specificity BLAST Database</label>
+                  <select id="pb-db-mode" class="select" onchange="togglePbCustomDb('design')">
+                    <option value="rust_atlas_rgene_cds">Rust Atlas Cloned R-Gene CDS (41 seqs)</option>
+                    <option value="rust_atlas_all_cds">Rust Atlas All (R-Genes + Avrs) CDS (43 seqs)</option>
+                    <option value="custom">Custom Homeolog / Paralog FASTA</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Max Pairs Returned</label>
+                  <input type="number" id="pb-max-results" class="input" value="5" min="1" max="10" />
+                </div>
+              </div>
+
+              <div class="mb-2">
+                <label class="field-label">Or Paste Custom Target DNA FASTA (overrides dropdown if filled)</label>
+                <textarea id="pb-custom-seq" class="textarea" rows="3" placeholder=">My_Gene&#10;Optional custom DNA template..."></textarea>
+              </div>
+              <div id="pb-custom-db-wrap" class="mb-2 hidden">
+                <label class="field-label">Custom Off-Target / Homeolog FASTA Database</label>
+                <textarea id="pb-custom-db" class="textarea" rows="3" placeholder=">Homeolog_B&#10;Paste sister homeologs/paralogs to screen against..."></textarea>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-primary" id="btn-pb-design" onclick="runPrimerBlastDesign()">Design &amp; Specificity-Screen Primers</button>
+                <button class="btn btn-outline hidden" id="btn-pb-dl-tsv" onclick="downloadPbTsv()">Download IDT/Sigma Order TSV</button>
+                <span id="pb-design-status" class="small muted"></span>
+              </div>
+            </div>
+
+            <!-- Mode 2: Check Existing Primers -->
+            <div id="pb-panel-check" class="hidden">
+              <div class="grid-3 mb-2">
+                <div>
+                  <label class="field-label">Forward Primer (5′ → 3′)</label>
+                  <input type="text" id="pb-chk-fwd" class="input mono" placeholder="e.g. GCATCGA..." />
+                </div>
+                <div>
+                  <label class="field-label">Reverse Primer (5′ → 3′)</label>
+                  <input type="text" id="pb-chk-rev" class="input mono" placeholder="e.g. TCGATGC..." />
+                </div>
+                <div>
+                  <label class="field-label">Intended Target Symbol (optional)</label>
+                  <input type="text" id="pb-chk-target" class="input" placeholder="e.g. Sr35" />
+                </div>
+              </div>
+              <div class="grid-2 mb-2">
+                <div>
+                  <label class="field-label">Specificity BLAST Database</label>
+                  <select id="pb-chk-db-mode" class="select" onchange="togglePbCustomDb('check')">
+                    <option value="rust_atlas_rgene_cds">Rust Atlas Cloned R-Gene CDS (41 seqs)</option>
+                    <option value="rust_atlas_all_cds">Rust Atlas All CDS (43 seqs)</option>
+                    <option value="custom">Custom Homeolog / Contig FASTA</option>
+                  </select>
+                </div>
+                <div id="pb-chk-custom-db-wrap" class="hidden">
+                  <label class="field-label">Custom FASTA Database</label>
+                  <textarea id="pb-chk-custom-db" class="textarea" rows="2" placeholder=">Target&#10;..."></textarea>
+                </div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-primary" id="btn-pb-check" onclick="runPrimerBlastCheck()">Audit Primers &amp; Run In Silico PCR</button>
+                <span id="pb-check-status" class="small muted"></span>
+              </div>
+            </div>
+
+            <div id="pb-results" class="mt-3"></div>
+          </div>
+
+          <!-- KASP Diagnostic Triad Designer -->
+          <div class="card mt-3">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Allele-Specific KASP Triad Designer (FAM / HEX Tails)</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Live PhytoPathKit KASP primer generator using verified spliced CDS or custom SNP-flanking DNA (standard FAM <span class="mono">GAAGGTGACCAAGTTCATGCT</span> / HEX <span class="mono">GAAGGTCGGAGTCAACGGATT</span> tails).</p>
+              </div>
+            </div>
+            <div class="grid-4 mb-2">
+              <div>
+                <label class="field-label">Cloned Gene CDS</label>
+                <select id="kasp-gene-select" class="select"></select>
+              </div>
+              <div>
+                <label class="field-label">SNP Position (1-based bp)</label>
+                <input type="number" id="kasp-snp-pos" class="input" value="180" min="36" />
+              </div>
+              <div>
+                <label class="field-label">Alternate Allele (optional)</label>
+                <select id="kasp-alt-allele" class="select">
+                  <option value="">Auto-choose transition</option>
+                  <option value="A">A</option>
+                  <option value="C">C</option>
+                  <option value="G">G</option>
+                  <option value="T">T</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:end;">
+                <button class="btn btn-dark" style="width:100%;" onclick="runKaspDesign()">Design KASP Triad</button>
+              </div>
+            </div>
+            <div id="kasp-results"></div>
+          </div>
+        </div>
+
+        <!-- Tool 3: Full-Length Cloning & LIC Primers -->
+        <div id="tools-lic" class="sub-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Full-Length Gene Cloning &amp; Ligation-Independent Cloning (LIC) Primer Designer</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Auto-loads live-verified spliced CDS from RustAtlas to design vector-ready 5′-overhang LIC primers for <span class="mono">pCAMBIA-LIC</span>, <span class="mono">pBSMV-γ-LIC</span>, <span class="mono">pET-LIC</span>, or custom overhangs, complete with touchdown cycling parameters.</p>
+              </div>
+            </div>
+
+            <div class="grid-4 mb-2">
+              <div>
+                <label class="field-label">Load Verified Cloned Gene CDS</label>
+                <select id="lic-gene-select" class="select" onchange="loadLicGeneSequence()"></select>
+              </div>
+              <div>
+                <label class="field-label">Destination LIC Vector</label>
+                <select id="lic-vector-select" class="select" onchange="onLicVectorChange()">
+                  <option value="pcambia">pCAMBIA-LIC (Plant Binary Expression)</option>
+                  <option value="pbsmv">pCa-γbLIC / pBSMV-γ-LIC (Cereal VIGS)</option>
+                  <option value="pet">pET-LIC / pET28a-LIC (E. coli Protein Expr.)</option>
+                  <option value="custom">Custom LIC Overhangs</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Target Core Tm (°C)</label>
+                <input type="number" id="lic-target-tm" class="input" value="60" min="52" max="68" />
+              </div>
+              <div>
+                <label class="field-label">Stop Codon Handling</label>
+                <select id="lic-stop-mode" class="select">
+                  <option value="keep">Keep Native Stop Codon</option>
+                  <option value="strip">Strip Stop Codon (C-term Tag Fusion)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="lic-custom-overhangs" class="grid-2 mb-2 hidden">
+              <div>
+                <label class="field-label">Custom Forward 5′ LIC Overhang</label>
+                <input type="text" id="lic-custom-fwd" class="input mono" placeholder="e.g. TACTTCCAATCCAATGCA" />
+              </div>
+              <div>
+                <label class="field-label">Custom Reverse 5′ LIC Overhang</label>
+                <input type="text" id="lic-custom-rev" class="input mono" placeholder="e.g. TTATCCACTTCCAATGTTATTA" />
+              </div>
+            </div>
+
+            <div class="mb-2">
+              <label class="field-label">CDS Sequence (auto-populated from live NCBI-verified CDS or paste custom)</label>
+              <textarea id="lic-cds-input" class="textarea" rows="4" placeholder="Select a gene above or paste spliced CDS starting with ATG..."></textarea>
+            </div>
+
+            <div class="flex-row">
+              <button class="btn btn-primary" onclick="designFullLengthLic()">Design Full-Length LIC Primers</button>
+              <span id="lic-status" class="small muted"></span>
+            </div>
+            <div id="lic-results" class="mt-3"></div>
+          </div>
+        </div>
+
+        <!-- Tool 4: si-Fi21 VIGS & Reference FASTA Uploader -->
+        <div id="tools-vigs" class="sub-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">si-Fi21 VIGS Target Finder, LIC Designer &amp; External RT-qPCR Placement</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">21-nt AGO1 strand-asymmetry efficiency + pigeonhole-optimal ungapped NCBI <span class="mono">blastn-short</span> off-target screening + <span class="mono">pCa-γbLIC</span> / <span class="mono">pTRV2-LIC</span> oligos + automatic external RT-qPCR validation primers placed ≥60 bp outside the trigger.</p>
+              </div>
+            </div>
+
+            <div class="grid-4 mb-2">
+              <div>
+                <label class="field-label">Target Cloned Gene CDS</label>
+                <select id="sifi-gene-select" class="select" onchange="if(this.value) document.getElementById('sifi-custom-seq').value='';"></select>
+              </div>
+              <div>
+                <label class="field-label">VIGS LIC Vector</label>
+                <select id="sifi-vector" class="select">
+                  <option value="bsmv_pca_gblic">pCa-γbLIC (BSMV-VIGS — Wheat/Barley)</option>
+                  <option value="trv2_lic">pTRV2-LIC (TRV-VIGS — Dicots)</option>
+                  <option value="custom">Custom LIC Overhangs</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Off-Target Reference Database</label>
+                <select id="sifi-ot-mode" class="select" onchange="toggleSifiCustomOt()">
+                  <option value="rust_atlas">Rust Atlas Verified R-Gene CDS (41 seqs)</option>
+                  <option value="custom">Paste Custom Paralog / Homeolog FASTA</option>
+                </select>
+              </div>
+              <div class="grid-2" style="gap:0.45rem;">
+                <div>
+                  <label class="field-label">Frag (bp)</label>
+                  <input type="number" id="sifi-frag-len" class="input" value="250" min="150" max="450" />
+                </div>
+                <div>
+                  <label class="field-label">Max MM</label>
+                  <select id="sifi-max-mm" class="select">
+                    <option value="0">0 MM</option>
+                    <option value="1">1 MM</option>
+                    <option value="2" selected>2 MM</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-2">
+              <div class="flex-between mb-1">
+                <label class="field-label" style="margin:0;">Or Upload / Paste Target Transcript FASTA</label>
+                <label class="btn btn-outline btn-xs" style="cursor:pointer;">
+                  Upload Target FASTA
+                  <input type="file" accept=".fa,.fasta,.fna,.txt" style="display:none;" onchange="loadFastaIntoTextarea(event, 'sifi-custom-seq')" />
+                </label>
+              </div>
+              <textarea id="sifi-custom-seq" class="textarea" rows="3" placeholder=">My_Target_CDS&#10;Optional custom target DNA (overrides dropdown if filled)..."></textarea>
+            </div>
+
+            <div id="sifi-custom-ot-wrap" class="mb-2 hidden">
+              <label class="field-label">Custom Off-Target / Paralog FASTA</label>
+              <textarea id="sifi-custom-ot" class="textarea" rows="3" placeholder=">Homeolog_B&#10;Paste paralog/homeolog sequences to avoid..."></textarea>
+            </div>
+
+            <div class="flex-row">
+              <button class="btn btn-primary" id="btn-run-sifi" onclick="runSifiDesign()">Scan 21-nt siRNAs &amp; Design VIGS-LIC Primers</button>
+              <button class="btn btn-outline hidden" id="btn-sifi-dl-tsv" onclick="downloadSifiTsv()">Download VIGS Oligo TSV</button>
+              <span id="sifi-status" class="small muted"></span>
+            </div>
+
+            <div id="sifi-results" class="mt-3"></div>
+          </div>
+
+          <!-- Drag & Drop Reference FASTA Uploader (just like desktop si-Fi21!) -->
+          <div class="card mt-3">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Upload Reference FASTA Database for si-Fi21 (Drag &amp; Drop, up to 550 MB)</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Upload any wheat transcriptome, NLRome, or homeolog FASTA (<span class="mono">.fa / .fasta / .fa.gz</span>) just like desktop si-Fi21. Automatically indexed with <span class="mono">makeblastdb</span>, auto-selected as your off-target reference, with automatic self-hit exclusion.</p>
+              </div>
+            </div>
+
+            <div class="grid-3 mb-2">
+              <div>
+                <label class="field-label">Reference Display Name</label>
+                <input type="text" id="sifi-up-name" class="input" placeholder="e.g. Fielder_HC_CDS_v1" />
+              </div>
+              <div>
+                <label class="field-label">Species</label>
+                <input type="text" id="sifi-up-species" class="input" value="Triticum aestivum" />
+              </div>
+              <div>
+                <label class="field-label">Ploidy</label>
+                <select id="sifi-up-ploidy" class="select">
+                  <option value="Hexaploid (AABBDD)">Hexaploid (AABBDD)</option>
+                  <option value="Tetraploid (AABB)">Tetraploid (AABB)</option>
+                  <option value="Diploid (AA/DD)">Diploid (AA / DD)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sifi-dropzone" id="sifi-dropzone"
+                 onclick="document.getElementById('sifi-ref-file').click()"
+                 ondragover="event.preventDefault(); this.classList.add('dragover');"
+                 ondragleave="this.classList.remove('dragover');"
+                 ondrop="handleSifiRefDrop(event)">
+              <input type="file" id="sifi-ref-file" accept=".fa,.fasta,.fna,.gz,.txt" style="display:none;" onchange="uploadSifiRefFile(this.files[0])" />
+              <div style="font-weight:800; color:var(--navy-950);">Drop Reference FASTA (.fa / .fasta / .fa.gz) here, or click to browse</div>
+              <div class="xs muted mt-1">Streaming binary upload up to 550 MB → automatic background <span class="mono">makeblastdb</span> indexing. For multi-GB whole genomes (&gt;550 MB), use the Local Path Registry in Tab 1 (NCBI BLAST+).</div>
+            </div>
+
+            <div id="sifi-upload-progress-wrap" class="mt-2 hidden">
+              <div class="flex-between xs mb-1">
+                <strong id="sifi-upload-label">Uploading...</strong>
+                <span id="sifi-upload-pct" class="mono">0%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="sifi-upload-bar" style="width:0%"></div></div>
+            </div>
+
+            <div id="sifi-uploaded-list" class="mt-2"></div>
+          </div>
+        </div>
+
+        <!-- Tool 5: InterPro / UniProt & 3-Tier InterProScan 5 -->
+        <div id="tools-interpro" class="sub-panel hidden">
+          <div class="grid-2">
+            <!-- Panel A: Live ID Fact-Checker -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Live EMBL-EBI InterPro &amp; UniProtKB Verifier</h3>
+                <span class="badge badge-indigo">Live EBI REST</span>
+              </div>
+              <p class="small muted">Verify any cloned wheat rust gene, UniProtKB accession (e.g., <span class="mono">S5ABD6</span>), or InterPro ID (<span class="mono">IPR002182</span>) directly against live EMBL-EBI &amp; UniProt APIs.</p>
+              <div class="flex-row mt-1">
+                <input type="text" id="ipr-verify-input" class="input" style="flex:1;" placeholder="Sr35, Lr34, S5ABD6, IPR002182..." onkeydown="if(event.key==='Enter') runInterproVerify();" />
+                <button class="btn btn-primary" onclick="runInterproVerify()">Verify Live</button>
+              </div>
+              <div class="flex-row mt-1 xs">
+                <span class="muted">Examples:</span>
+                <button class="btn btn-outline btn-xs" onclick="document.getElementById('ipr-verify-input').value='Sr35'; runInterproVerify();">Sr35</button>
+                <button class="btn btn-outline btn-xs" onclick="document.getElementById('ipr-verify-input').value='Lr34'; runInterproVerify();">Lr34</button>
+                <button class="btn btn-outline btn-xs" onclick="document.getElementById('ipr-verify-input').value='Yr15/WTK1'; runInterproVerify();">Yr15/WTK1</button>
+                <button class="btn btn-outline btn-xs" onclick="document.getElementById('ipr-verify-input').value='IPR002182'; runInterproVerify();">IPR002182</button>
+              </div>
+              <div id="ipr-verify-result" class="mt-2"></div>
+            </div>
+
+            <!-- Panel B: 3-Tier Protein Sequence InterProScan 5 -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">3-Tier Protein Sequence InterProScan 5</h3>
+                <span class="badge badge-teal">UniParc MD5 (~2s) + EBI Live</span>
+              </div>
+              <p class="small muted">Extract verified full-length protein FASTA for any cloned R-gene (including newly cloned <span class="italic">Lr47, Lr30, Lr58, Sr39/Sr32</span>) and scan domains via Tier 1 SQLite cache, Tier 2 instant EMBL-EBI UniParc MD5 lookup, or Tier 3 fast core-domain InterProScan 5.</p>
+              <div class="grid-2 mb-1">
+                <div>
+                  <label class="field-label">Select Verified Cloned Gene (or Custom)</label>
+                  <select id="ipr-seq-gene" class="select" onchange="loadProteinForInterproScan()"></select>
+                </div>
+                <div>
+                  <label class="field-label">Scan Speed Tier</label>
+                  <select id="ipr-scan-mode" class="select">
+                    <option value="fast" selected>Fast Core Domains (Pfam, CDD, PROSITE, SMART, Coils)</option>
+                    <option value="full">Full InterProScan 5 (All 14 DBs)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex-between mb-1">
+                <span class="xs muted">Paste ANY custom protein sequence below or upload a <span class="mono">.faa/.fa</span> file:</span>
+                <div class="flex-row" style="gap:0.35rem;">
+                  <label class="btn btn-outline btn-xs" style="cursor:pointer;">
+                    Upload .faa/.fa
+                    <input type="file" accept=".fa,.fasta,.faa,.pep,.txt" style="display:none;" onchange="uploadCustomProteinToInterpro(event)" />
+                  </label>
+                  <button class="btn btn-outline btn-xs" onclick="navigateTo('tools','proteinsearch')">Search UniProt/NCBI</button>
+                  <button class="btn btn-outline btn-xs" onclick="clearCustomInterproSeq()">Clear</button>
+                </div>
+              </div>
+              <textarea id="ipr-seq-fasta" class="textarea" rows="4" oninput="onCustomInterproInput()" placeholder=">My_Other_Protein&#10;Paste ANY protein sequence here to scan domains via UniParc MD5 / InterProScan 5..."></textarea>
+              <div class="flex-row mt-2">
+                <button class="btn btn-primary btn-sm" id="btn-run-iprscan" onclick="submitInterproScan5()">Run 3-Tier InterProScan 5</button>
+                <button class="btn btn-outline btn-sm" onclick="copyProtAndOpenEbi()">Copy Protein FASTA &amp; Open EBI</button>
+                <span id="ipr-scan-status" class="xs muted"></span>
+              </div>
+              <div id="ipr-scan-result" class="mt-2"></div>
+            </div>
+          </div>
+
+          <!-- 1-Click InterPro Directory for All 48 Cloned Genes -->
+          <div class="card mt-3">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">1-Click EMBL-EBI InterPro Directory (All 48 Cloned R-Genes)</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Every cloned wheat rust gene carries a verified UniProtKB protein entry (20 InterPro-active proteins) or canonical InterPro family entry + 1-click button to load its protein sequence into InterProScan 5.</p>
+              </div>
+              <input type="text" id="ipr-dir-filter" class="input" style="max-width:260px;" placeholder="Filter directory..." oninput="renderInterproDirectory()" />
+            </div>
+            <div class="ipr-dir-grid" id="ipr-dir-grid"></div>
+          </div>
+        </div>
+
+        <!-- Tool 6: EMS Alleles & Live Variant Impact Checker -->
+        <div id="tools-ems" class="sub-panel hidden">
+          <div class="card mb-3">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Live EMS Mutant &amp; Coding Variant Impact Checker</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Compare WT vs. Mutant CDS sequences to verify canonical EMS <span class="mono">G→A / C→T</span> alkylation transitions, translate exact codon substitutions (missense, nonsense/PTC, splice-proximal), and flag disruptions to conserved NLR motifs (Walker-A P-loop <span class="mono">GMGGVGKT</span>, MHD, Kinase <span class="mono">HRD/DFG</span>).</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="loadSampleEmsCheck()">Load Sr35 P-loop EMS Example</button>
+            </div>
+            <div class="grid-2 mb-2">
+              <div>
+                <label class="field-label">Wild-Type (WT) Coding Sequence (in-frame DNA)</label>
+                <textarea id="ems-wt-seq" class="textarea" rows="3" placeholder="ATGGGA..."></textarea>
+              </div>
+              <div>
+                <label class="field-label">EMS Mutant Coding Sequence (in-frame DNA)</label>
+                <textarea id="ems-mut-seq" class="textarea" rows="3" placeholder="ATGGGA..."></textarea>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="runEmsVariantChecker()">Analyze EMS Codon &amp; Motif Impact</button>
+            <div id="ems-checker-output" class="mt-2"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Curated Peer-Reviewed EMS Loss-of-Function Alleles</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Live SQLite catalog of functionally validated MutRenSeq, MutChromSeq, and MutIsoSeq alleles.</p>
+              </div>
+              <input type="text" id="ems-table-search" class="input" style="max-width:280px;" placeholder="Filter by gene, domain, pipeline..." oninput="renderEmsTable()" />
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Gene</th>
+                    <th>Mutant ID</th>
+                    <th>DNA Change</th>
+                    <th>AA Change</th>
+                    <th>Domain</th>
+                    <th>Mutation Type</th>
+                    <th>Phenotype</th>
+                    <th>Discovery Pipeline</th>
+                  </tr>
+                </thead>
+                <tbody id="ems-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 7: PhytoPathKit Receptor & Effector Scanner -->
+        <div id="tools-workbench" class="sub-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Live PhytoPathKit Immune Receptor (NLR/WTK) &amp; Effector Scanner</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Real-time Python structural-class motif classifier scanning protein FASTA for CC-NLR, NLR-ID, Wheat Tandem Kinases (WTK), or fungal/oomycete effectors.</p>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-outline btn-sm" onclick="loadWorkbenchSample('wtk')">Load WTK Sample</button>
+                <button class="btn btn-outline btn-sm" onclick="loadWorkbenchSample('effector')">Load Effector Sample</button>
+              </div>
+            </div>
+            <div class="grid-3 mb-2">
+              <div>
+                <label class="field-label">Scan Mode</label>
+                <select id="wb-mode" class="select">
+                  <option value="receptor">Host Immune Receptor (R-Gene Hunt: NLR / WTK / RLK)</option>
+                  <option value="effector">Pathogen Effector Profiler (EffectorScope)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Pathogen Kingdom (Effector Mode)</label>
+                <select id="wb-kingdom" class="select">
+                  <option value="auto">Auto-Detect</option>
+                  <option value="fungal">Fungal (Rusts / Smuts)</option>
+                  <option value="oomycete">Oomycete (RxLR / CRN)</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:end;">
+                <button class="btn btn-primary" style="width:100%;" onclick="runLiveScanner()">Run PhytoPathKit Scan</button>
+              </div>
+            </div>
+            <textarea id="wb-fasta" class="textarea" rows="5" placeholder=">Candidate_Protein&#10;Paste protein sequence in FASTA format..."></textarea>
+            <div id="wb-results" class="mt-3"></div>
+          </div>
+        </div>
+
+        <!-- Tool 8: Live Multi-Database NCBI & UniProt Search Hub -->
+        <div id="tools-proteinsearch" class="sub-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">NCBI &amp; UniProtKB Live Search (Nucleotide · Protein · Gene · PubMed)</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Search live against NCBI E-utilities &amp; UniProtKB in real time, fetch full-length DNA/CDS or Protein FASTA, and route sequences in one click to BLAST+, Primer-BLAST, si-Fi21 VIGS, LIC Cloning, or InterProScan 5.</p>
+              </div>
+              <span class="badge badge-teal">Live NCBI E-utilities + UniProtKB</span>
+            </div>
+
+            <!-- Database Mode Bar -->
+            <div class="mode-switch mb-2" id="ncbi-db-switch" style="flex-wrap:wrap;">
+              <button class="mode-btn active" data-mode="nuccore" onclick="setNcbiSearchMode('nuccore')">NCBI Nucleotide (GenBank/RefSeq)</button>
+              <button class="mode-btn" data-mode="protein" onclick="setNcbiSearchMode('protein')">NCBI Protein (GenPept)</button>
+              <button class="mode-btn" data-mode="both_prot" onclick="setNcbiSearchMode('both_prot')">UniProtKB + NCBI Protein</button>
+              <button class="mode-btn" data-mode="gene" onclick="setNcbiSearchMode('gene')">NCBI Gene</button>
+              <button class="mode-btn" data-mode="pubmed" onclick="setNcbiSearchMode('pubmed')">NCBI PubMed</button>
+            </div>
+
+            <div class="grid-4 mb-2">
+              <div style="grid-column: span 2;">
+                <label class="field-label">Live Search Query (Gene, Protein, Keyword, Accession, or Author)</label>
+                <input type="text" id="prot-search-q" class="input" placeholder="e.g. Lr47, Yr15, CDC48, TaHSP100, KC573058.1, Puccinia triticina effector..." onkeydown="if(event.key==='Enter') runExternalProteinSearch();" />
+              </div>
+              <div>
+                <label class="field-label">Organism Filter</label>
+                <select id="prot-search-org" class="select">
+                  <option value="wheat" selected>Triticum aestivum (Bread Wheat)</option>
+                  <option value="triticeae">Triticeae (Wheat/Barley/Rye/Aegilops)</option>
+                  <option value="puccinia">Puccinia (Rust Fungi)</option>
+                  <option value="plants">All Plants (Viridiplantae)</option>
+                  <option value="all">All Organisms</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Max Results</label>
+                <select id="prot-search-limit" class="select">
+                  <option value="10">10 results</option>
+                  <option value="15" selected>15 results</option>
+                  <option value="25">25 results</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex-between mb-2">
+              <div class="flex-row xs">
+                <span class="muted">Quick Live Searches:</span>
+                <button class="btn btn-outline btn-xs" onclick="quickNcbiSearch('nuccore','Lr47','triticeae')">Lr47 DNA (NCBI)</button>
+                <button class="btn btn-outline btn-xs" onclick="quickNcbiSearch('nuccore','Yr15','triticeae')">Yr15 mRNA (NCBI)</button>
+                <button class="btn btn-outline btn-xs" onclick="quickNcbiSearch('both_prot','CDC48','wheat')">CDC48 Protein</button>
+                <button class="btn btn-outline btn-xs" onclick="quickNcbiSearch('protein','HSP100','wheat')">TaHSP100 Protein</button>
+                <button class="btn btn-outline btn-xs" onclick="quickNcbiSearch('gene','Lr34','wheat')">Lr34 NCBI Gene</button>
+                <button class="btn btn-outline btn-xs" onclick="quickNcbiSearch('pubmed','wheat leaf rust resistance gene cloning','all')">PubMed Rust Cloning</button>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-primary" id="btn-prot-search" onclick="runExternalProteinSearch()">Search NCBI Live</button>
+              </div>
+            </div>
+
+            <div class="card-subtle mb-2">
+              <div class="flex-row">
+                <span class="xs" style="font-weight:700;">Direct Accession Fetch:</span>
+                <input type="text" id="prot-direct-acc" class="input mono" style="max-width:210px;" placeholder="KC573058.1 / AGP75918.1 / Q8W3K0" onkeydown="if(event.key==='Enter') fetchDirectProteinAcc();" />
+                <select id="prot-direct-db" class="select" style="width:auto;">
+                  <option value="nuccore">NCBI Nucleotide (DNA)</option>
+                  <option value="nuccore_cds">NCBI Nucleotide (Spliced CDS)</option>
+                  <option value="protein">NCBI Protein</option>
+                  <option value="uniprot">UniProtKB Protein</option>
+                </select>
+                <button class="btn btn-dark btn-sm" onclick="fetchDirectProteinAcc()">Fetch FASTA</button>
+                <span id="prot-search-status" class="xs muted"></span>
+              </div>
+            </div>
+
+            <div id="prot-fasta-preview" class="mb-2 hidden"></div>
+            <div id="prot-search-results"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GROUP 5: BREEDING
+    ========================================================= -->
+    <section id="sec-breeding" class="page-section hidden">
+      <div class="container">
+        <!-- Breeding: Registry -->
+        <div id="breeding-registry" class="sub-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Validated Diagnostic Marker Registry (Cloned &amp; Uncloned Loci)</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Compiled directly from RustAtlas live SQLite diagnostic marker annotations across KASP, STS, CAPS, and SSR assays.</p>
+              </div>
+              <div class="flex-row">
+                <input type="text" id="marker-search" class="input" style="width:220px;" placeholder="Filter gene, marker, arm..." oninput="renderMarkerRegistry()" />
+                <select id="marker-status-filter" class="select" style="width:auto;" onchange="renderMarkerRegistry()">
+                  <option value="all">Cloned + Uncloned</option>
+                  <option value="Cloned">Cloned Only</option>
+                  <option value="Uncloned">Uncloned Only</option>
+                </select>
+                <button class="btn btn-outline btn-sm" onclick="exportMarkersTsv()">Export TSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Gene / Locus</th>
+                    <th>Status</th>
+                    <th>Disease</th>
+                    <th>Chr Arm</th>
+                    <th>Diagnostic Marker Assay(s)</th>
+                    <th>Linkage Drag Risk</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="markers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breeding: Pyramiding & Durability Simulator -->
+        <div id="breeding-pyramid" class="sub-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Gene Pyramiding Conflict Advisor &amp; 20-Season PhytoPathKit Durability Simulator</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Select 2–6 resistance genes to audit allelic conflicts (<span class="italic">Yr27 / Lr13</span> on 2BS), chromosome-arm repulsion linkage, thermal stability, and run a 30-replicate stochastic dikaryotic evolution simulation.</p>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-outline btn-sm" onclick="selectPresetStack(['Lr21','Yr15/WTK1','Sr62/WTK5','Lr34'])">3-Rust Durable Ideotype</button>
+                <button class="btn btn-outline btn-sm" onclick="selectPresetStack(['Lr13/Ne2','Yr27','Sr35'])">Test 2BS Allelic Conflict</button>
+                <button class="btn btn-outline btn-sm" onclick="clearStackSelection()">Clear</button>
+              </div>
+            </div>
+
+            <div class="mb-2">
+              <label class="field-label">Select Resistance Genes for Pyramid (<span id="stack-selected-count">0</span> selected)</label>
+              <div class="chip-selector" id="stack-gene-chips"></div>
+            </div>
+
+            <div class="grid-3 mt-2 mb-2">
+              <div>
+                <label class="field-label">Simulation Horizon (Seasons)</label>
+                <input type="number" id="sim-seasons" class="input" value="20" min="5" max="50" />
+              </div>
+              <div>
+                <label class="field-label">Pathogen Nuclear Ploidy</label>
+                <select id="sim-ploidy" class="select">
+                  <option value="dikaryon" selected>Dikaryon (Rust Urediniospores — LOH Enabled)</option>
+                  <option value="haploid">Haploid (Mutation Only)</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:end;gap:0.5rem;">
+                <button class="btn btn-primary" style="flex:1;" onclick="runPyramidAndDurability()">Evaluate Conflicts &amp; Simulate</button>
+                <button class="btn btn-outline" onclick="exportStackMasTsv()">MAS TSV</button>
+              </div>
+            </div>
+
+            <div id="pyramid-conflicts-box" class="mt-2"></div>
+            <div id="pyramid-sim-results" class="mt-2"></div>
+          </div>
+        </div>
+
+        <!-- Breeding: Host R - Avr & Resistosomes -->
+        <div id="breeding-avr" class="sub-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Host R-Gene – Pathogen Avr Interactions &amp; 3D Cryo-EM Resistosomes</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Live SQLite records linking cloned wheat receptors to cognate rust effectors, verified RCSB PDB structures (<span class="mono">7XE0, 7MQQ, 8V1J</span>), and documented somatic-hybridization / LOH escape routes.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Host R-Gene</th>
+                    <th>Pathogen</th>
+                    <th>Cognate Avr &amp; Accession</th>
+                    <th>Interaction Mode</th>
+                    <th>Structure (RCSB PDB)</th>
+                    <th>Virulence Escape Mechanism</th>
+                    <th>Structural Note</th>
+                  </tr>
+                </thead>
+                <tbody id="avr-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GROUP 6: RESOURCES
+    ========================================================= -->
+    <section id="sec-resources" class="page-section hidden">
+      <div class="container">
+        <!-- Resources: Papers -->
+        <div id="resources-papers" class="sub-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Wheat Rust Cloning, Effector &amp; Breeding Literature Library</h3>
+                <p class="small muted" id="lit-count-label" style="margin:0.15rem 0 0;">Loading verified references...</p>
+              </div>
+              <div class="flex-row">
+                <select id="lit-cat-filter" class="select" style="width:auto;" onchange="renderLiteratureCards()">
+                  <option value="all">All Categories</option>
+                  <option value="Cloning">R-Gene Cloning</option>
+                  <option value="Effectors & Avr">Effectors &amp; Avr</option>
+                  <option value="Mapping & Breeding">Mapping &amp; Breeding</option>
+                  <option value="Methods">Cloning &amp; Protoplast Methods</option>
+                  <option value="Reviews & Genomics">Reviews &amp; Genomics</option>
+                </select>
+                <input type="text" id="lit-search" class="input" style="width:230px;" placeholder="Filter gene, author, journal, year..." oninput="renderLiteratureCards()" />
+                <button class="btn btn-dark btn-sm" onclick="exportFilteredBibtex()">Export .bib</button>
+              </div>
+            </div>
+            <div class="grid-2" id="lit-cards-grid"></div>
+          </div>
+        </div>
+
+        <!-- Resources: Phenotyping Scales & Stock Centers -->
+        <div id="resources-protocols" class="sub-panel hidden">
+          <div class="grid-2">
+            <!-- Stakman 0-4 Card -->
+            <div class="card">
+              <div class="flex-between mb-1">
+                <h3 class="card-title" style="margin:0;">Stakman 0–4 Seedling Infection Type (IT) Scale (Stem &amp; Leaf Rust)</h3>
+                <button class="btn btn-outline btn-xs" onclick="copyScaleBibtex()">Copy Scale BibTeX</button>
+              </div>
+              <p class="xs muted mb-2">Standard greenhouse seedling scoring (10–14 days post-inoculation) for <span class="italic">Puccinia graminis</span> f. sp. <span class="italic">tritici</span> (stem rust) and <span class="italic">P. triticina</span> (leaf rust). Click any phenotype plate to inspect pustule morphology at full resolution.</p>
+
+              <!-- Real Leaf Rust Phenotype Plate (CC BY 4.0) -->
+              <div class="phenotype-plate-box">
+                <div class="phenotype-plate-imgwrap" onclick="openPhenotypeLightbox('assets/phenotypes/leaf_rust_scale_ccby.jpg', 'Cereal Leaf Rust Seedling Infection Type Gradient (0–9 Linearized / Stakman 0–4 Equivalent)', 'Real cereal leaf rust (Puccinia recondita) seedling infection phenotype scale (0 = immune, 1–2 = flecks/necrosis [Stakman ;], 3 = minute uredinia [Stakman 1], 4 = small uredinia in green islands [Stakman 2], 5–6 = medium uredinia + chlorosis [Stakman 3-/3], 7–9 = large coalescing uredinia without chlorosis [Stakman 3+/4]). Source: Vendelbo, Mahmood, Steuernagel et al. (2022) Cells 11(8):1273, Fig. 1 (doi:10.3390/cells11081273, CC BY 4.0).')">
+                  <img src="assets/phenotypes/leaf_rust_scale_ccby.jpg" alt="Real cereal leaf rust seedling infection type scale from 0 immune to 9 highly susceptible" loading="lazy" />
+                  <span class="phenotype-zoom-pill">Click to zoom ⤢</span>
+                </div>
+                <div class="stakman-map-strip">
+                  <div class="stakman-map-cell"><strong>0</strong><br />Immune (Lin 0)</div>
+                  <div class="stakman-map-cell"><strong>;</strong><br />Fleck (Lin 1–2)</div>
+                  <div class="stakman-map-cell"><strong>1</strong><br />Minute (Lin 3)</div>
+                  <div class="stakman-map-cell"><strong>2</strong><br />Green isl. (Lin 4)</div>
+                  <div class="stakman-map-cell"><strong>3</strong><br />Medium (Lin 5–7)</div>
+                  <div class="stakman-map-cell"><strong>4</strong><br />Large (Lin 8–9)</div>
+                </div>
+                <div class="phenotype-plate-cap">
+                  <strong>Real Phenotype Reference (Leaf Rust Gradient):</strong> Cereal leaf rust (<span class="italic">P. recondita</span>) linearized 0–9 progression illustrating the exact Stakman 0–4 pustule &amp; chlorosis transition. Adapted under <strong>CC BY 4.0</strong> from Vendelbo et al. (2022) <span class="italic">Cells</span> 11:1273, Fig. 1 (<a href="https://doi.org/10.3390/cells11081273" target="_blank" rel="noopener">doi:10.3390/cells11081273 ↗</a>).
+                </div>
+              </div>
+
+              <!-- Real Wheat Stem Rust Phenotype Plate (CC BY 4.0) -->
+              <div class="phenotype-plate-box">
+                <div class="phenotype-plate-imgwrap" style="background:#ffffff;padding:0.35rem;" onclick="openPhenotypeLightbox('assets/phenotypes/wheat_stem_rust_ccby.jpg', 'Bread Wheat Seedling Stem Rust (Pgt & Ug99 TTKSK) — Susceptible (S: IT 3–4) vs Resistant (R: IT 0;–2)', 'Bread wheat / Amblyopyrum muticum introgression seedlings inoculated with Puccinia graminis f. sp. tritici (a) QFCSC/RKQQC composite and (b) Ug99 race TTKSK, contrasting large coalescing dark brick-red stem rust uredinia (S, Stakman 3+–4) against restricted flecks and small uredinia (R, Stakman 0;–2). Source: Fellers, Matthews, Fritz et al. (2020) Crop Science 60:1957–1964, Fig. 2 (doi:10.1002/csc2.20120, CC BY 4.0).')">
+                  <img src="assets/phenotypes/wheat_stem_rust_ccby.jpg" alt="Real bread wheat stem rust Pgt and Ug99 TTKSK resistant versus susceptible seedling phenotypes" loading="lazy" />
+                  <span class="phenotype-zoom-pill">Click to zoom ⤢</span>
+                </div>
+                <div class="phenotype-plate-cap">
+                  <strong>Real Wheat Stem Rust (<span class="italic">Pgt</span> &amp; Ug99 <span class="mono">TTKSK</span>):</strong> Contrasting large rupturing brick-red susceptible pustules (<span class="mono">S</span>, IT 3–4) vs. resistant low ITs (<span class="mono">R</span>, IT 0;–2) on bread wheat seedlings. <strong>CC BY 4.0</strong> — Fellers et al. (2020) <span class="italic">Crop Sci.</span> 60:1957–1964, Fig. 2 (<a href="https://doi.org/10.1002/csc2.20120" target="_blank" rel="noopener">doi:10.1002/csc2.20120 ↗</a>).
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>IT</th><th>0–9 Lin.</th><th>Reaction Class</th><th>Symptom Description</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono"><strong>0</strong></td><td class="mono">0</td><td><span class="badge badge-teal">Immune</span></td><td>No visible uredinia or macroscopic signs of infection.</td></tr>
+                    <tr><td class="mono"><strong>;</strong></td><td class="mono">0–1</td><td><span class="badge badge-teal">Resistant (Fleck)</span></td><td>Hypersensitive necrotic/chlorotic flecks; no sporulation.</td></tr>
+                    <tr><td class="mono"><strong>1</strong></td><td class="mono">2–4</td><td><span class="badge badge-teal">Resistant</span></td><td>Minute uredinia surrounded by distinct necrosis/chlorosis.</td></tr>
+                    <tr><td class="mono"><strong>2</strong></td><td class="mono">5–6</td><td><span class="badge badge-emerald">Mod. Resistant</span></td><td>Small-to-medium uredinia in green islands ringed by chlorosis/necrosis.</td></tr>
+                    <tr><td class="mono"><strong>3</strong></td><td class="mono">7–8</td><td><span class="badge badge-amber">Susceptible</span></td><td>Medium-sized uredinia with slight chlorosis, no necrosis.</td></tr>
+                    <tr><td class="mono"><strong>4</strong></td><td class="mono">9</td><td><span class="badge badge-rose">Highly Susceptible</span></td><td>Large coalescing uredinia without chlorosis or necrosis.</td></tr>
+                    <tr><td class="mono"><strong>X</strong></td><td class="mono">Var.</td><td><span class="badge badge-indigo">Mesothetic</span></td><td>Heterogeneous mix of resistant &amp; susceptible ITs on same leaf.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="modifier-pills">
+                <span class="modifier-pill"><code>=</code> Lower size limit</span>
+                <span class="modifier-pill"><code>−</code> Smaller than typical</span>
+                <span class="modifier-pill"><code>+</code> Larger than typical</span>
+                <span class="modifier-pill"><code>C</code> Extra chlorosis</span>
+                <span class="modifier-pill"><code>N</code> Extra necrosis</span>
+                <span class="modifier-pill"><code>;1 / 23</code> Mixed (predominant first)</span>
+              </div>
+
+              <div class="scale-citation-box">
+                <h4 class="scale-citation-title">Verified Classification Citations (Stakman 0–4 Scale)</h4>
+                <ol class="scale-citation-list">
+                  <li><strong>Stakman, E. C., Stewart, D. M., &amp; Loegering, W. Q. (1962).</strong> <span class="italic">Identification of physiologic races of Puccinia graminis var. tritici.</span> USDA-ARS Publication E-617 (Rev.), pp. 1–53.</li>
+                  <li><strong>Roelfs, A. P., Singh, R. P., &amp; Saari, E. E. (1992).</strong> <span class="italic">Rust Diseases of Wheat: Concepts and Methods of Disease Management.</span> CIMMYT, Mexico, D.F. (ISBN 968-6127-47-X).</li>
+                  <li><strong>Long, D. L., &amp; Kolmer, J. A. (1989).</strong> A North American system of nomenclature for <span class="italic">Puccinia recondita</span> f. sp. <span class="italic">tritici</span>. <span class="italic">Phytopathology</span> 79:525–529. <a href="https://doi.org/10.1094/Phyto-79-525" target="_blank" rel="noopener">doi:10.1094/Phyto-79-525 ↗</a></li>
+                  <li><strong>McIntosh, R. A., Wellings, C. R., &amp; Park, R. F. (1995).</strong> <span class="italic">Wheat Rusts: An Atlas of Resistance Genes.</span> CSIRO / Springer Netherlands. <a href="https://doi.org/10.1007/978-94-011-0083-0" target="_blank" rel="noopener">doi:10.1007/978-94-011-0083-0 ↗</a></li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- McNeal 0-9 Card -->
+            <div class="card">
+              <h3 class="card-title mb-1">McNeal 0–9 Infection Type Scale (Stripe Rust — <span class="italic">Pst</span>)</h3>
+              <p class="xs muted mb-2">Standard 0–9 visual infection type scoring for wheat stripe (yellow) rust (<span class="italic">Puccinia striiformis</span> f. sp. <span class="italic">tritici</span>), scored 14–18 days post-inoculation at cool diurnal temperatures (10–18 °C).</p>
+
+              <!-- Real Wheat Stripe Rust 0-9 Phenotype Plate (CC BY 4.0) -->
+              <div class="phenotype-plate-box">
+                <div class="phenotype-plate-imgwrap" onclick="openPhenotypeLightbox('assets/phenotypes/wheat_stripe_rust_0_9_ccby.jpg', 'Wheat Stripe Rust (Puccinia striiformis f. sp. tritici) — Real 0–9 Infection Type Scale', 'Real wheat seedling leaves showing the complete 0–9 stripe rust infection type (IT) scale from immune (0), hypersensitive flecks/chlorosis without sporulation (1–2), trace to moderate sporulation with necrosis/chlorosis (3–6), to abundant yellow-orange urediniospore stripes (7–9), following McNeal et al. (1971), Line & Qayoum (1992), and Chen (2005). Source: Zakaria, Atia, Ali et al. (2023) Plants 12(16):2954, Fig. 6 (doi:10.3390/plants12162954, CC BY 4.0).')">
+                  <img src="assets/phenotypes/wheat_stripe_rust_0_9_ccby.jpg" alt="Real wheat stripe rust seedling infection type scale from 0 to 9" loading="lazy" />
+                  <span class="phenotype-zoom-pill">Click to zoom ⤢</span>
+                </div>
+                <div class="phenotype-plate-cap">
+                  <strong>Real Wheat Stripe Rust (<span class="italic">Pst</span>) 0–9 Seedling Plate:</strong> Complete visual spectrum from immune (<span class="mono">0</span>) through necrotic/chlorotic flecks (<span class="mono">1–3</span>) and intermediate sporulation (<span class="mono">4–6</span>) to dense yellow-orange pustule stripes (<span class="mono">7–9</span>). <strong>CC BY 4.0</strong> — Zakaria et al. (2023) <span class="italic">Plants</span> 12:2954, Fig. 6 (<a href="https://doi.org/10.3390/plants12162954" target="_blank" rel="noopener">doi:10.3390/plants12162954 ↗</a>).
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>IT</th><th>Class</th><th>Symptom Description</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono"><strong>0</strong></td><td><span class="badge badge-teal">Immune</span></td><td>No visible signs or symptoms on leaf blade.</td></tr>
+                    <tr><td class="mono"><strong>1–3</strong></td><td><span class="badge badge-teal">Resistant (Low IT)</span></td><td>Necrotic/chlorotic flecks (1) to blotches (2) with zero to trace sporulation (3).</td></tr>
+                    <tr><td class="mono"><strong>4–6</strong></td><td><span class="badge badge-amber">Intermediate</span></td><td>Chlorotic/necrotic stripes with light (4), moderate (5), to intermediate (6) sporulation.</td></tr>
+                    <tr><td class="mono"><strong>7–9</strong></td><td><span class="badge badge-rose">Susceptible (High IT)</span></td><td>Abundant urediniospore stripes with moderate chlorosis (7), slight chlorosis (8), or zero chlorosis (9).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="scale-citation-box">
+                <h4 class="scale-citation-title">Verified Classification Citations (McNeal 0–9 Scale)</h4>
+                <ol class="scale-citation-list">
+                  <li><strong>McNeal, F. H., Konzak, C. F., Smith, E. P., Tate, W. S., &amp; Russell, T. S. (1971).</strong> <span class="italic">A uniform system for recording and processing cereal research data.</span> USDA-ARS Bulletin 34-121, 42 pp.</li>
+                  <li><strong>Line, R. F., &amp; Qayoum, A. (1992).</strong> <span class="italic">Virulence, aggressiveness, evolution, and distribution of races of Puccinia striiformis (the cause of stripe rust of wheat) in North America, 1968–87.</span> USDA Technical Bulletin No. 1788.</li>
+                  <li><strong>Chen, X. M. (2005).</strong> Epidemiology and control of stripe rust [<span class="italic">Puccinia striiformis</span> f. sp. <span class="italic">tritici</span>] on wheat. <span class="italic">Can. J. Plant Pathol.</span> 27:314–337. <a href="https://doi.org/10.1080/07060660509507230" target="_blank" rel="noopener">doi:10.1080/07060660509507230 ↗</a></li>
+                </ol>
+              </div>
+
+              <h3 class="card-title mt-3 mb-1">Verified Germplasm &amp; Differential Stock Centers</h3>
+              <div class="flex-row mt-1">
+                <a class="ext-pill ext-pill-ncbi" href="https://npgsweb.ars-grin.gov/gringlobal/search" target="_blank" rel="noopener">USDA-ARS GRIN-Global ↗</a>
+                <a class="ext-pill ext-pill-ncbi" href="https://www.seedstor.ac.uk/" target="_blank" rel="noopener">JIC SeedStor (UK) ↗</a>
+                <a class="ext-pill ext-pill-ncbi" href="https://www.cimmyt.org/resources/data/" target="_blank" rel="noopener">CIMMYT Germplasm Bank ↗</a>
+                <a class="ext-pill ext-pill-ipr" href="https://wheat.pw.usda.gov/GG3/" target="_blank" rel="noopener">GrainGenes 3.0 ↗</a>
+                <a class="ext-pill ext-pill-ipr" href="https://globalrust.org/" target="_blank" rel="noopener">Borlaug Global Rust Initiative ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Adult-Plant Field Scoring (Modified Cobb Scale + Host Response) -->
+          <div class="card mt-2">
+            <div class="flex-between mb-1">
+              <div>
+                <h3 class="card-title" style="margin:0;">Adult-Plant Field Scoring — Modified Cobb Severity (0–100%) &amp; Host Response (R–S)</h3>
+                <p class="xs muted" style="margin:0.15rem 0 0;">Used in field nurseries &amp; APR evaluations (<span class="italic">Lr34, Lr46, Lr67, Sr2, Yr18, Yr29, Yr36</span>) by combining % leaf/stem area affected (1–100%) with host response class to compute Coefficient of Infection (<span class="mono">CI = Severity × Constant</span>).</p>
+              </div>
+              <button class="btn btn-outline btn-xs" onclick="copyScaleBibtex()">Copy All Citations (.bib)</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Code</th><th>Host Response</th><th>CI Constant</th><th>Field Phenotype Diagnostic Criteria</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono"><strong>0</strong></td><td><span class="badge badge-teal">Immune</span></td><td class="mono">0.0</td><td>No visible infection on flag leaf or stem.</td></tr>
+                  <tr><td class="mono"><strong>R</strong></td><td><span class="badge badge-teal">Resistant</span></td><td class="mono">0.2</td><td>Visible chlorosis or necrosis; no uredinia or minute uredinia enclosed in necrosis.</td></tr>
+                  <tr><td class="mono"><strong>MR</strong></td><td><span class="badge badge-emerald">Mod. Resistant</span></td><td class="mono">0.4</td><td>Small uredinia clearly surrounded by necrotic or chlorotic areas.</td></tr>
+                  <tr><td class="mono"><strong>M</strong></td><td><span class="badge badge-indigo">Intermediate</span></td><td class="mono">0.6</td><td>Variable pustule sizes with overlapping MR and MS reactions on the same leaf.</td></tr>
+                  <tr><td class="mono"><strong>MS</strong></td><td><span class="badge badge-amber">Mod. Susceptible</span></td><td class="mono">0.8</td><td>Medium-sized uredinia with slight chlorosis; no necrosis.</td></tr>
+                  <tr><td class="mono"><strong>S</strong></td><td><span class="badge badge-rose">Susceptible</span></td><td class="mono">1.0</td><td>Large compatible uredinia coalescing freely without chlorosis or necrosis.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="scale-citation-box">
+              <h4 class="scale-citation-title">Verified Field Severity &amp; Race Nomenclature Citations</h4>
+              <ol class="scale-citation-list">
+                <li><strong>Peterson, R. F., Campbell, A. B., &amp; Hannah, A. E. (1948).</strong> A diagrammatic scale for estimating rust intensity on leaves and stems of cereals. <span class="italic">Can. J. Res.</span> 26c(5):496–500. <a href="https://doi.org/10.1139/cjr48c-033" target="_blank" rel="noopener">doi:10.1139/cjr48c-033 ↗</a></li>
+                <li><strong>Roelfs, A. P., Singh, R. P., &amp; Saari, E. E. (1992).</strong> <span class="italic">Rust Diseases of Wheat: Concepts and Methods of Disease Management.</span> CIMMYT, Mexico, D.F. (ISBN 968-6127-47-X).</li>
+                <li><strong>Jin, Y., Szabo, L. J., Pretorius, Z. A., Singh, R. P., Ward, R., &amp; Fetch, T. (2008).</strong> Detection of virulence to resistance gene <span class="italic">Sr24</span> within race TTKS of <span class="italic">Puccinia graminis</span> f. sp. <span class="italic">tritici</span>. <span class="italic">Plant Disease</span> 92(6):923–926. <a href="https://doi.org/10.1094/PDIS-92-6-0923" target="_blank" rel="noopener">doi:10.1094/PDIS-92-6-0923 ↗</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resources: Live REST API Explorer -->
+        <div id="resources-api" class="sub-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Live RustAtlas REST API Explorer</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Query the live RustAtlas JSON API directly from your browser or copy ready-to-run <span class="mono">curl</span> and Python snippets.</p>
+              </div>
+            </div>
+            <div class="grid-3 mb-2">
+              <div style="grid-column: span 2;">
+                <label class="field-label">Select Live Endpoint</label>
+                <select id="api-endpoint-select" class="select mono" onchange="updateApiSnippets()">
+                  <option value="/api/overview">GET /api/overview — Live KPIs &amp; Chromosome Summaries</option>
+                  <option value="/api/genes">GET /api/genes — All 48 Cloned R-Genes (JSON)</option>
+                  <option value="/api/genes?disease=Leaf">GET /api/genes?disease=Leaf — All Cloned Leaf Rust Genes</option>
+                  <option value="/api/genes/Sr35">GET /api/genes/Sr35 — Full Detail, EMS, Avr &amp; 56-Subgenome CNV</option>
+                  <option value="/api/genes/Lr47/sequence">GET /api/genes/Lr47/sequence — Verified Full-Length Protein &amp; CDS FASTA</option>
+                  <option value="/api/uncloned">GET /api/uncloned — All 34 Mapped/Uncloned Loci</option>
+                  <option value="/api/pangenome">GET /api/pangenome — 30 Orthogroups × 56 Subgenomes CNV Matrix</option>
+                  <option value="/api/avr">GET /api/avr — Host R – Pathogen Avr &amp; PDB Resistosomes</option>
+                  <option value="/api/ems">GET /api/ems — Curated EMS Loss-of-Function Alleles</option>
+                  <option value="/api/literature">GET /api/literature — 61 CrossRef-Verified Wheat Rust References</option>
+                  <option value="/api/protein/search?q=CDC48&amp;organism=wheat&amp;limit=5">GET /api/protein/search — Live UniProtKB &amp; NCBI Protein Search</option>
+                  <option value="/api/ncbi/search?db=nuccore&amp;q=Lr47&amp;organism=triticeae&amp;limit=5">GET /api/ncbi/search — Live NCBI Nucleotide / Protein / Gene / PubMed Search</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:end;gap:0.5rem;">
+                <button class="btn btn-primary" style="flex:1;" onclick="runLiveApiPreview()">Fetch Live JSON</button>
+              </div>
+            </div>
+
+            <div class="grid-2 mb-2">
+              <div>
+                <div class="flex-between mb-1"><label class="field-label" style="margin:0;">cURL Snippet</label><button class="btn btn-outline btn-xs" onclick="copyText(document.getElementById('api-curl-box').textContent,'cURL copied')">Copy</button></div>
+                <pre class="code-box" id="api-curl-box"></pre>
+              </div>
+              <div>
+                <div class="flex-between mb-1"><label class="field-label" style="margin:0;">Python Snippet</label><button class="btn btn-outline btn-xs" onclick="copyText(document.getElementById('api-py-box').textContent,'Python copied')">Copy</button></div>
+                <pre class="code-box" id="api-py-box"></pre>
+              </div>
+            </div>
+
+            <label class="field-label">Live JSON Response Preview</label>
+            <pre class="code-box" id="api-response-preview" style="max-height:360px;">Click "Fetch Live JSON" to query the active server...</pre>
+          </div>
+        </div>
+
+        <!-- Resources: Bulk Downloads & Submit Locus -->
+        <div id="resources-downloads" class="sub-panel hidden">
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title mb-1">Bulk Verified Dataset Downloads</h3>
+              <p class="small muted mb-2">All FASTA and CSV bundles are streamed directly from the live verified SQLite database and NCBI-verified sequence store.</p>
+              <div style="display:flex; flex-direction:column; gap:0.65rem;">
+                <div class="card-subtle flex-between">
+                  <div>
+                    <strong>Verified Cloned R-Genes Spliced CDS (FASTA)</strong>
+                    <div class="xs muted">41 full-length NCBI-verified nucleotide CDS sequences</div>
+                  </div>
+                  <a class="btn btn-primary btn-sm" href="api/export/cloned_cds.fasta" download="RustAtlas_Verified_Cloned_RGenes_CDS.fasta">Download .fasta</a>
+                </div>
+                <div class="card-subtle flex-between">
+                  <div>
+                    <strong>Verified Cloned R-Genes Proteins (FASTA)</strong>
+                    <div class="xs muted">41 exact-translation protein sequences (CDS = 3×AA+3)</div>
+                  </div>
+                  <a class="btn btn-primary btn-sm" href="api/export/cloned_prot.fasta" download="RustAtlas_Verified_Cloned_RGenes_Proteins.fasta">Download .fasta</a>
+                </div>
+                <div class="card-subtle flex-between">
+                  <div>
+                    <strong>Cloned R-Genes Complete Metadata Table (CSV)</strong>
+                    <div class="xs muted">48 cloned genes with NCBI, InterPro, UniProt, CNV &amp; citations</div>
+                  </div>
+                  <a class="btn btn-dark btn-sm" href="api/export/genes.csv" download="rust_atlas_cloned_genes.csv">Download .csv</a>
+                </div>
+                <div class="card-subtle flex-between">
+                  <div>
+                    <strong>Mapped / Uncloned Loci Table (CSV)</strong>
+                    <div class="xs muted">34 uncloned loci with markers, bottlenecks &amp; cloning strategies</div>
+                  </div>
+                  <a class="btn btn-dark btn-sm" href="api/export/uncloned.csv" download="rust_atlas_uncloned_loci.csv">Download .csv</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title mb-1">Community Locus / Newly Cloned Gene Submission</h3>
+              <p class="small muted mb-2">Submit a newly cloned wheat rust resistance gene, corrected accession, or mapped locus directly to the persistent RustAtlas SQLite curation queue.</p>
+              <form id="submit-locus-form" onsubmit="submitCommunityLocus(event)">
+                <div class="grid-2 mb-1">
+                  <div>
+                    <label class="field-label">Gene / Locus Symbol *</label>
+                    <input type="text" id="sub-symbol" class="input" required placeholder="e.g. Lr85 or Yr92" />
+                  </div>
+                  <div>
+                    <label class="field-label">Status</label>
+                    <select id="sub-status" class="select">
+                      <option value="Cloned">Cloned (Sequence Available)</option>
+                      <option value="Mapped (Uncloned)">Mapped (Not Yet Cloned)</option>
+                      <option value="Correction">Correction to Existing Record</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2 mb-1">
+                  <div>
+                    <label class="field-label">Chromosome Arm</label>
+                    <input type="text" id="sub-arm" class="input" placeholder="e.g. 2BS, 7DL" />
+                  </div>
+                  <div>
+                    <label class="field-label">Donor Species / Cultivar</label>
+                    <input type="text" id="sub-donor" class="input" placeholder="e.g. T. aestivum / Ae. speltoides" />
+                  </div>
+                </div>
+                <div class="grid-2 mb-1">
+                  <div>
+                    <label class="field-label">NCBI GenBank / UniProt Accession</label>
+                    <input type="text" id="sub-acc" class="input mono" placeholder="e.g. PQ123456.1" />
+                  </div>
+                  <div>
+                    <label class="field-label">Publication DOI</label>
+                    <input type="text" id="sub-doi" class="input mono" placeholder="10.1038/..." />
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <label class="field-label">Diagnostic Markers / Curation Notes</label>
+                  <textarea id="sub-notes" class="textarea" rows="3" placeholder="Provide cloning method, diagnostic KASP/STS markers, or EMS mutant summary..."></textarea>
+                </div>
+                <div class="flex-row">
+                  <button type="submit" class="btn btn-primary">Submit to Curation Queue</button>
+                  <span id="sub-form-status" class="small muted"></span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Gene Detail Modal -->
+  <div id="gene-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeGeneModal();">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:1.25rem; font-weight:800;" id="modal-gene-title">Gene Detail</div>
+          <div class="xs" style="color:#94a3b8;" id="modal-gene-sub"></div>
+        </div>
+        <button class="modal-close" onclick="closeGeneModal()" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modal-gene-body">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Multi-Column Scientific Portal Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand, Citation & Provenance -->
+        <div>
+          <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.65rem;">
+            <div class="brand-icon" style="width:34px;height:34px;font-size:0.84rem;">RA</div>
+            <div>
+              <div style="font-size:1.05rem;font-weight:800;color:#ffffff;">RustAtlas <span style="font-size:0.7rem;color:#fde68a;font-family:var(--font-mono);">v2.5</span></div>
+              <div class="xs" style="color:#9bbdb0;">Wheat Rust Resistance Genomics Portal</div>
+            </div>
+          </div>
+          <p class="xs" style="color:#bdd6cb;line-height:1.55;margin:0 0 0.55rem;">
+            An open-access Triticeae immunity database integrating sequence-verified cloned <span class="italic">Lr/Sr/Yr</span> genes, separated uncloned loci, 56-subgenome CNV dynamics, and live bench tools (NCBI BLAST+, Primer-BLAST, si-Fi21, InterProScan 5).
+          </p>
+          <div class="xs mono" style="color:#9bbdb0;">Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.24669076" target="_blank" rel="noopener" style="color:#fde68a;">10.5281/zenodo.24669076</a></div>
+          <button class="footer-cite-btn" onclick="copyRustAtlasBibtex()">Copy BibTeX Citation</button>
+        </div>
+
+        <!-- Col 2: Explore & Workbench -->
+        <div>
+          <h4 class="footer-heading">Explore &amp; Tools</h4>
+          <ul class="footer-links">
+            <li><button onclick="navigateTo('genes','cloned')">Cloned R-Genes Catalog (48)</button></li>
+            <li><button onclick="navigateTo('genes','uncloned')">Uncloned Mapped Loci (34)</button></li>
+            <li><button onclick="navigateTo('genes','idiogram')">21-Chr Wheat Idiogram</button></li>
+            <li><button onclick="navigateTo('pangenome','matrix')">56-Subgenome CNV Matrix</button></li>
+            <li><button onclick="navigateTo('tools','blast')">NCBI BLAST+ (Local &amp; Remote)</button></li>
+            <li><button onclick="navigateTo('tools','primerblast')">Primer-BLAST &amp; KASP</button></li>
+            <li><button onclick="navigateTo('tools','vigs')">si-Fi21 VIGS &amp; LIC</button></li>
+            <li><button onclick="navigateTo('tools','proteinsearch')">NCBI &amp; UniProt Live Search</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Data, API & Community -->
+        <div>
+          <h4 class="footer-heading">Data &amp; Community</h4>
+          <ul class="footer-links">
+            <li><a href="api/export/cloned_cds.fasta" download="RustAtlas_Verified_Cloned_RGenes_CDS.fasta">Verified CDS FASTA (.fasta)</a></li>
+            <li><a href="api/export/cloned_prot.fasta" download="RustAtlas_Verified_Cloned_RGenes_Proteins.fasta">Verified Protein FASTA (.fasta)</a></li>
+            <li><a href="api/export/genes.csv" download="rust_atlas_cloned_genes.csv">Cloned Genes Table (.csv)</a></li>
+            <li><a href="api/export/uncloned.csv" download="rust_atlas_uncloned_loci.csv">Uncloned Loci Table (.csv)</a></li>
+            <li><button onclick="navigateTo('resources','papers')">Cloning Literature (61 Papers)</button></li>
+            <li><button onclick="navigateTo('resources','api')">Live REST API Explorer</button></li>
+            <li><button onclick="navigateTo('resources','downloads')">Submit a Newly Cloned Locus</button></li>
+            <li><button onclick="navigateTo('home','about')">About &amp; Curation Standards</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Partner Wheat & Immunity Portals -->
+        <div>
+          <h4 class="footer-heading">Partner Resources</h4>
+          <ul class="footer-links">
+            <li><a href="https://wheat.pw.usda.gov/GG3/" target="_blank" rel="noopener">GrainGenes 3.0 (USDA-ARS) ↗</a></li>
+            <li><a href="https://plants.ensembl.org/Triticum_aestivum/" target="_blank" rel="noopener">Ensembl Plants (Wheat) ↗</a></li>
+            <li><a href="https://www.ebi.ac.uk/interpro/" target="_blank" rel="noopener">EMBL-EBI InterPro ↗</a></li>
+            <li><a href="https://www.uniprot.org/" target="_blank" rel="noopener">UniProtKB ↗</a></li>
+            <li><a href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">NCBI GenBank &amp; PubMed ↗</a></li>
+            <li><a href="https://globalrust.org/" target="_blank" rel="noopener">Borlaug Global Rust Initiative ↗</a></li>
+            <li><a href="https://npgsweb.ars-grin.gov/gringlobal/search" target="_blank" rel="noopener">USDA-ARS GRIN-Global ↗</a></li>
+            <li><a href="https://www.seedstor.ac.uk/" target="_blank" rel="noopener">JIC SeedStor (UK) ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © 2026 <strong>RustAtlas</strong> · Curated by Innocent Kwaku Dorvlo · Concept inspired by <span class="italic">Dorvlo, Ni &amp; Wang (Trends in Plant Science, 2025)</span>
+        </div>
+        <div class="flex-row" style="gap:0.75rem;">
+          <span>Open Access (CC BY 4.0)</span>
+          <span>·</span>
+          <button onclick="navigateTo('home','news')">Release Notes</button>
+          <span>·</span>
+          <button onclick="navigateTo('resources','protocols')">Phenotyping Scales</button>
+          <span>·</span>
+          <button onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to Top ↑</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Phenotype Image Zoom Lightbox -->
+  <div id="phenotype-lightbox" class="img-lightbox hidden" onclick="if(event.target===this) closePhenotypeLightbox()">
+    <div class="img-lightbox-card">
+      <div class="img-lightbox-head">
+        <strong id="lightbox-title" style="font-size:0.88rem;">Phenotype Reference Plate</strong>
+        <button class="btn btn-outline btn-xs" style="color:#ffffff;border-color:rgba(255,255,255,0.4);" onclick="closePhenotypeLightbox()">Close ✕</button>
+      </div>
+      <div class="img-lightbox-body">
+        <img id="lightbox-img" src="" alt="Full resolution rust phenotype plate" />
+      </div>
+      <div id="lightbox-cap" class="img-lightbox-cap"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>

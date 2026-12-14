@@ -3,6 +3,7 @@ __pycache__/
 *.pyo
 .DS_Store
 .git/
+docs/
 tests/
 data/blastdb/*.ndb
 data/blastdb/*.nhr

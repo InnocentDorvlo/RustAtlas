@@ -178,8 +178,72 @@ function loadFastaIntoTextarea(evt, targetId) {
   reader.readAsText(f);
 }
 
+// Runtime API Base & Static GitHub Pages Mode Support
+const _urlParams = new URLSearchParams(window.location.search);
+if (_urlParams.get('api')) {
+  localStorage.setItem('rustatlas_api_base', _urlParams.get('api').replace(/\/+$/, ''));
+} else if (_urlParams.get('api') === '') {
+  localStorage.removeItem('rustatlas_api_base');
+}
+const API_BASE = (window.RUSTATLAS_API_BASE || localStorage.getItem('rustatlas_api_base') || '').replace(/\/+$/, '');
+const IS_STATIC_PAGES = !API_BASE && (window.location.hostname.endsWith('github.io') || window.location.protocol === 'file:');
+const STATIC_CACHE = {};
+
+async function _loadStaticBundle(path) {
+  if (!STATIC_CACHE[path]) {
+    const r = await fetch(path);
+    if (!r.ok) throw new Error(`Static data not found: ${path} (HTTP ${r.status})`);
+    STATIC_CACHE[path] = await r.json();
+  }
+  return STATIC_CACHE[path];
+}
+
+function _resolveApiUrl(url) {
+  if (!url.startsWith('/api/')) return url;
+  return API_BASE ? `${API_BASE}${url}` : url;
+}
+
 async function apiGet(url) {
-  const r = await fetch(url);
+  if (IS_STATIC_PAGES && url.startsWith('/api/')) {
+    const [pathOnly, qs] = url.split('?');
+    const directMap = {
+      '/api/overview': 'api/overview.json',
+      '/api/genes': 'api/genes.json',
+      '/api/uncloned': 'api/uncloned.json',
+      '/api/pangenome': 'api/pangenome.json',
+      '/api/ems': 'api/ems.json',
+      '/api/avr': 'api/avr.json',
+      '/api/blast/info': 'api/blast/info.json',
+      '/api/blast/databases': 'api/blast/databases.json',
+      '/api/literature': 'api/literature.json',
+    };
+    if (directMap[pathOnly]) {
+      const data = await _loadStaticBundle(directMap[pathOnly]);
+      if (pathOnly === '/api/genes' && qs) {
+        const sp = new URLSearchParams(qs);
+        const dis = (sp.get('disease') || '').toLowerCase();
+        if (dis) return data.filter((g) => String(g.disease || '').toLowerCase().includes(dis));
+      }
+      return data;
+    }
+    const seqMatch = pathOnly.match(/^\/api\/genes\/([^/]+)\/sequence$/);
+    if (seqMatch) {
+      const sym = decodeURIComponent(seqMatch[1]);
+      const allSeq = await _loadStaticBundle('api/gene_sequences.json');
+      if (allSeq[sym]) return allSeq[sym];
+      throw new Error(`No verified sequence cached for ${sym}`);
+    }
+    const geneMatch = pathOnly.match(/^\/api\/genes\/([^/]+)$/);
+    if (geneMatch) {
+      const sym = decodeURIComponent(geneMatch[1]);
+      const allDet = await _loadStaticBundle('api/gene_details.json');
+      if (allDet[sym]) return allDet[sym];
+      throw new Error(`Gene ${sym} not found in static snapshot`);
+    }
+    throw new Error('Live NCBI/UniProt/BLAST backend endpoint requires the RustAtlas Docker server (deploy free from GitHub to Render or Hugging Face Spaces, then pass ?api=YOUR_BACKEND_URL).');
+  }
+
+  const r = await fetch(_resolveApiUrl(url));
   if (!r.ok) {
     const err = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
     throw new Error(err.error || `HTTP ${r.status}`);
@@ -188,7 +252,10 @@ async function apiGet(url) {
 }
 
 async function apiPost(url, payload) {
-  const r = await fetch(url, {
+  if (IS_STATIC_PAGES && url.startsWith('/api/')) {
+    throw new Error('This live compute tool (BLAST+, Primer-BLAST, si-Fi21, InterProScan 5, or PhytoPathKit) requires the RustAtlas Docker backend. Deploy this GitHub repo to Render.com or Hugging Face Spaces (free) to enable all live compute tools.');
+  }
+  const r = await fetch(_resolveApiUrl(url), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -230,12 +297,12 @@ const PAGE_META = window.PAGE_META = {
   'genes/cloned': {
     title: 'Cloned Wheat Rust R-Genes Catalog',
     sub: '48 curated cloned leaf, stripe, and stem rust resistance genes with verified NCBI & 1-click EMBL-EBI InterPro accessions.',
-    actions: '<a class="btn btn-outline btn-sm" href="/api/export/genes.csv">Export Cloned CSV</a><a class="btn btn-primary btn-sm" href="/api/export/cloned_cds.fasta">Download CDS FASTA</a>',
+    actions: '<a class="btn btn-outline btn-sm" href="api/export/genes.csv" download="rust_atlas_cloned_genes.csv">Export Cloned CSV</a><a class="btn btn-primary btn-sm" href="api/export/cloned_cds.fasta" download="RustAtlas_Verified_Cloned_RGenes_CDS.fasta">Download CDS FASTA</a>',
   },
   'genes/uncloned': {
     title: 'Uncloned Mapped Wheat Rust Loci',
     sub: '34 genetically mapped breeding loci awaiting molecular gene isolation — strictly isolated from cloned sequence databases.',
-    actions: '<a class="btn btn-outline btn-sm" href="/api/export/uncloned.csv">Export Uncloned CSV</a>',
+    actions: '<a class="btn btn-outline btn-sm" href="api/export/uncloned.csv" download="rust_atlas_uncloned_loci.csv">Export Uncloned CSV</a>',
   },
   'genes/idiogram': {
     title: '21-Chromosome Hexaploid Wheat Idiogram',

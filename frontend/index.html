@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RustAtlas — Wheat Rust Resistance Genomics &amp; Molecular Breeding Portal</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- Sticky Header -->
@@ -1747,28 +1747,28 @@
                     <strong>Verified Cloned R-Genes Spliced CDS (FASTA)</strong>
                     <div class="xs muted">41 full-length NCBI-verified nucleotide CDS sequences</div>
                   </div>
-                  <a class="btn btn-primary btn-sm" href="/api/export/cloned_cds.fasta">Download .fasta</a>
+                  <a class="btn btn-primary btn-sm" href="api/export/cloned_cds.fasta" download="RustAtlas_Verified_Cloned_RGenes_CDS.fasta">Download .fasta</a>
                 </div>
                 <div class="card-subtle flex-between">
                   <div>
                     <strong>Verified Cloned R-Genes Proteins (FASTA)</strong>
                     <div class="xs muted">41 exact-translation protein sequences (CDS = 3×AA+3)</div>
                   </div>
-                  <a class="btn btn-primary btn-sm" href="/api/export/cloned_prot.fasta">Download .fasta</a>
+                  <a class="btn btn-primary btn-sm" href="api/export/cloned_prot.fasta" download="RustAtlas_Verified_Cloned_RGenes_Proteins.fasta">Download .fasta</a>
                 </div>
                 <div class="card-subtle flex-between">
                   <div>
                     <strong>Cloned R-Genes Complete Metadata Table (CSV)</strong>
                     <div class="xs muted">48 cloned genes with NCBI, InterPro, UniProt, CNV &amp; citations</div>
                   </div>
-                  <a class="btn btn-dark btn-sm" href="/api/export/genes.csv">Download .csv</a>
+                  <a class="btn btn-dark btn-sm" href="api/export/genes.csv" download="rust_atlas_cloned_genes.csv">Download .csv</a>
                 </div>
                 <div class="card-subtle flex-between">
                   <div>
                     <strong>Mapped / Uncloned Loci Table (CSV)</strong>
                     <div class="xs muted">34 uncloned loci with markers, bottlenecks &amp; cloning strategies</div>
                   </div>
-                  <a class="btn btn-dark btn-sm" href="/api/export/uncloned.csv">Download .csv</a>
+                  <a class="btn btn-dark btn-sm" href="api/export/uncloned.csv" download="rust_atlas_uncloned_loci.csv">Download .csv</a>
                 </div>
               </div>
             </div>
@@ -1883,10 +1883,10 @@
         <div>
           <h4 class="footer-heading">Data &amp; Community</h4>
           <ul class="footer-links">
-            <li><a href="/api/export/cloned_cds.fasta">Verified CDS FASTA (.fasta)</a></li>
-            <li><a href="/api/export/cloned_prot.fasta">Verified Protein FASTA (.fasta)</a></li>
-            <li><a href="/api/export/genes.csv">Cloned Genes Table (.csv)</a></li>
-            <li><a href="/api/export/uncloned.csv">Uncloned Loci Table (.csv)</a></li>
+            <li><a href="api/export/cloned_cds.fasta" download="RustAtlas_Verified_Cloned_RGenes_CDS.fasta">Verified CDS FASTA (.fasta)</a></li>
+            <li><a href="api/export/cloned_prot.fasta" download="RustAtlas_Verified_Cloned_RGenes_Proteins.fasta">Verified Protein FASTA (.fasta)</a></li>
+            <li><a href="api/export/genes.csv" download="rust_atlas_cloned_genes.csv">Cloned Genes Table (.csv)</a></li>
+            <li><a href="api/export/uncloned.csv" download="rust_atlas_uncloned_loci.csv">Uncloned Loci Table (.csv)</a></li>
             <li><button onclick="navigateTo('resources','papers')">Cloning Literature (61 Papers)</button></li>
             <li><button onclick="navigateTo('resources','api')">Live REST API Explorer</button></li>
             <li><button onclick="navigateTo('resources','downloads')">Submit a Newly Cloned Locus</button></li>
@@ -1941,7 +1941,7 @@
     </div>
   </div>
 
-  <script src="/app.js"></script>
-  <script src="/i18n.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n.js"></script>
 </body>
 </html>
