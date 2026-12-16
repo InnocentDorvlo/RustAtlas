@@ -1,0 +1,1896 @@
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "@id": "https://innocentdorvlo.github.io/RustAtlas/",
+  "name": "RustAtlas / RustOmics Atlas (v2.5)",
+  "description": "Sequence-verified wheat rust resistance genomics, 56-subgenome super-pangenome, EMS mutational omics (MODP) ML gene prioritization, and molecular breeding portal.",
+  "url": "https://innocentdorvlo.github.io/RustAtlas/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "identifier": [
+    "https://doi.org/10.1016/j.tplants.2025.08.018",
+    "https://doi.org/10.5281/zenodo.24669076"
+  ],
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Innocent Kwaku Dorvlo",
+      "affiliation": "State Key Laboratory of Wheat Improvement, College of Agronomy, Shandong Agricultural University, Tai'an, China"
+    },
+    {
+      "@type": "Person",
+      "name": "Fei Ni"
+    },
+    {
+      "@type": "Person",
+      "name": "Hongwei Wang"
+    }
+  ],
+  "keywords": [
+    "Triticum aestivum",
+    "Wheat rust",
+    "Puccinia triticina",
+    "Puccinia striiformis",
+    "Puccinia graminis",
+    "EMS mutagenesis",
+    "MODP",
+    "NLR",
+    "WTK",
+    "Gene Ontology",
+    "Plant Ontology",
+    "Machine Learning"
+  ],
+  "dataset": [
+    {
+      "@type": "Dataset",
+      "name": "Cloned Wheat Rust R-Genes (48 loci, GO/PO standardized)",
+      "encodingFormat": [
+        "application/ld+json",
+        "text/csv",
+        "text/x-fasta"
+      ],
+      "variableMeasured": [
+        "Gene Ontology (GO)",
+        "Plant Ontology (PO)",
+        "EMS Loss-of-Function",
+        "56-Subgenome CNV"
+      ],
+      "hasPart": [
+        {
+          "@type": "Gene",
+          "identifier": "Lr1",
+          "name": "Lr1",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/EF439840.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "5DL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Lr10",
+          "name": "Lr10",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/AY270157.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "1AS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Lr13/Ne2",
+          "name": "Lr13/Ne2",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MW756036.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "2BS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009049"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Lr14a",
+          "name": "Lr14a",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MT123593.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "7BL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class IV: Membrane non-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515",
+                "GO:0016020"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Lr21",
+          "name": "Lr21",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/AH012974.2",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "1DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Lr22a",
+          "name": "Lr22a",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/KY064064.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "2DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009049"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Lr30/Lr.ace-4A",
+          "name": "Lr30/Lr.ace-4A",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/PV159345.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "4AL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class II: NLR-ID"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Lr34",
+          "name": "Lr34",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/FJ436983.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "7DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class V: APR transporter"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0055085",
+                "GO:0016020"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0009049"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Lr42",
+          "name": "Lr42",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/OK430880.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "1DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Lr47",
+          "name": "Lr47",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/OQ919262.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "7AS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Lr58",
+          "name": "Lr58",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/ON872165.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "2BL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class III: TKP/TKF"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0004672"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Lr67",
+          "name": "Lr67",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/KR604817.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "4DL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class V: APR transporter"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0055085",
+                "GO:0016020"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0009049"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Lr9/WTK6-vWA",
+          "name": "Lr9/WTK6-vWA",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/ON872165.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "6BL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class III: TKP/TKF"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0004672"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Rpg1",
+          "name": "Rpg1",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/AF509756.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "7HS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class III Comparator"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0004672"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr13a",
+          "name": "Sr13a",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MW033594.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "6AL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr13b",
+          "name": "Sr13b",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/KY825233.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "6AL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr13c",
+          "name": "Sr13c",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/KY825234.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "6AL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr21",
+          "name": "Sr21",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MG582649.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "2AL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr22",
+          "name": "Sr22",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/LN883743.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "7AL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr26",
+          "name": "Sr26",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MN531843.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "6AL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr27",
+          "name": "Sr27",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/Pending NCBI curation",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "3AL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr33",
+          "name": "Sr33",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/KF031297.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "1DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr35",
+          "name": "Sr35",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/KC573058.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "3AL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr39/Sr32",
+          "name": "Sr39/Sr32",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/PP538134.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "2BS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class III: TKP/TKF"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0004672"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr43/WTK",
+          "name": "Sr43/WTK",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/ON237711.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "7EL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class III: TKP/TKF"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0004672"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr45",
+          "name": "Sr45",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/LN883757.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "1DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr46",
+          "name": "Sr46",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MG851023.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "2DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr50",
+          "name": "Sr50",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/KT725812.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "1DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr60/WTK2",
+          "name": "Sr60/WTK2",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MK629714.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "5AS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class III: TKP/TKF"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0004672"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr61",
+          "name": "Sr61",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MN531844.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "6AL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr62/WTK5",
+          "name": "Sr62/WTK5",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MZ826707.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "1BS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class III: TKP/TKF"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0004672"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr9b",
+          "name": "Sr9b",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/OP219803.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "2BL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Sr9h",
+          "name": "Sr9h",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/OP219802.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "2BL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "SrTA10171",
+          "name": "SrTA10171",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/Pending NCBI curation",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "7DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "SrTA1662",
+          "name": "SrTA1662",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/Pending NCBI curation",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "1DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009047",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "WTK4",
+          "name": "WTK4",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MW295405.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "7DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class III Comparator"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0004672"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Yr10",
+          "name": "Yr10",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/AF149114.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "1BS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Yr15/WTK1",
+          "name": "Yr15/WTK1",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MN756016.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "1BS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class III: TKP/TKF"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0004672"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Yr27",
+          "name": "Yr27",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/Pending NCBI curation",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "2BS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Yr28",
+          "name": "Yr28",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MK288013.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "4DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Yr36/WKS1",
+          "name": "Yr36/WKS1",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/KT834968.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "6BS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class III: TKP/TKF"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0004672"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0009049"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Yr5",
+          "name": "Yr5",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MN273772.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "2BL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class II: NLR-ID"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Yr6",
+          "name": "Yr6",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/PQ112657.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "7BS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "Yr7",
+          "name": "Yr7",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MN273771.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "2BL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class II: NLR-ID"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "YrAS2388",
+          "name": "YrAS2388",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MK288013.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "4DS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class I: CC-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "YrNAM",
+          "name": "YrNAM",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/OP490604.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "1BS"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class IV: Membrane non-NLR"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515",
+                "GO:0003700"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "YrSP",
+          "name": "YrSP",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/Pending NCBI curation",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "2BL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class II: NLR-ID"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "Gene",
+          "identifier": "YrU1",
+          "name": "YrU1",
+          "sameAs": "https://www.ncbi.nlm.nih.gov/nuccore/MT018453.1",
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "chromosome_arm",
+              "value": "5AL"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "structural_class",
+              "value": "Class II: NLR-ID"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "GO",
+              "value": [
+                "GO:0006952",
+                "GO:0050832",
+                "GO:0045087",
+                "GO:0009626",
+                "GO:0043531",
+                "GO:0005515"
+              ]
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "PO",
+              "value": [
+                "PO:0009025",
+                "PO:0025034"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

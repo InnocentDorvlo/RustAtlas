@@ -22,6 +22,17 @@
     "doi": "10.1038/s41467-026-76091-5"
   },
   {
+    "key": "Dorvlo2025_TiPS",
+    "genes": "RustOmics Atlas / MODP / YrNAM",
+    "category": "Reviews & Genomics",
+    "title": "Harnessing ethyl methanesulfonate (EMS) mutagenesis and multi-omics for wheat rust resistance gene discovery",
+    "authors": "Dorvlo, I. K., Ni, F., & Wang, H.",
+    "journal": "Trends in Plant Science",
+    "year": 2025,
+    "volume": "Technology of the Month",
+    "doi": "10.1016/j.tplants.2025.08.018"
+  },
+  {
     "key": "Jin2025_AvrLr15",
     "genes": "AvrLr15 Molecular Marker",
     "category": "Effectors & Avr",

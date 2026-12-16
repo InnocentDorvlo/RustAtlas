@@ -20,6 +20,12 @@ sys.path.insert(0, str(ROOT))
 from backend.blast_engine import get_blast_info
 from backend.family_verifier import get_verified_gene_sequences
 from backend.genome_registry import list_registered_genomes
+from backend.ml_prioritizer import load_models
+from backend.ai_omics_suite import (
+    build_interaction_network,
+    build_jsonld_dataset,
+    build_ontology_catalog,
+)
 from backend.server import (
     _get_conn,
     _rows_to_dicts,
@@ -72,6 +78,12 @@ def build_pages() -> None:
     _write_json(api_dir / "blast" / "info.json", blast_info)
     _write_json(api_dir / "blast" / "databases.json", genomes)
     _write_json(api_dir / "literature.json", literature)
+    _write_json(api_dir / "ai" / "models.json", load_models())
+    _write_json(api_dir / "ai" / "network.json", build_interaction_network())
+    _write_json(api_dir / "ai" / "ontology.json", build_ontology_catalog())
+    (exp_dir / "rustatlas_bioschemas.jsonld").write_text(
+        json.dumps(build_jsonld_dataset(), indent=2, ensure_ascii=False), encoding="utf-8"
+    )
 
     # 2. All 48 gene detail records + verified sequences
     details = {}

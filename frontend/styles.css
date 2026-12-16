@@ -1320,3 +1320,38 @@ footer.site-footer {
   color: #ffffff;
   box-shadow: 0 1px 3px rgba(17, 62, 44, 0.25);
 }
+
+/* AI Copilot Chat Feed */
+.ai-chat-feed {
+  max-height: 410px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  background: #f6faf7;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+.ai-chat-user {
+  align-self: flex-end;
+  max-width: 82%;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px 12px 2px 12px;
+  font-size: 0.84rem;
+  line-height: 1.48;
+}
+.ai-chat-bot {
+  align-self: flex-start;
+  max-width: 92%;
+  background: #ffffff;
+  color: var(--text-main);
+  border: 1px solid #d5e4dc;
+  border-left: 3px solid var(--accent-gold);
+  padding: 0.7rem 0.9rem;
+  border-radius: 2px 12px 12px 12px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}

@@ -95,6 +95,15 @@
             <button class="dropdown-item" data-group="tools" data-sub="proteinsearch" onclick="navigateTo('tools','proteinsearch')">
               <span>NCBI &amp; UniProt Live Search</span><span class="dropdown-sub">Live NCBI Nucleotide, Protein, Gene, PubMed &amp; UniProt</span>
             </button>
+            <button class="dropdown-item" data-group="tools" data-sub="aiprioritize" onclick="navigateTo('tools','aiprioritize')">
+              <span>AI Gene Prioritizer (RF + NN)</span><span class="dropdown-sub">MODP Random Forest &amp; Neural Network EMS ranking</span>
+            </button>
+            <button class="dropdown-item" data-group="tools" data-sub="network" onclick="navigateTo('tools','network')">
+              <span>Host–Pathogen AI Network</span><span class="dropdown-sub">Interactive Avr–R–GO immunity network &amp; hubs</span>
+            </button>
+            <button class="dropdown-item" data-group="tools" data-sub="copilot" onclick="navigateTo('tools','copilot')">
+              <span>RustAtlas AI Copilot</span><span class="dropdown-sub">Grounded EN / 中文 Q&amp;A across DB &amp; 62 papers</span>
+            </button>
           </div></div>
         </div>
 
@@ -188,6 +197,8 @@
             <button class="tag-pill" onclick="navigateTo('tools','vigs')">si-Fi21 VIGS</button>
             <button class="tag-pill" onclick="navigateTo('tools','interpro')">InterProScan 5</button>
             <button class="tag-pill" onclick="navigateTo('tools','proteinsearch')">NCBI Live Search</button>
+            <button class="tag-pill" style="background:rgba(253,230,138,0.22);border-color:rgba(253,230,138,0.55);color:#fde68a;" onclick="navigateTo('tools','aiprioritize')">AI Gene Prioritizer (RF+NN)</button>
+            <button class="tag-pill" style="background:rgba(253,230,138,0.22);border-color:rgba(253,230,138,0.55);color:#fde68a;" onclick="navigateTo('tools','copilot')">Ask RustAtlas AI</button>
           </div>
         </div>
       </div>
@@ -1382,6 +1393,114 @@
             <div id="prot-search-results"></div>
           </div>
         </div>
+
+        <!-- Tools: AI MODP Candidate R-Gene Prioritizer (Random Forest + Neural Network MLP) -->
+        <div id="tools-aiprioritize" class="sub-panel hidden">
+          <div class="card mb-2">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">MODP Machine Learning Candidate R-Gene Prioritizer (Random Forest + Neural Network)</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Implements Stage 3 of <span class="italic">Dorvlo, Ni &amp; Wang (Trends in Plant Science, 2025; doi:10.1016/j.tplants.2025.08.018)</span>: integrates EMS mutagenesis, domain architecture, transcriptomics, metabolomics, and GO/PO ontology to pinpoint causal resistance genes among thousands of EMS point mutations.</p>
+              </div>
+              <span class="badge badge-teal">scikit-learn RF (30) + MLP</span>
+            </div>
+            <div id="ai-ml-summary-strip" class="mb-2"></div>
+
+            <div class="grid-2 mt-2">
+              <div class="card-subtle">
+                <h4 class="card-title mb-1" style="font-size:0.88rem;">Random Forest Learned Multi-Omics Feature Importances</h4>
+                <div id="ai-feature-importance-bars"></div>
+              </div>
+              <div class="card-subtle">
+                <h4 class="card-title mb-1" style="font-size:0.88rem;">Single-Gene Interactive Multi-Omics Scorer</h4>
+                <div class="grid-3 mb-1" style="gap:0.45rem;">
+                  <div><label class="field-label">Gene ID</label><input id="ai-s-gene" class="input" value="YrNAM_candidate" /></div>
+                  <div><label class="field-label">EMS Mutants (0–10)</label><input id="ai-s-ems" type="number" min="0" max="10" step="1" class="input" value="5" /></div>
+                  <div><label class="field-label">G→A/C→T Ratio</label><input id="ai-s-canon" type="number" min="0" max="1" step="0.1" class="input" value="1.0" /></div>
+                  <div><label class="field-label">Variant Severity (0–1)</label><input id="ai-s-sev" type="number" min="0" max="1" step="0.05" class="input" value="1.0" /></div>
+                  <div><label class="field-label">Immunity Domain (0–1)</label><input id="ai-s-dom" type="number" min="0" max="1" step="0.05" class="input" value="0.85" /></div>
+                  <div><label class="field-label">RNA-seq log₂FC</label><input id="ai-s-rna" type="number" min="0" max="8" step="0.2" class="input" value="4.4" /></div>
+                  <div><label class="field-label">Metabolomics (0–1)</label><input id="ai-s-metab" type="number" min="0" max="1" step="0.05" class="input" value="0.72" /></div>
+                  <div><label class="field-label">GO / PO Support (0–1)</label><input id="ai-s-gopo" type="number" min="0" max="1" step="0.05" class="input" value="0.92" /></div>
+                  <div><label class="field-label">Interval Support (0–1)</label><input id="ai-s-int" type="number" min="0" max="1" step="0.1" class="input" value="1.0" /></div>
+                </div>
+                <button class="btn btn-primary btn-sm mb-1" onclick="runSingleCandidateMl()">Score Single Candidate (RF + NN)</button>
+                <div id="ai-single-result"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Batch MODP Candidate Table Prioritization (MutRenSeq / MutChromSeq / STAM / MutIsoSeq)</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Load a real wheat rust cloning benchmark or paste your own TSV/CSV candidate matrix to run side-by-side Random Forest + Neural Network ranking with per-feature attribution.</p>
+              </div>
+              <div class="flex-row" style="gap:0.4rem;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-xs" onclick="loadModpDemo('yrnam_stam')">YrNAM STAM Demo</button>
+                <button class="btn btn-outline btn-xs" onclick="loadModpDemo('sr35_mutrenseq')">Sr35 MutRenSeq Demo</button>
+                <button class="btn btn-outline btn-xs" onclick="loadModpDemo('multiomics_tapal_lr47')">Lr47 + TaPAL Multi-Omics</button>
+              </div>
+            </div>
+            <textarea id="ai-modp-tsv" class="textarea mono mb-2" style="min-height:130px;font-size:0.75rem;"></textarea>
+            <div class="flex-row mb-2" style="gap:0.5rem;">
+              <button class="btn btn-primary" onclick="runModpPrioritization()">Run RF + Neural Network Prioritization</button>
+              <button class="btn btn-outline" onclick="exportPrioritizedCsv()">Export Prioritized CSV</button>
+            </div>
+            <div id="ai-modp-results"></div>
+          </div>
+        </div>
+
+        <!-- Tools: Interactive Host-Pathogen AI Network -->
+        <div id="tools-network" class="sub-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Host–Pathogen Interaction &amp; Multi-Omics Immunity Network</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Interactive 4-layer network connecting virulent rust races, cognate <span class="italic">Avr</span> effectors, cloned wheat <span class="italic">R</span>-genes, and GO/PO immunity pathways. Click any node to inspect degree centrality &amp; connections.</p>
+              </div>
+              <span class="badge badge-teal" id="ai-network-stats">Loading network...</span>
+            </div>
+            <div class="flex-row mb-2" style="gap:0.4rem;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-xs" onclick="setNetworkFilter('all')">All 3 Rusts</button>
+              <button class="btn btn-outline btn-xs" onclick="setNetworkFilter('stem')">Stem Rust (Pgt / Ug99)</button>
+              <button class="btn btn-outline btn-xs" onclick="setNetworkFilter('leaf')">Leaf Rust (Pt)</button>
+              <button class="btn btn-outline btn-xs" onclick="setNetworkFilter('stripe')">Stripe Rust (Pst)</button>
+            </div>
+            <div id="ai-network-svg-wrap" class="mb-2"></div>
+            <div id="ai-network-inspector" class="card-subtle"></div>
+          </div>
+        </div>
+
+        <!-- Tools: Grounded RustAtlas AI Copilot (EN & 中文) -->
+        <div id="tools-copilot" class="sub-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">RustAtlas AI Copilot (Database-Grounded RAG &amp; Tool Assistant)</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Strictly grounded in your 48 verified cloned <span class="italic">R</span>-genes, 34 uncloned loci, 62 CrossRef publications, GO/PO ontology, and live tools — zero hallucinated accessions. Ask in English or 中文.</p>
+              </div>
+              <span class="badge badge-teal">Zero-Hallucination RAG</span>
+            </div>
+            <div class="flex-row mb-2" style="gap:0.35rem;flex-wrap:wrap;">
+              <button class="tag-pill" onclick="setCopilotPrompt('How was YrNAM cloned via STAM/MutIsoSeq?')">YrNAM STAM cloning</button>
+              <button class="tag-pill" onclick="setCopilotPrompt('Recommend a durable 3-rust gene pyramid avoiding 2BS conflict')">3-Rust Durable Pyramid</button>
+              <button class="tag-pill" onclick="setCopilotPrompt('Cloning strategy and markers for uncloned Lr28 on 4AL')">Uncloned Lr28 (4AL)</button>
+              <button class="tag-pill" onclick="setCopilotPrompt('Compare Lr34 and Lr67 APR mechanisms and GO terms')">Lr34 vs Lr67 APR</button>
+              <button class="tag-pill" onclick="setCopilotPrompt('Design BSMV-VIGS and KASP primers for Lr47')">Lr47 VIGS &amp; KASP</button>
+              <button class="tag-pill" onclick="setCopilotPrompt('请总结 Sr35 与 AvrSr35 抗病小体 PDB 7XE0 互作机制')">中文：Sr35 抗病小体</button>
+            </div>
+            <div id="ai-copilot-feed" class="ai-chat-feed mb-2">
+              <div class="ai-chat-bot">
+                <strong>RustAtlas AI Copilot:</strong> Ask me any question about cloned wheat rust resistance genes (<span class="italic">Lr/Sr/Yr</span>), uncloned loci, EMS/MODP cloning strategies, durable gene pyramiding, or VIGS/KASP marker design — in English or 中文!
+              </div>
+            </div>
+            <div class="flex-row" style="gap:0.5rem;">
+              <input id="ai-copilot-input" class="input" style="flex:1;" placeholder="Ask RustAtlas AI in English or 中文 (e.g., How was YrNAM cloned? / Lr28 推荐克隆策略)..." onkeydown="if(event.key==='Enter') runAiCopilot();" />
+              <button class="btn btn-primary" onclick="runAiCopilot()">Ask AI</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1770,6 +1889,13 @@
                   </div>
                   <a class="btn btn-dark btn-sm" href="api/export/uncloned.csv" download="rust_atlas_uncloned_loci.csv">Download .csv</a>
                 </div>
+                <div class="card-subtle flex-between">
+                  <div>
+                    <strong>Bioschemas GO / PO Standardized Catalog (JSON-LD)</strong>
+                    <div class="xs muted">Stage 2 harmonized Schema.org JSON-LD with Gene &amp; Plant Ontology terms</div>
+                  </div>
+                  <a class="btn btn-primary btn-sm" href="api/export/rustatlas_bioschemas.jsonld" download="RustAtlas_Bioschemas_GO_PO.jsonld">Download .jsonld</a>
+                </div>
               </div>
             </div>
 
@@ -1820,6 +1946,61 @@
                   <span id="sub-form-status" class="small muted"></span>
                 </div>
               </form>
+            </div>
+          </div>
+
+          <!-- Stage 2: GO/PO Ontological Standardization & MIAME/MSI QC Pipeline -->
+          <div class="grid-2 mt-2">
+            <div class="card">
+              <div class="flex-between mb-1">
+                <h3 class="card-title" style="margin:0;">GO &amp; PO Ontological Standardization (Stage 2)</h3>
+                <input id="ont-filter" class="input" style="max-width:190px;padding:0.28rem 0.55rem;font-size:0.76rem;" placeholder="Filter gene or GO/PO..." oninput="renderOntologyPanel()" />
+              </div>
+              <p class="xs muted mb-1">Controlled vocabulary mapping across all 48 cloned wheat rust <span class="italic">R</span>-genes following <span class="italic">Dorvlo, Ni &amp; Wang (2025)</span>.</p>
+              <div class="xs mb-1"><strong>Gene Ontology (GO):</strong></div>
+              <div id="ont-go-pills" class="modifier-pills mb-2"></div>
+              <div class="xs mb-1"><strong>Plant Ontology (PO):</strong></div>
+              <div id="ont-po-pills" class="modifier-pills mb-2"></div>
+              <div class="table-wrap" style="max-height:240px;overflow:auto;">
+                <table class="data-table">
+                  <thead><tr><th>Gene</th><th>Arm</th><th>Gene Ontology (GO)</th><th>Plant Ontology (PO)</th></tr></thead>
+                  <tbody id="ont-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title mb-1">MIAME / MSI Multi-Omics Metadata QC Validator</h3>
+              <p class="xs muted mb-2">Pre-submission quality control checking harmonized formats (<span class="mono">FASTA, BAM, VCF, JSON-LD</span>), EMS mutant replication, GO/PO annotation, and MIAME/MSI metadata compliance.</p>
+              <div class="grid-3 mb-1">
+                <div>
+                  <label class="field-label">Data Format</label>
+                  <select id="qc-format" class="select">
+                    <option value="FASTA">FASTA</option>
+                    <option value="BAM">BAM</option>
+                    <option value="VCF">VCF</option>
+                    <option value="JSON-LD">JSON-LD</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">EMS Mutants (M₂)</label>
+                  <input id="qc-ems-n" type="number" min="0" max="20" value="4" class="input" />
+                </div>
+                <div>
+                  <label class="field-label">Metadata Standard</label>
+                  <select id="qc-standard" class="select">
+                    <option value="MIAME">MIAME (Transcriptomics)</option>
+                    <option value="MSI">MSI (Metabolomics)</option>
+                    <option value="MIAME+MSI">MIAME + MSI Combined</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex-row mb-2" style="gap:1rem;">
+                <label class="xs"><input id="qc-has-ont" type="checkbox" checked /> GO / PO Ontology Attached</label>
+                <label class="xs"><input id="qc-has-raw" type="checkbox" checked /> Raw Reads &amp; Race Metadata Verified</label>
+              </div>
+              <button class="btn btn-primary btn-sm mb-2" onclick="runMiameMsiQc()">Run Stage 2 QC Audit</button>
+              <div id="qc-result-box"></div>
             </div>
           </div>
         </div>
@@ -1912,7 +2093,7 @@
 
       <div class="footer-bottom">
         <div>
-          © 2026 <strong>RustAtlas</strong> · Curated by Innocent Kwaku Dorvlo · Concept inspired by <span class="italic">Dorvlo, Ni &amp; Wang (Trends in Plant Science, 2025)</span>
+          © 2026 <strong>RustAtlas / RustOmics Atlas</strong> · Curated by Innocent Kwaku Dorvlo (Shandong Agricultural University) · <a href="https://doi.org/10.1016/j.tplants.2025.08.018" target="_blank" rel="noopener" style="color:#fde68a;">Dorvlo, Ni &amp; Wang (Trends in Plant Science, 2025)</a>
         </div>
         <div class="flex-row" style="gap:0.75rem;">
           <span>Open Access (CC BY 4.0)</span>
@@ -1942,6 +2123,7 @@
   </div>
 
   <script src="app.js"></script>
+  <script src="ai_suite.js"></script>
   <script src="i18n.js"></script>
 </body>
 </html>

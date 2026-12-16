@@ -58,6 +58,13 @@ from backend.genome_registry import (
     start_background_indexing,
     start_uploaded_reference_indexing,
 )
+from backend.ml_prioritizer import load_models, score_candidates
+from backend.ai_omics_suite import (
+    answer_copilot_query,
+    build_interaction_network,
+    build_jsonld_dataset,
+    build_ontology_catalog,
+)
 from phytopath.rgene_hunt import scan_immune_receptors
 from phytopath.effectorscope import profile_effectors
 from phytopath.durablestack.marker_designer import design_diagnostic_markers
@@ -659,6 +666,15 @@ class RustAtlasHandler(BaseHTTPRequestHandler):
                 if not fa.exists():
                     return self._send_json({"error": "Verified Protein FASTA not found"}, status=404)
                 return self._send_bytes(fa.read_bytes(), "text/plain; charset=utf-8", "RustAtlas_Verified_Cloned_RGenes_Proteins.fasta")
+            if path == "/api/ai/models":
+                return self._send_json(load_models())
+            if path == "/api/ai/network":
+                return self._send_json(build_interaction_network())
+            if path == "/api/ai/ontology":
+                return self._send_json(build_ontology_catalog())
+            if path == "/api/export/rustatlas_bioschemas.jsonld":
+                jld = json.dumps(build_jsonld_dataset(), indent=2, ensure_ascii=False).encode("utf-8")
+                return self._send_bytes(jld, "application/ld+json; charset=utf-8", "RustAtlas_Bioschemas_GO_PO.jsonld")
 
             # Serve static frontend assets
             rel = "index.html" if path in ("/", "") else path.lstrip("/")
@@ -751,6 +767,15 @@ class RustAtlasHandler(BaseHTTPRequestHandler):
                 return self._send_json(design_primer_blast(payload))
             if parsed.path == "/api/tools/primer_blast/check":
                 return self._send_json(check_existing_primers(payload))
+            if parsed.path == "/api/ai/prioritize":
+                cands = payload.get("candidates")
+                if not isinstance(cands, list) or not cands:
+                    return self._send_json({"error": "Provide a non-empty 'candidates' list."}, status=400)
+                return self._send_json(score_candidates(cands))
+            if parsed.path == "/api/ai/copilot":
+                q = str(payload.get("query", "")).strip()
+                lang = str(payload.get("lang", "en")).strip()
+                return self._send_json(answer_copilot_query(q, lang=lang))
             if parsed.path == "/api/submissions":
                 sym = str(payload.get("symbol", "")).strip()
                 if not sym:

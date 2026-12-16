@@ -42,6 +42,9 @@
     'tools/ems': ['EMS 变异检测器', 'WT 与突变型密码子 / P-loop 检测及 EMS 突变库'],
     'tools/workbench': ['受体与效应子扫描', 'PhytoPathKit 实时 NLR / WTK / Avr 扫描'],
     'tools/proteinsearch': ['NCBI 与 UniProt 实时检索', '实时检索 NCBI 核酸、蛋白、基因、PubMed 与 UniProt'],
+    'tools/aiprioritize': ['AI 候选基因排序 (RF + NN)', 'MODP 随机森林与神经网络 EMS 多组学排序'],
+    'tools/network': ['寄主–病原 AI 互作网络', '交互式 Avr–R–GO 免疫网络与节点中心性'],
+    'tools/copilot': ['RustAtlas AI 智能助手', '基于核验库与 62 篇文献的中英双语问答'],
 
     'breeding/registry': ['分子标记登记库', 'KASP / STS / SSR / CAPS 标记及 TSV 导出'],
     'breeding/pyramid': ['基因聚合与持久抗性', '冲突诊断与 20 季双核协同进化模拟'],
@@ -119,6 +122,18 @@
     'tools/proteinsearch': {
       title: 'NCBI 与 UniProt 实时检索中心',
       sub: '实时调用 NCBI E-utilities 检索核酸 (GenBank/RefSeq)、蛋白、基因、PubMed 与 UniProtKB，并一键发送至各工具。',
+    },
+    'tools/aiprioritize': {
+      title: 'MODP 机器学习候选 R 基因排序器 (Random Forest + Neural Network)',
+      sub: '基于 scikit-learn 随机森林 (30 树) 与多层感知机神经网络，从 EMS 多组学数据中精准排序因果小麦锈病抗病基因 (Dorvlo, Ni & Wang, Trends Plant Sci. 2025)。',
+    },
+    'tools/network': {
+      title: '寄主–病原互作与多组学免疫网络分析',
+      sub: '交互式四层网络关联锈菌生理小种、Avr 效应子、已克隆小麦 R 基因及 GO/PO 免疫通路，实时计算节点度中心性。',
+    },
+    'tools/copilot': {
+      title: 'RustAtlas AI 智能助手（零幻觉 RAG 与工具路由）',
+      sub: '严格锚定 48 个已克隆基因、34 个未克隆位点、62 篇 CrossRef 文献与实验工具，支持中英双语精准检索。',
     },
     'breeding/registry': {
       title: '已验证诊断分子标记登记库',
@@ -642,6 +657,35 @@
     'Publication DOI': '发表文献 DOI',
     'Diagnostic Markers / Curation Notes': '诊断分子标记 / 审编备注',
     'Submit to Curation Queue': '提交至审编队列',
+    'AI Gene Prioritizer (RF+NN)': 'AI 基因排序 (RF+NN)',
+    'Ask RustAtlas AI': '询问 RustAtlas AI',
+    'MODP Machine Learning Candidate R-Gene Prioritizer (Random Forest + Neural Network)': 'MODP 机器学习候选 R 基因排序器（随机森林 + 神经网络）',
+    'Random Forest Learned Multi-Omics Feature Importances': '随机森林多组学特征重要性权重',
+    'Single-Gene Interactive Multi-Omics Scorer': '单基因交互式多组学实时评分器',
+    'Score Single Candidate (RF + NN)': '单基因评分 (RF + NN)',
+    'Batch MODP Candidate Table Prioritization (MutRenSeq / MutChromSeq / STAM / MutIsoSeq)': '批量 MODP 候选基因表排序 (MutRenSeq / MutChromSeq / STAM / MutIsoSeq)',
+    'Load a real wheat rust cloning benchmark or paste your own TSV/CSV candidate matrix to run side-by-side Random Forest + Neural Network ranking with per-feature attribution.': '加载真实小麦锈病克隆基准数据，或粘贴您的 TSV/CSV 候选矩阵，并行运行随机森林与神经网络排序及单特征归因解释。',
+    'YrNAM STAM Demo': 'YrNAM STAM 基准',
+    'Sr35 MutRenSeq Demo': 'Sr35 MutRenSeq 基准',
+    'Lr47 + TaPAL Multi-Omics': 'Lr47 + TaPAL 多组学基准',
+    'Run RF + Neural Network Prioritization': '运行随机森林 + 神经网络排序',
+    'Export Prioritized CSV': '导出排序结果 CSV',
+    'Host–Pathogen Interaction & Multi-Omics Immunity Network': '寄主–病原互作与多组学免疫网络',
+    'Interactive 4-layer network connecting virulent rust races, cognate Avr effectors, cloned wheat R-genes, and GO/PO immunity pathways. Click any node to inspect degree centrality & connections.': '交互式四层网络关联强毒锈菌小种、对应 Avr 效应子、已克隆小麦 R 基因及 GO/PO 免疫通路。点击任意节点即可查看度中心性与连接关系。',
+    'All 3 Rusts': '全部三种锈病',
+    'Stem Rust (Pgt / Ug99)': '秆锈病 (Pgt / Ug99)',
+    'Leaf Rust (Pt)': '叶锈病 (Pt)',
+    'Stripe Rust (Pst)': '条锈病 (Pst)',
+    'RustAtlas AI Copilot (Database-Grounded RAG & Tool Assistant)': 'RustAtlas AI 智能助手（基于核验数据库的 RAG 与工具助手）',
+    'Strictly grounded in your 48 verified cloned R-genes, 34 uncloned loci, 62 CrossRef publications, GO/PO ontology, and live tools — zero hallucinated accessions. Ask in English or 中文.': '严格基于 48 个已核验克隆 R 基因、34 个未克隆位点、62 篇 CrossRef 文献、GO/PO 本体及实时分析工具——零登录号幻觉，支持中英双语提问。',
+    'Ask AI': '提问 AI',
+    'GO & PO Ontological Standardization (Stage 2)': 'GO 与 PO 本体标准化注释（第二阶段）',
+    'MIAME / MSI Multi-Omics Metadata QC Validator': 'MIAME / MSI 多组学元数据质控核验器',
+    'Run Stage 2 QC Audit': '运行第二阶段 QC 审核',
+    'Data Format': '数据格式',
+    'EMS Mutants (M₂)': 'EMS 突变体数 (M₂)',
+    'Metadata Standard': '元数据标准',
+    'Download .jsonld': '下载 .jsonld',
 
     // Action buttons & Exports
     'Export Cloned CSV': '导出已克隆基因 CSV',
@@ -714,6 +758,8 @@
     'sub-donor': '例如：T. aestivum / Ae. speltoides',
     'sub-acc': '例如：PQ123456.1',
     'sub-notes': '请填写克隆方法、诊断 KASP/STS 分子标记或 EMS 突变体摘要...',
+    'ai-copilot-input': '用中文或英文向 RustAtlas AI 提问（如：YrNAM 是如何通过 STAM 克隆的？/ 推荐三锈抗性聚合方案）...',
+    'ont-filter': '筛选基因或 GO / PO 编号...',
   };
 
   // Dynamic / structured pattern translations (for live counters, captions, modifiers)
