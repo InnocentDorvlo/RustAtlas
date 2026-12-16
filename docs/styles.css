@@ -157,16 +157,25 @@ nav.primary-nav {
   border: 1px solid transparent;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  padding: 0.48rem 0.72rem;
+  padding: 0.44rem 0.62rem;
   border-radius: 9px;
   cursor: pointer;
   transition: all 0.15s ease;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.26rem;
   white-space: nowrap;
+}
+.nav-btn-ai {
+  color: var(--primary-dark);
+  border-color: rgba(201, 138, 29, 0.38);
+  background: rgba(253, 230, 138, 0.16);
+}
+.nav-btn-ai:hover {
+  background: rgba(253, 230, 138, 0.34);
+  color: var(--primary-dark);
 }
 .nav-caret {
   font-size: 0.66rem;
@@ -194,7 +203,7 @@ nav.primary-nav {
   top: 100%;
   left: 0;
   padding-top: 6px;
-  min-width: 255px;
+  min-width: 210px;
   z-index: 60;
 }
 .nav-item.align-right .nav-dropdown {

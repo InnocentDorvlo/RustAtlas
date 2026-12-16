@@ -415,9 +415,9 @@ def answer_copilot_query(query: str, lang: str = "en") -> Dict[str, Any]:
     if any(k in ql for k in ("pyramid", "stack", "durable", "聚合", "持久", "2bs", "conflict")):
         actions.append({"label": "Launch Pyramiding & 20-Season Simulator", "label_zh": "启动基因聚合与 20 季模拟器", "group": "breeding", "sub": "pyramid"})
     if any(k in ql for k in ("ems", "mutrenseq", "mutchromseq", "stam", "priorit", "random forest", "neural", "诱变", "排序", "候选")):
-        actions.append({"label": "Open AI Gene Prioritizer (RF + NN)", "label_zh": "打开 AI 候选基因排序 (RF + NN)", "group": "tools", "sub": "aiprioritize"})
+        actions.append({"label": "Open AI Gene Prioritizer (RF + NN)", "label_zh": "打开 AI 候选基因排序 (RF + NN)", "group": "ai", "sub": "prioritize"})
     if any(k in ql for k in ("avr", "network", "pdb", "resistosome", "互作", "网络", "抗病小体")):
-        actions.append({"label": "Open Host–Pathogen AI Network", "label_zh": "打开寄主–病原互作网络", "group": "tools", "sub": "network"})
+        actions.append({"label": "Open Host–Pathogen AI Network", "label_zh": "打开寄主–病原互作网络", "group": "ai", "sub": "network"})
     if any(k in ql for k in ("blast", "比对", "sequence")):
         actions.append({"label": "Open NCBI BLAST+", "label_zh": "打开 NCBI BLAST+", "group": "tools", "sub": "blast"})
 

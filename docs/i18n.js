@@ -16,6 +16,7 @@
     genes: '基因',
     pangenome: '泛基因组',
     tools: '工具',
+    ai: 'AI 智能',
     breeding: '育种',
     resources: '资源',
   };
@@ -41,10 +42,10 @@
     'tools/interpro': ['InterProScan 5', '一键 EBI 目录与三层结构域扫描'],
     'tools/ems': ['EMS 变异检测器', 'WT 与突变型密码子 / P-loop 检测及 EMS 突变库'],
     'tools/workbench': ['受体与效应子扫描', 'PhytoPathKit 实时 NLR / WTK / Avr 扫描'],
-    'tools/proteinsearch': ['NCBI 与 UniProt 实时检索', '实时检索 NCBI 核酸、蛋白、基因、PubMed 与 UniProt'],
-    'tools/aiprioritize': ['AI 候选基因排序 (RF + NN)', 'MODP 随机森林与神经网络 EMS 多组学排序'],
-    'tools/network': ['寄主–病原 AI 互作网络', '交互式 Avr–R–GO 免疫网络与节点中心性'],
-    'tools/copilot': ['RustAtlas AI 智能助手', '基于核验库与 62 篇文献的中英双语问答'],
+    'tools/proteinsearch': ['NCBI 与 UniProt 检索', ''],
+    'ai/prioritize': ['基因排序 (RF + NN)', ''],
+    'ai/network': ['寄主–病原互作网络', ''],
+    'ai/copilot': ['RustAtlas AI 智能助手', ''],
 
     'breeding/registry': ['分子标记登记库', 'KASP / STS / SSR / CAPS 标记及 TSV 导出'],
     'breeding/pyramid': ['基因聚合与持久抗性', '冲突诊断与 20 季双核协同进化模拟'],
@@ -123,15 +124,15 @@
       title: 'NCBI 与 UniProt 实时检索中心',
       sub: '实时调用 NCBI E-utilities 检索核酸 (GenBank/RefSeq)、蛋白、基因、PubMed 与 UniProtKB，并一键发送至各工具。',
     },
-    'tools/aiprioritize': {
+    'ai/prioritize': {
       title: 'MODP 机器学习候选 R 基因排序器 (Random Forest + Neural Network)',
       sub: '基于 scikit-learn 随机森林 (30 树) 与多层感知机神经网络，从 EMS 多组学数据中精准排序因果小麦锈病抗病基因 (Dorvlo, Ni & Wang, Trends Plant Sci. 2025)。',
     },
-    'tools/network': {
+    'ai/network': {
       title: '寄主–病原互作与多组学免疫网络分析',
       sub: '交互式四层网络关联锈菌生理小种、Avr 效应子、已克隆小麦 R 基因及 GO/PO 免疫通路，实时计算节点度中心性。',
     },
-    'tools/copilot': {
+    'ai/copilot': {
       title: 'RustAtlas AI 智能助手（零幻觉 RAG 与工具路由）',
       sub: '严格锚定 48 个已克隆基因、34 个未克隆位点、62 篇 CrossRef 文献与实验工具，支持中英双语精准检索。',
     },
@@ -898,19 +899,19 @@
         }
       });
 
-      // 3. All 24 dropdown items (title + subtitle)
+      // 3. All dropdown items (clean single-line title; optional subtitle if present)
       document.querySelectorAll('.dropdown-item[data-group][data-sub]').forEach((btn) => {
         const key = `${btn.dataset.group}/${btn.dataset.sub}`;
         const spans = btn.querySelectorAll('span');
-        if (spans.length >= 2) {
+        if (spans.length >= 1) {
           if (spans[0].dataset.i18nEn === undefined) spans[0].dataset.i18nEn = spans[0].innerHTML;
-          if (spans[1].dataset.i18nEn === undefined) spans[1].dataset.i18nEn = spans[1].innerHTML;
+          if (spans.length >= 2 && spans[1].dataset.i18nEn === undefined) spans[1].dataset.i18nEn = spans[1].innerHTML;
           if (!toZh) {
             spans[0].innerHTML = spans[0].dataset.i18nEn;
-            spans[1].innerHTML = spans[1].dataset.i18nEn;
+            if (spans.length >= 2) spans[1].innerHTML = spans[1].dataset.i18nEn;
           } else if (DROPDOWN_ZH[key]) {
             spans[0].textContent = DROPDOWN_ZH[key][0];
-            spans[1].textContent = DROPDOWN_ZH[key][1];
+            if (spans.length >= 2 && DROPDOWN_ZH[key][1]) spans[1].textContent = DROPDOWN_ZH[key][1];
           }
         }
       });

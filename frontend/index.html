@@ -23,18 +23,10 @@
         <div class="nav-item" data-nav-group="home">
           <button class="nav-btn active" data-tab="home" onclick="toggleNavDropdown(event, 'home')">Home <span class="nav-caret">▾</span></button>
           <div class="nav-dropdown"><div class="nav-dropdown-inner">
-            <button class="dropdown-item active" data-group="home" data-sub="overview" onclick="navigateTo('home','overview')">
-              <span>Overview &amp; Metrics</span><span class="dropdown-sub">KPIs, distribution charts &amp; Zenodo citation</span>
-            </button>
-            <button class="dropdown-item" data-group="home" data-sub="mission" onclick="navigateTo('home','mission')">
-              <span>Mission</span><span class="dropdown-sub">Triticeae immunity &amp; breeding scope</span>
-            </button>
-            <button class="dropdown-item" data-group="home" data-sub="about" onclick="navigateTo('home','about')">
-              <span>About &amp; Curation</span><span class="dropdown-sub">NCBI, InterPro &amp; BLAST+ audit rules</span>
-            </button>
-            <button class="dropdown-item" data-group="home" data-sub="news" onclick="navigateTo('home','news')">
-              <span>News &amp; Changelog</span><span class="dropdown-sub">Version releases &amp; platform updates</span>
-            </button>
+            <button class="dropdown-item active" data-group="home" data-sub="overview" onclick="navigateTo('home','overview')"><span>Overview &amp; Metrics</span></button>
+            <button class="dropdown-item" data-group="home" data-sub="mission" onclick="navigateTo('home','mission')"><span>Mission</span></button>
+            <button class="dropdown-item" data-group="home" data-sub="about" onclick="navigateTo('home','about')"><span>About &amp; Curation</span></button>
+            <button class="dropdown-item" data-group="home" data-sub="news" onclick="navigateTo('home','news')"><span>News &amp; Changelog</span></button>
           </div></div>
         </div>
 
@@ -42,15 +34,9 @@
         <div class="nav-item" data-nav-group="genes">
           <button class="nav-btn" data-tab="genes" onclick="toggleNavDropdown(event, 'genes')">Genes <span class="nav-caret">▾</span></button>
           <div class="nav-dropdown"><div class="nav-dropdown-inner">
-            <button class="dropdown-item active" data-group="genes" data-sub="cloned" onclick="navigateTo('genes','cloned')">
-              <span>Cloned R-Genes</span><span class="dropdown-sub">48 verified cloned Lr / Sr / Yr genes</span>
-            </button>
-            <button class="dropdown-item" data-group="genes" data-sub="uncloned" onclick="navigateTo('genes','uncloned')">
-              <span>Uncloned Loci</span><span class="dropdown-sub">34 separated loci (Lr28, Lr46, Sr2, etc.)</span>
-            </button>
-            <button class="dropdown-item" data-group="genes" data-sub="idiogram" onclick="navigateTo('genes','idiogram')">
-              <span>21-Chr Idiogram</span><span class="dropdown-sub">Interactive A / B / D chromosome map</span>
-            </button>
+            <button class="dropdown-item active" data-group="genes" data-sub="cloned" onclick="navigateTo('genes','cloned')"><span>Cloned R-Genes</span></button>
+            <button class="dropdown-item" data-group="genes" data-sub="uncloned" onclick="navigateTo('genes','uncloned')"><span>Uncloned Loci</span></button>
+            <button class="dropdown-item" data-group="genes" data-sub="idiogram" onclick="navigateTo('genes','idiogram')"><span>21-Chr Idiogram</span></button>
           </div></div>
         </div>
 
@@ -58,12 +44,8 @@
         <div class="nav-item" data-nav-group="pangenome">
           <button class="nav-btn" data-tab="pangenome" onclick="toggleNavDropdown(event, 'pangenome')">Pangenome <span class="nav-caret">▾</span></button>
           <div class="nav-dropdown"><div class="nav-dropdown-inner">
-            <button class="dropdown-item active" data-group="pangenome" data-sub="matrix" onclick="navigateTo('pangenome','matrix')">
-              <span>56-Subgenome Matrix</span><span class="dropdown-sub">30 orthogroups × 56 Triticeae subgenomes</span>
-            </button>
-            <button class="dropdown-item" data-group="pangenome" data-sub="expression" onclick="navigateTo('pangenome','expression')">
-              <span>Expression Atlas</span><span class="dropdown-sub">0–120 hpi log₂(TPM+1) &amp; Row Z-Score</span>
-            </button>
+            <button class="dropdown-item active" data-group="pangenome" data-sub="matrix" onclick="navigateTo('pangenome','matrix')"><span>56-Subgenome Matrix</span></button>
+            <button class="dropdown-item" data-group="pangenome" data-sub="expression" onclick="navigateTo('pangenome','expression')"><span>Expression Atlas</span></button>
           </div></div>
         </div>
 
@@ -71,74 +53,45 @@
         <div class="nav-item" data-nav-group="tools">
           <button class="nav-btn" data-tab="tools" onclick="toggleNavDropdown(event, 'tools')">Tools <span class="nav-caret">▾</span></button>
           <div class="nav-dropdown"><div class="nav-dropdown-inner">
-            <button class="dropdown-item active" data-group="tools" data-sub="blast" onclick="navigateTo('tools','blast')">
-              <span>NCBI BLAST+ &amp; Genomes</span><span class="dropdown-sub">Local BLAST+ 2.17 &amp; .fa.gz genome indexer</span>
-            </button>
-            <button class="dropdown-item" data-group="tools" data-sub="primerblast" onclick="navigateTo('tools','primerblast')">
-              <span>Primer-BLAST &amp; KASP</span><span class="dropdown-sub">SantaLucia NN4, Virtual Gel &amp; FAM/HEX KASP</span>
-            </button>
-            <button class="dropdown-item" data-group="tools" data-sub="lic" onclick="navigateTo('tools','lic')">
-              <span>Cloning &amp; LIC Primers</span><span class="dropdown-sub">Full-length pCAMBIA, pBSMV &amp; pET LIC</span>
-            </button>
-            <button class="dropdown-item" data-group="tools" data-sub="vigs" onclick="navigateTo('tools','vigs')">
-              <span>VIGS (si-Fi21) &amp; Upload</span><span class="dropdown-sub">21-nt off-target scan, upload ref &amp; qRT-PCR</span>
-            </button>
-            <button class="dropdown-item" data-group="tools" data-sub="interpro" onclick="navigateTo('tools','interpro')">
-              <span>InterProScan 5</span><span class="dropdown-sub">1-click EBI directory &amp; 3-tier domain scan</span>
-            </button>
-            <button class="dropdown-item" data-group="tools" data-sub="ems" onclick="navigateTo('tools','ems')">
-              <span>EMS Variant Checker</span><span class="dropdown-sub">WT vs Mutant codon/P-loop &amp; EMS catalog</span>
-            </button>
-            <button class="dropdown-item" data-group="tools" data-sub="workbench" onclick="navigateTo('tools','workbench')">
-              <span>Receptor &amp; Effector Scan</span><span class="dropdown-sub">Live PhytoPathKit NLR / WTK / Avr scan</span>
-            </button>
-            <button class="dropdown-item" data-group="tools" data-sub="proteinsearch" onclick="navigateTo('tools','proteinsearch')">
-              <span>NCBI &amp; UniProt Live Search</span><span class="dropdown-sub">Live NCBI Nucleotide, Protein, Gene, PubMed &amp; UniProt</span>
-            </button>
-            <button class="dropdown-item" data-group="tools" data-sub="aiprioritize" onclick="navigateTo('tools','aiprioritize')">
-              <span>AI Gene Prioritizer (RF + NN)</span><span class="dropdown-sub">MODP Random Forest &amp; Neural Network EMS ranking</span>
-            </button>
-            <button class="dropdown-item" data-group="tools" data-sub="network" onclick="navigateTo('tools','network')">
-              <span>Host–Pathogen AI Network</span><span class="dropdown-sub">Interactive Avr–R–GO immunity network &amp; hubs</span>
-            </button>
-            <button class="dropdown-item" data-group="tools" data-sub="copilot" onclick="navigateTo('tools','copilot')">
-              <span>RustAtlas AI Copilot</span><span class="dropdown-sub">Grounded EN / 中文 Q&amp;A across DB &amp; 62 papers</span>
-            </button>
+            <button class="dropdown-item active" data-group="tools" data-sub="blast" onclick="navigateTo('tools','blast')"><span>NCBI BLAST+ &amp; Genomes</span></button>
+            <button class="dropdown-item" data-group="tools" data-sub="primerblast" onclick="navigateTo('tools','primerblast')"><span>Primer-BLAST &amp; KASP</span></button>
+            <button class="dropdown-item" data-group="tools" data-sub="lic" onclick="navigateTo('tools','lic')"><span>Cloning &amp; LIC Primers</span></button>
+            <button class="dropdown-item" data-group="tools" data-sub="vigs" onclick="navigateTo('tools','vigs')"><span>VIGS (si-Fi21)</span></button>
+            <button class="dropdown-item" data-group="tools" data-sub="interpro" onclick="navigateTo('tools','interpro')"><span>InterProScan 5</span></button>
+            <button class="dropdown-item" data-group="tools" data-sub="ems" onclick="navigateTo('tools','ems')"><span>EMS Variant Checker</span></button>
+            <button class="dropdown-item" data-group="tools" data-sub="workbench" onclick="navigateTo('tools','workbench')"><span>Receptor &amp; Effector Scan</span></button>
+            <button class="dropdown-item" data-group="tools" data-sub="proteinsearch" onclick="navigateTo('tools','proteinsearch')"><span>NCBI &amp; UniProt Search</span></button>
           </div></div>
         </div>
 
-        <!-- 5. Breeding -->
+        <!-- 5. AI (Dedicated Machine Learning & Intelligence Menu) -->
+        <div class="nav-item" data-nav-group="ai">
+          <button class="nav-btn nav-btn-ai" data-tab="ai" onclick="toggleNavDropdown(event, 'ai')">AI <span class="nav-caret">▾</span></button>
+          <div class="nav-dropdown"><div class="nav-dropdown-inner">
+            <button class="dropdown-item active" data-group="ai" data-sub="prioritize" onclick="navigateTo('ai','prioritize')"><span>Gene Prioritizer (RF + NN)</span></button>
+            <button class="dropdown-item" data-group="ai" data-sub="network" onclick="navigateTo('ai','network')"><span>Host–Pathogen Network</span></button>
+            <button class="dropdown-item" data-group="ai" data-sub="copilot" onclick="navigateTo('ai','copilot')"><span>RustAtlas AI Copilot</span></button>
+          </div></div>
+        </div>
+
+        <!-- 6. Breeding -->
         <div class="nav-item align-right" data-nav-group="breeding">
           <button class="nav-btn" data-tab="breeding" onclick="toggleNavDropdown(event, 'breeding')">Breeding <span class="nav-caret">▾</span></button>
           <div class="nav-dropdown"><div class="nav-dropdown-inner">
-            <button class="dropdown-item active" data-group="breeding" data-sub="registry" onclick="navigateTo('breeding','registry')">
-              <span>Marker Registry</span><span class="dropdown-sub">KASP / STS / SSR / CAPS assays &amp; TSV</span>
-            </button>
-            <button class="dropdown-item" data-group="breeding" data-sub="pyramid" onclick="navigateTo('breeding','pyramid')">
-              <span>Pyramiding &amp; Durability</span><span class="dropdown-sub">Conflict advisor &amp; 20-season simulation</span>
-            </button>
-            <button class="dropdown-item" data-group="breeding" data-sub="avr" onclick="navigateTo('breeding','avr')">
-              <span>Host R – Avr Structures</span><span class="dropdown-sub">Cryo-EM PDB (7XE0, 7MQQ) &amp; escape routes</span>
-            </button>
+            <button class="dropdown-item active" data-group="breeding" data-sub="registry" onclick="navigateTo('breeding','registry')"><span>Marker Registry</span></button>
+            <button class="dropdown-item" data-group="breeding" data-sub="pyramid" onclick="navigateTo('breeding','pyramid')"><span>Pyramiding &amp; Durability</span></button>
+            <button class="dropdown-item" data-group="breeding" data-sub="avr" onclick="navigateTo('breeding','avr')"><span>Host R – Avr Structures</span></button>
           </div></div>
         </div>
 
-        <!-- 6. Resources -->
+        <!-- 7. Resources -->
         <div class="nav-item align-right" data-nav-group="resources">
           <button class="nav-btn" data-tab="resources" onclick="toggleNavDropdown(event, 'resources')">Resources <span class="nav-caret">▾</span></button>
           <div class="nav-dropdown"><div class="nav-dropdown-inner">
-            <button class="dropdown-item active" data-group="resources" data-sub="papers" onclick="navigateTo('resources','papers')">
-              <span>Cloning Literature</span><span class="dropdown-sub">61 verified papers (2003–2026) &amp; BibTeX</span>
-            </button>
-            <button class="dropdown-item" data-group="resources" data-sub="protocols" onclick="navigateTo('resources','protocols')">
-              <span>Phenotyping &amp; Stocks</span><span class="dropdown-sub">Stakman 0–4, McNeal 0–9, GRIN &amp; SeedStor</span>
-            </button>
-            <button class="dropdown-item" data-group="resources" data-sub="api" onclick="navigateTo('resources','api')">
-              <span>REST API Explorer</span><span class="dropdown-sub">Interactive JSON preview, cURL &amp; Python</span>
-            </button>
-            <button class="dropdown-item" data-group="resources" data-sub="downloads" onclick="navigateTo('resources','downloads')">
-              <span>Downloads &amp; Submit</span><span class="dropdown-sub">Verified FASTA/CSV bundles &amp; submission</span>
-            </button>
+            <button class="dropdown-item active" data-group="resources" data-sub="papers" onclick="navigateTo('resources','papers')"><span>Cloning Literature</span></button>
+            <button class="dropdown-item" data-group="resources" data-sub="protocols" onclick="navigateTo('resources','protocols')"><span>Phenotyping &amp; Stocks</span></button>
+            <button class="dropdown-item" data-group="resources" data-sub="api" onclick="navigateTo('resources','api')"><span>REST API Explorer</span></button>
+            <button class="dropdown-item" data-group="resources" data-sub="downloads" onclick="navigateTo('resources','downloads')"><span>Downloads &amp; Submit</span></button>
           </div></div>
         </div>
       </nav>
@@ -197,8 +150,8 @@
             <button class="tag-pill" onclick="navigateTo('tools','vigs')">si-Fi21 VIGS</button>
             <button class="tag-pill" onclick="navigateTo('tools','interpro')">InterProScan 5</button>
             <button class="tag-pill" onclick="navigateTo('tools','proteinsearch')">NCBI Live Search</button>
-            <button class="tag-pill" style="background:rgba(253,230,138,0.22);border-color:rgba(253,230,138,0.55);color:#fde68a;" onclick="navigateTo('tools','aiprioritize')">AI Gene Prioritizer (RF+NN)</button>
-            <button class="tag-pill" style="background:rgba(253,230,138,0.22);border-color:rgba(253,230,138,0.55);color:#fde68a;" onclick="navigateTo('tools','copilot')">Ask RustAtlas AI</button>
+            <button class="tag-pill" style="background:rgba(253,230,138,0.22);border-color:rgba(253,230,138,0.55);color:#fde68a;" onclick="navigateTo('ai','prioritize')">AI Gene Prioritizer (RF+NN)</button>
+            <button class="tag-pill" style="background:rgba(253,230,138,0.22);border-color:rgba(253,230,138,0.55);color:#fde68a;" onclick="navigateTo('ai','copilot')">Ask RustAtlas AI</button>
           </div>
         </div>
       </div>
@@ -1393,9 +1346,16 @@
             <div id="prot-search-results"></div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Tools: AI MODP Candidate R-Gene Prioritizer (Random Forest + Neural Network MLP) -->
-        <div id="tools-aiprioritize" class="sub-panel hidden">
+    <!-- =========================================================
+         GROUP 5: AI (Dedicated Machine Learning & Intelligence Suite)
+    ========================================================= -->
+    <section id="sec-ai" class="page-section hidden">
+      <div class="container">
+        <!-- AI: MODP Candidate R-Gene Prioritizer (Random Forest + Neural Network MLP) -->
+        <div id="ai-prioritize" class="sub-panel">
           <div class="card mb-2">
             <div class="card-header">
               <div>
@@ -1451,8 +1411,8 @@
           </div>
         </div>
 
-        <!-- Tools: Interactive Host-Pathogen AI Network -->
-        <div id="tools-network" class="sub-panel hidden">
+        <!-- AI: Interactive Host-Pathogen AI Network -->
+        <div id="ai-network" class="sub-panel hidden">
           <div class="card">
             <div class="card-header">
               <div>
@@ -1472,8 +1432,8 @@
           </div>
         </div>
 
-        <!-- Tools: Grounded RustAtlas AI Copilot (EN & 中文) -->
-        <div id="tools-copilot" class="sub-panel hidden">
+        <!-- AI: Grounded RustAtlas AI Copilot (EN & 中文) -->
+        <div id="ai-copilot" class="sub-panel hidden">
           <div class="card">
             <div class="card-header">
               <div>

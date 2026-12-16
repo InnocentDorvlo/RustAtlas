@@ -587,8 +587,8 @@ function answerCopilotClientSide(query, lang) {
   if (/vigs|sifi|si-fi|沉默|bsmv/.test(ql)) actions.push({ label: 'Open si-Fi21 VIGS Designer', label_zh: '打开 si-Fi21 VIGS 设计器', group: 'tools', sub: 'vigs' });
   if (/primer|kasp|pcr|引物|标记/.test(ql)) actions.push({ label: 'Open Primer-BLAST & KASP', label_zh: '打开 Primer-BLAST 与 KASP', group: 'tools', sub: 'primerblast' });
   if (/pyramid|stack|durable|聚合|持久|2bs|conflict/.test(ql)) actions.push({ label: 'Open Pyramiding & 20-Season Simulator', label_zh: '打开基因聚合与 20 季模拟器', group: 'breeding', sub: 'pyramid' });
-  if (/ems|mutrenseq|mutchromseq|stam|priorit|random forest|neural|诱变|排序|候选|yrnam/.test(ql)) actions.push({ label: 'Open AI Gene Prioritizer (RF + NN)', label_zh: '打开 AI 候选基因排序 (RF + NN)', group: 'tools', sub: 'aiprioritize' });
-  if (/avr|network|pdb|resistosome|互作|网络|抗病小体|7xe0/.test(ql)) actions.push({ label: 'Open Host–Pathogen AI Network', label_zh: '打开寄主–病原互作网络', group: 'tools', sub: 'network' });
+  if (/ems|mutrenseq|mutchromseq|stam|priorit|random forest|neural|诱变|排序|候选|yrnam/.test(ql)) actions.push({ label: 'Open AI Gene Prioritizer (RF + NN)', label_zh: '打开 AI 候选基因排序 (RF + NN)', group: 'ai', sub: 'prioritize' });
+  if (/avr|network|pdb|resistosome|互作|网络|抗病小体|7xe0/.test(ql)) actions.push({ label: 'Open Host–Pathogen AI Network', label_zh: '打开寄主–病原互作网络', group: 'ai', sub: 'network' });
 
   const parts = [];
   if (matchedGenes.length) {

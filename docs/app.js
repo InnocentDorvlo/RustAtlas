@@ -279,6 +279,7 @@ const GROUP_DEFAULTS = window.GROUP_DEFAULTS = {
   genes: 'cloned',
   pangenome: 'matrix',
   tools: 'blast',
+  ai: 'prioritize',
   breeding: 'registry',
   resources: 'papers',
 };
@@ -287,6 +288,7 @@ const GROUP_LABELS = window.GROUP_LABELS = {
   genes: 'Genes',
   pangenome: 'Pangenome',
   tools: 'Tools',
+  ai: 'AI',
   breeding: 'Breeding',
   resources: 'Resources',
 };
@@ -351,15 +353,15 @@ const PAGE_META = window.PAGE_META = {
     title: 'NCBI & UniProt Live Search Hub',
     sub: 'Live E-utilities search across NCBI Nucleotide (GenBank/RefSeq), Protein, Gene, PubMed & UniProtKB with 1-click tool routing.',
   },
-  'tools/aiprioritize': {
+  'ai/prioritize': {
     title: 'MODP AI Candidate R-Gene Prioritizer (Random Forest + Neural Network)',
     sub: 'Trained scikit-learn Random Forest (30 trees) & MLP Neural Network prioritizing causal wheat rust R-genes from EMS multi-omics (Dorvlo, Ni & Wang, Trends Plant Sci. 2025).',
   },
-  'tools/network': {
+  'ai/network': {
     title: 'Host–Pathogen Interaction & Multi-Omics Immunity Network',
     sub: 'Interactive 4-layer network linking rust pathogens, cognate Avr effectors, cloned wheat R-genes, and GO/PO pathways with live hub centrality.',
   },
-  'tools/copilot': {
+  'ai/copilot': {
     title: 'RustAtlas AI Copilot (Grounded RAG & Tool Assistant)',
     sub: 'Zero-hallucination bilingual (EN / 中文) wheat rust assistant strictly grounded in 48 cloned genes, 34 uncloned loci, 62 CrossRef papers & live tools.',
   },
@@ -427,8 +429,13 @@ document.addEventListener('keydown', evt => {
 });
 
 function navigateTo(rawGroup, rawSub = null, pushHash = true) {
-  const group = GROUP_ALIAS[rawGroup] || rawGroup || 'home';
-  const sub = rawSub || GROUP_DEFAULTS[group] || 'overview';
+  let group = GROUP_ALIAS[rawGroup] || rawGroup || 'home';
+  let sub = rawSub || GROUP_DEFAULTS[group] || 'overview';
+  // Backward-compatible redirect if old tools/ai* hash is visited
+  if (group === 'tools' && (sub === 'aiprioritize' || sub === 'network' || sub === 'copilot')) {
+    group = 'ai';
+    if (sub === 'aiprioritize') sub = 'prioritize';
+  }
   closeAllDropdowns();
 
   // Hide all group sections & show target group section
