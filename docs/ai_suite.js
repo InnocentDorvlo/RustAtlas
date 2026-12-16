@@ -630,7 +630,7 @@ function answerAgentClientSide(query, lang) {
   });
 
   let matchedCloned = exactCloned;
-  if (!matchedCloned.length && (diseases.length || classes.length || arms.length || subg)) {
+  if (!matchedCloned.length && !mentioned.length && (diseases.length || classes.length || arms.length || subg)) {
     matchedCloned = genes.filter((g) => {
       if (diseases.length) {
         const gd = `${g.disease} ${g.resistance_type}`.toLowerCase();

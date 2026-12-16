@@ -170,7 +170,7 @@ def _match_gene_records(
     filtered_uncloned: List[Dict[str, Any]] = []
     has_struct_filter = bool(plan["diseases"] or plan["classes"] or plan["arms"] or plan["chrom_groups"] or plan["subgenome"])
 
-    if not exact_cloned and has_struct_filter:
+    if not exact_cloned and not plan["mentioned_rust_symbols"] and has_struct_filter:
         for g in genes:
             ok = True
             if plan["diseases"]:
