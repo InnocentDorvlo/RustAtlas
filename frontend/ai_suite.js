@@ -14,6 +14,8 @@ const AI_STATE = {
   selectedNetNode: null,
   netFilter: 'all',
   lastRanked: [],
+  chatHistory: [],
+  contextGenes: [],
 };
 
 /* ---------- 1. Exact Client-Side RF + MLP Forward Inference (matches Python bit-for-bit) ---------- */
@@ -553,18 +555,46 @@ function setCopilotPrompt(text) {
   }
 }
 
+function clearAgentChat() {
+  AI_STATE.chatHistory = [];
+  AI_STATE.contextGenes = [];
+  const feed = document.getElementById('ai-copilot-feed');
+  if (feed) {
+    const isZh = typeof window.getCurrentLanguage === 'function' && window.getCurrentLanguage() === 'zh';
+    feed.innerHTML = `<div class="ai-chat-bot"><strong>RustAtlas AI Agent:</strong> ${isZh ? '已开启新对话（记忆已清空）。请输入您的多步小麦锈病检索、基因比较或育种问题！' : 'Started a fresh multi-turn session. Ask any wheat rust genomics, cloning, or pyramiding question — I will remember your active genes across follow-up turns!'}</div>`;
+  }
+}
+
 function formatAgentMarkdown(raw) {
-  return String(raw || '')
-    .split('\n')
-    .map((line) => {
-      const safe = esc(line)
-        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-        .replace(/`([^`]+)`/g, '<code style="background:#edf5f0;padding:1px 4px;border-radius:4px;font-size:0.78rem;">$1</code>');
-      if (safe.startsWith('### ')) return `<h4>${safe.slice(4)}</h4>`;
-      if (!safe.trim()) return '';
-      return `<p>${safe}</p>`;
-    })
-    .join('');
+  const lines = String(raw || '').split('\n');
+  let html = '';
+  let i = 0;
+  const inlineFmt = (s) => esc(s)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code style="background:#edf5f0;padding:1px 4px;border-radius:4px;font-size:0.76rem;">$1</code>');
+
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    // Render Markdown pipe tables into crisp RustAtlas data tables
+    if (line.startsWith('|') && line.endsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
+      const headers = line.slice(1, -1).split('|').map((c) => c.trim());
+      i += 2;
+      const bodyRows = [];
+      while (i < lines.length && lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
+        bodyRows.push(lines[i].trim().slice(1, -1).split('|').map((c) => c.trim()));
+        i += 1;
+      }
+      html += `<div class="table-wrap" style="margin:0.45rem 0;"><table class="data-table" style="font-size:0.76rem;"><thead><tr>${headers.map((h) => `<th>${inlineFmt(h)}</th>`).join('')}</tr></thead><tbody>${bodyRows.map((r) => `<tr>${r.map((c) => `<td>${inlineFmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      continue;
+    }
+    if (line.startsWith('### ')) {
+      html += `<h4>${inlineFmt(line.slice(4))}</h4>`;
+    } else if (line) {
+      html += `<p>${inlineFmt(line)}</p>`;
+    }
+    i += 1;
+  }
+  return html;
 }
 
 function answerAgentClientSide(query, lang) {
@@ -601,7 +631,13 @@ function answerAgentClientSide(query, lang) {
     : (/\ba\s*subgenome\b|chromosome\s*a\b|a\s*亚基因组/.test(ql) ? 'A'
       : (/\bd\s*subgenome\b|chromosome\s*d\b|d\s*亚基因组/.test(ql) ? 'D' : null));
 
-  const mentioned = [...new Set(query.match(/\b(?:Lr|Sr|Yr)[A-Za-z0-9/_-]{1,12}\b/gi) || [])];
+  let mentioned = [...new Set(query.match(/\b(?:Lr|Sr|Yr)[A-Za-z0-9/_-]{1,12}\b/gi) || [])];
+  const isFollowUp = /\b(them|these|those|it|their|top two|compare|table|vigs|kasp|primer|cnv|ems|now|also|more)\b|它们|这些|对比|表格|上面|刚才|继续|引物/.test(ql);
+  let usedMem = false;
+  if (!mentioned.length && !diseases.length && !classes.length && !arms.length && !subg && AI_STATE.contextGenes.length && isFollowUp) {
+    mentioned = AI_STATE.contextGenes.slice(0, 6);
+    usedMem = true;
+  }
   const clonedByNorm = {};
   genes.forEach((g) => {
     const s = String(g.gene_symbol || '').toLowerCase();
@@ -654,8 +690,17 @@ function answerAgentClientSide(query, lang) {
     });
   }
 
+  if (usedMem) {
+    trace.push({
+      step: 1,
+      tool: 'Multi-Turn Conversation Memory',
+      tool_zh: '多轮对话上下文记忆',
+      status: 'ok',
+      summary: `Carried forward active gene context from previous turn: ${mentioned.join(', ')}`,
+    });
+  }
   trace.push({
-    step: 1,
+    step: trace.length + 1,
     tool: 'SQLite Cloned & Uncloned Catalog',
     tool_zh: 'SQLite 已克隆与未克隆目录检索',
     status: 'ok',
@@ -735,11 +780,18 @@ function answerAgentClientSide(query, lang) {
   }
   if (matchedCloned.length) {
     lines.push(isZh ? `### 1. 已克隆小麦锈病抗病基因核验结果（共匹配 ${matchedCloned.length} 个）` : `### 1. Verified Cloned Wheat Rust R-Genes (${matchedCloned.length} matches)`);
-    matchedCloned.slice(0, 10).forEach((g) => {
+    if (matchedCloned.length >= 2) {
+      lines.push(isZh ? '| 基因 | 锈病 / 类型 | 染色体臂 | 结构类别 | NCBI 登录号 | 56 亚基因组 CNV | 诊断标记 |' : '| Gene | Disease / Stage | Chr Arm | Structural Class | NCBI Accession | 56-Subgenome CNV | Diagnostic Marker |');
+      lines.push('| --- | --- | --- | --- | --- | --- | --- |');
+      matchedCloned.slice(0, 10).forEach((g) => {
+        lines.push(`| **${g.gene_symbol}** | ${g.disease} (${g.resistance_type}) | \`${g.chromosome_arm}\` | ${g.structural_class} | \`${g.ncbi_accession || 'N/A'}\` | ${g.pangenome_tier} (${g.presence_pct}% · ${g.mean_cnv}x) | ${g.diagnostic_marker || 'Registry'} |`);
+      });
+    } else {
+      const g = matchedCloned[0];
       const ont = ontMap[g.gene_symbol];
       const goStr = ont ? ` | GO: ${ont.go_terms.slice(0, 3).map((t) => t.id).join(', ')}` : '';
-      lines.push(`• **${g.gene_symbol}** (${g.disease} · ${g.resistance_type} · Chr ${g.chromosome_arm}) — ${g.structural_class} | NCBI: \`${g.ncbi_accession || 'N/A'}\` | CNV: ${g.pangenome_tier} (${g.presence_pct}% / mean ${g.mean_cnv}) | Marker: ${g.diagnostic_marker || 'See Registry'}${goStr}`);
-    });
+      lines.push(`• **${g.gene_symbol}** (${g.disease} · ${g.resistance_type} · Chr \`${g.chromosome_arm}\`) — ${g.structural_class} | NCBI: \`${g.ncbi_accession || 'N/A'}\` | CNV: ${g.pangenome_tier} (${g.presence_pct}% / mean ${g.mean_cnv}) | Marker: ${g.diagnostic_marker || 'See Registry'}${goStr}`);
+    }
   }
   if (matchedUncloned.length) {
     lines.push(isZh ? `\n### 2. 严格分离的未克隆定位位点（共匹配 ${matchedUncloned.length} 个 · 无因果序列）` : `\n### 2. Strictly Separated Uncloned Mapped Loci (${matchedUncloned.length} matches — No Cloned Sequence)`);
@@ -803,7 +855,12 @@ async function runAiCopilot() {
   let res = null;
   try {
     if (!IS_STATIC_PAGES) {
-      res = await apiPost('/api/ai/agent', { query: q, lang });
+      res = await apiPost('/api/ai/agent', {
+        query: q,
+        lang,
+        history: AI_STATE.chatHistory.slice(-6),
+        context_genes: AI_STATE.contextGenes,
+      });
     } else {
       res = answerAgentClientSide(q, lang);
     }
@@ -813,6 +870,16 @@ async function runAiCopilot() {
 
   const target = document.getElementById(placeholderId);
   if (!target || !res) return;
+
+  // Persist multi-turn conversation memory & active gene symbols
+  AI_STATE.chatHistory.push({ role: 'user', content: q });
+  AI_STATE.chatHistory.push({ role: 'assistant', content: String(res.answer || '').slice(0, 1200) });
+  if (AI_STATE.chatHistory.length > 12) AI_STATE.chatHistory = AI_STATE.chatHistory.slice(-12);
+  const newCtx = [
+    ...(res.matched_genes || []).map((g) => g.gene_symbol),
+    ...(res.matched_uncloned || []).map((u) => u.gene_symbol || u.locus_symbol),
+  ].filter(Boolean);
+  if (newCtx.length) AI_STATE.contextGenes = [...new Set(newCtx)].slice(0, 8);
 
   const traceHtml = (res.tool_trace && res.tool_trace.length) ? `
     <details class="ai-trace-box" open>

@@ -683,6 +683,7 @@
     'Searches your verified SQLite genes (48), uncloned loci (34), 56-subgenome CNV, EMS/PDB records, RF+NN models, 62 CrossRef papers & live NCBI step-by-step with a transparent Tool Trace and strict anti-hallucination verification.': '逐步检索 48 个核验克隆基因、34 个未克隆位点、56 亚基因组 CNV、EMS/PDB 结构、RF+NN 模型、62 篇 CrossRef 文献与实时 NCBI，展示透明工具轨迹并严格零幻觉核验。',
     'Verified Tool-Use Agent': '多工具零幻觉核验',
     'Run AI Agent': '运行 AI 代理',
+    'New Chat': '新对话',
     'GO & PO Ontological Standardization (Stage 2)': 'GO 与 PO 本体标准化注释（第二阶段）',
     'MIAME / MSI Multi-Omics Metadata QC Validator': 'MIAME / MSI 多组学元数据质控核验器',
     'Run Stage 2 QC Audit': '运行第二阶段 QC 审核',

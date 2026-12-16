@@ -65,7 +65,7 @@ from backend.ai_omics_suite import (
     build_jsonld_dataset,
     build_ontology_catalog,
 )
-from backend.ai_agent import run_research_agent
+from backend.ai_agent import get_agent_capabilities, run_research_agent
 from phytopath.rgene_hunt import scan_immune_receptors
 from phytopath.effectorscope import profile_effectors
 from phytopath.durablestack.marker_designer import design_diagnostic_markers
@@ -673,6 +673,8 @@ class RustAtlasHandler(BaseHTTPRequestHandler):
                 return self._send_json(build_interaction_network())
             if path == "/api/ai/ontology":
                 return self._send_json(build_ontology_catalog())
+            if path == "/api/ai/agent/status":
+                return self._send_json(get_agent_capabilities())
             if path == "/api/export/rustatlas_bioschemas.jsonld":
                 jld = json.dumps(build_jsonld_dataset(), indent=2, ensure_ascii=False).encode("utf-8")
                 return self._send_bytes(jld, "application/ld+json; charset=utf-8", "RustAtlas_Bioschemas_GO_PO.jsonld")
@@ -776,7 +778,11 @@ class RustAtlasHandler(BaseHTTPRequestHandler):
             if parsed.path in ("/api/ai/copilot", "/api/ai/agent"):
                 q = str(payload.get("query", "")).strip()
                 lang = str(payload.get("lang", "en")).strip()
-                return self._send_json(run_research_agent(q, lang=lang, simulate_stack_fn=api_simulate_stack))
+                hist = payload.get("history") if isinstance(payload.get("history"), list) else []
+                ctx_genes = payload.get("context_genes") if isinstance(payload.get("context_genes"), list) else []
+                return self._send_json(
+                    run_research_agent(q, lang=lang, simulate_stack_fn=api_simulate_stack, history=hist, context_genes=ctx_genes)
+                )
             if parsed.path == "/api/submissions":
                 sym = str(payload.get("symbol", "")).strip()
                 if not sym:

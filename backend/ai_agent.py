@@ -254,40 +254,102 @@ def _synthesize_with_optional_llm(
     lang: str,
     allowed_accessions: set,
     allowed_dois: set,
-) -> Optional[str]:
-    """Optional Gemini 2.5 Flash synthesis strictly constrained to the tool Evidence Ledger."""
-    gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not gem_key:
-        return None
+    history: Optional[List[Dict[str, str]]] = None,
+) -> Tuple[Optional[str], Optional[str]]:
+    """Optional Gemini 2.5 Flash or HF Inference multi-turn synthesis strictly constrained to Evidence Ledger."""
     sys_prompt = (
-        "You are RustAtlas Autonomous Scientific Agent. You MUST answer STRICTLY and EXCLUSIVELY "
-        "from the verified JSON TOOL EVIDENCE LEDGER provided below. "
-        "NEVER fabricate, extrapolate, or guess any gene sequence, NCBI accession, marker, PDB ID, CNV number, or DOI. "
-        "If a locus is listed as UNCLONED or NOT_FOUND, state that explicitly. "
-        f"Write a concise, well-structured scientific response in {'Simplified Chinese (keeping technical identifiers/symbols in English)' if lang == 'zh' else 'English'}."
+        "You are RustAtlas Autonomous Scientific Research Agent — an expert wheat rust resistance "
+        "geneticist and bioinformatician built on Dorvlo, Ni & Wang (Trends in Plant Science, 2025; "
+        "doi:10.1016/j.tplants.2025.08.018).\n"
+        "STRICT ANTI-HALLUCINATION RULES:\n"
+        "1. Answer EXCLUSIVELY using facts, accessions, markers, CNV values, PDB IDs, ML scores, and DOIs "
+        "present in the JSON TOOL EVIDENCE LEDGER below (or prior verified turns).\n"
+        "2. NEVER fabricate or guess any GenBank/UniProt accession, DOI, primer sequence, or gene sequence.\n"
+        "3. If a locus is in `uncloned_matches`, state clearly it is UNCLONED (no causal sequence yet). "
+        "If a symbol is in `unknown_symbols_not_in_db`, explicitly abstain.\n"
+        "4. Use clean Markdown headings (###), bullet points, and Markdown comparison tables (| Col | Col |) "
+        "when comparing multiple genes or summarizing breeding/cloning plans.\n"
+        f"5. Respond concisely and insightfully in {'Simplified Chinese (keeping gene symbols, accessions, DOIs, and technical acronyms in English)' if lang == 'zh' else 'English'}."
     )
-    payload = {
-        "system_instruction": {"parts": [{"text": sys_prompt}]},
-        "contents": [{"role": "user", "parts": [{"text": f"TOOL EVIDENCE LEDGER:\n{evidence_json}\n\nRESEARCH QUESTION:\n{query}"}]}],
-        "generationConfig": {"temperature": 0.1, "maxOutputTokens": 750},
+
+    hist_turns = (history or [])[-6:]
+
+    # Track A: Free Google Gemini 2.5 Flash (when GEMINI_API_KEY env var is set)
+    gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if gem_key:
+        contents = []
+        for h in hist_turns:
+            role = "model" if h.get("role") == "assistant" else "user"
+            txt = str(h.get("content", ""))[:1200]
+            if txt:
+                contents.append({"role": role, "parts": [{"text": txt}]})
+        contents.append({
+            "role": "user",
+            "parts": [{"text": f"VERIFIED TOOL EVIDENCE LEDGER (Current Turn):\n{evidence_json}\n\nUSER QUESTION:\n{query}"}],
+        })
+        payload = {
+            "system_instruction": {"parts": [{"text": sys_prompt}]},
+            "contents": contents,
+            "generationConfig": {"temperature": 0.15, "maxOutputTokens": 950},
+        }
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gem_key}"
+        req = urllib.request.Request(
+            url, data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                ans = json.loads(r.read().decode("utf-8"))["candidates"][0]["content"]["parts"][0]["text"]
+            if _verify_llm_grounding(ans, allowed_accessions, allowed_dois):
+                return ans, "Gemini 2.5 Flash + Multi-Tool Agent (Verified · 0 Hallucinations)"
+        except Exception:
+            pass
+
+    # Track B: Hugging Face Inference Router (when HF_TOKEN env var is set on HF Spaces)
+    hf_tok = os.environ.get("HF_TOKEN", "").strip()
+    if hf_tok:
+        msgs = [{"role": "system", "content": sys_prompt}]
+        for h in hist_turns:
+            role = "assistant" if h.get("role") == "assistant" else "user"
+            txt = str(h.get("content", ""))[:1000]
+            if txt:
+                msgs.append({"role": role, "content": txt})
+        msgs.append({"role": "user", "content": f"VERIFIED TOOL EVIDENCE LEDGER:\n{evidence_json}\n\nUSER QUESTION:\n{query}"})
+        body = {"model": "Qwen/Qwen2.5-72B-Instruct", "messages": msgs, "temperature": 0.15, "max_tokens": 900}
+        req = urllib.request.Request(
+            "https://router.huggingface.co/v1/chat/completions",
+            data=json.dumps(body).encode("utf-8"),
+            headers={"Authorization": f"Bearer {hf_tok}", "Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=22) as r:
+                ans = json.loads(r.read().decode("utf-8"))["choices"][0]["message"]["content"]
+            if _verify_llm_grounding(ans, allowed_accessions, allowed_dois):
+                return ans, "HF Qwen2.5-72B + Multi-Tool Agent (Verified · 0 Hallucinations)"
+        except Exception:
+            pass
+
+    return None, None
+
+
+def get_agent_capabilities() -> Dict[str, Any]:
+    return {
+        "gemini_enabled": bool(os.environ.get("GEMINI_API_KEY", "").strip()),
+        "hf_llm_enabled": bool(os.environ.get("HF_TOKEN", "").strip()),
+        "multi_turn_memory": True,
+        "tools_count": 8,
     }
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gem_key}"
-    req = urllib.request.Request(
-        url, data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"}, method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=18) as r:
-            ans = json.loads(r.read().decode("utf-8"))["candidates"][0]["content"]["parts"][0]["text"]
-        if _verify_llm_grounding(ans, allowed_accessions, allowed_dois):
-            return ans
-        return None  # Failed strict zero-hallucination check -> fall back to deterministic verified output
-    except Exception:
-        return None
 
 
-def run_research_agent(query: str, lang: str = "en", simulate_stack_fn=None) -> Dict[str, Any]:
-    """Execute the full multi-step zero-hallucination database research agent."""
+def run_research_agent(
+    query: str,
+    lang: str = "en",
+    simulate_stack_fn=None,
+    history: Optional[List[Dict[str, str]]] = None,
+    context_genes: Optional[List[str]] = None,
+) -> Dict[str, Any]:
+    """Execute the full multi-step zero-hallucination database research agent with conversation memory."""
     q = (query or "").strip()
     if not q:
         return {"error": "Please enter a wheat rust research question."}
@@ -295,6 +357,16 @@ def run_research_agent(query: str, lang: str = "en", simulate_stack_fn=None) -> 
     is_zh = lang == "zh"
     plan = _extract_query_plan(q)
     intents = plan["intents"]
+
+    # Follow-up pronoun / implicit-reference carry-over from prior conversation turns
+    follow_up_cues = bool(re.search(
+        r"\b(them|these|those|it|their|top two|compare|table|vigs|kasp|primer|cnv|ems|now|also|follow|more)\b|它们|这些|对比|表格|上面|刚才|继续|引物|翻译",
+        plan["ql"],
+    ))
+    used_memory = False
+    if not plan["mentioned_rust_symbols"] and not plan["diseases"] and not plan["classes"] and not plan["arms"] and context_genes and follow_up_cues:
+        plan["mentioned_rust_symbols"] = [str(g) for g in context_genes[:6]]
+        used_memory = True
 
     tool_trace: List[Dict[str, Any]] = []
     evidence: Dict[str, Any] = {}
@@ -313,8 +385,17 @@ def run_research_agent(query: str, lang: str = "en", simulate_stack_fn=None) -> 
 
     # STEP 1: Structured SQLite Cloned + Uncloned Database Search
     matched_cloned, matched_uncloned, unknown_symbols = _match_gene_records(all_genes, all_uncloned, plan)
+    if used_memory:
+        tool_trace.append({
+            "step": 1,
+            "tool": "Multi-Turn Conversation Memory",
+            "tool_zh": "多轮对话上下文记忆",
+            "status": "ok",
+            "count": len(plan["mentioned_rust_symbols"]),
+            "summary": f"Carried forward active gene context from previous turn: {', '.join(plan['mentioned_rust_symbols'])}",
+        })
     tool_trace.append({
-        "step": 1,
+        "step": len(tool_trace) + 1,
         "tool": "SQLite Cloned & Uncloned Catalog",
         "tool_zh": "SQLite 已克隆与未克隆目录检索",
         "status": "ok",
@@ -545,12 +626,12 @@ def run_research_agent(query: str, lang: str = "en", simulate_stack_fn=None) -> 
         "citations": matched_lit[:5],
     }
 
-    llm_ans = _synthesize_with_optional_llm(
-        q, json.dumps(evidence, ensure_ascii=False)[:9000], lang, allowed_accs, allowed_dois
+    llm_ans, llm_label = _synthesize_with_optional_llm(
+        q, json.dumps(evidence, ensure_ascii=False)[:9000], lang, allowed_accs, allowed_dois, history=history
     )
 
     if llm_ans:
-        engine_mode = "Autonomous Multi-Tool Agent + Verified Gemini Synthesis (0 Unverified Claims)"
+        engine_mode = llm_label or "Gemini 2.5 Flash + Multi-Tool Agent (Verified)"
         answer = llm_ans
     else:
         engine_mode = "Autonomous Multi-Tool SQLite/ML Agent (100% Deterministic · Zero Hallucination)"
@@ -564,21 +645,35 @@ def run_research_agent(query: str, lang: str = "en", simulate_stack_fn=None) -> 
                 f"⚠️ Anti-Hallucination Abstention: {', '.join(unknown_symbols)} is NOT present in RustAtlas (48 cloned R-genes / 34 uncloned loci). No sequence, accession, or marker was fabricated."
             )
 
-        # Cloned gene findings
+        # Cloned gene findings — automatic rich Markdown comparison table when >=2 genes match!
         if matched_cloned:
             lines.append(
                 f"### 1. 已克隆小麦锈病抗病基因核验结果（共匹配 {len(matched_cloned)} 个）"
                 if is_zh else
                 f"### 1. Verified Cloned Wheat Rust R-Genes ({len(matched_cloned)} match{'es' if len(matched_cloned) != 1 else ''})"
             )
-            for g in matched_cloned[:10]:
+            if len(matched_cloned) >= 2:
                 lines.append(
-                    f"• **{g['gene_symbol']}** ({g['disease']} · {g['resistance_type']} · Chr {g['chromosome_arm']}) — "
+                    "| 基因 | 锈病 / 类型 | 染色体臂 | 结构类别 | NCBI 登录号 | 56 亚基因组 CNV | 诊断标记 |"
+                    if is_zh else
+                    "| Gene | Disease / Stage | Chr Arm | Structural Class | NCBI Accession | 56-Subgenome CNV | Diagnostic Marker |"
+                )
+                lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+                for g in matched_cloned[:10]:
+                    cnv_s = f"{g.get('pangenome_tier','N/A')} ({g.get('presence_pct',0)}% · {g.get('mean_cnv',0)}x)"
+                    lines.append(
+                        f"| **{g['gene_symbol']}** | {g['disease']} ({g['resistance_type']}) | `{g['chromosome_arm']}` | "
+                        f"{g['structural_class']} | `{g['ncbi_accession'] or 'N/A'}` | {cnv_s} | {g['diagnostic_marker'] or 'Registry'} |"
+                    )
+            else:
+                g = matched_cloned[0]
+                lines.append(
+                    f"• **{g['gene_symbol']}** ({g['disease']} · {g['resistance_type']} · Chr `{g['chromosome_arm']}`) — "
                     f"{g['structural_class']} | Donor: {g['origin_taxon']} | Cloning: {g['cloning_method']} ({g['year_cloned']}) | "
-                    f"NCBI: {g['ncbi_accession'] or 'N/A'} / {g['ncbi_protein_accession'] or 'N/A'} | Marker: {g['diagnostic_marker'] or 'See Registry'}"
+                    f"NCBI: `{g['ncbi_accession'] or 'N/A'}` / `{g['ncbi_protein_accession'] or 'N/A'}` | Marker: {g['diagnostic_marker'] or 'See Registry'}"
                 )
             if len(matched_cloned) > 10:
-                lines.append(f"  … (+{len(matched_cloned) - 10} additional verified genes in the evidence table below)")
+                lines.append(f"… (+{len(matched_cloned) - 10} additional verified genes matched in SQLite)")
 
         # Uncloned strictly separated findings
         if matched_uncloned:

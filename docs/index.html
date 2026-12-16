@@ -1456,8 +1456,9 @@
               </div>
             </div>
             <div class="flex-row" style="gap:0.5rem;">
-              <input id="ai-copilot-input" class="input" style="flex:1;" placeholder="Ask the Research Agent (e.g., Find all WTK genes + CNV / Give sequence of Lr28 & Lr999 / 检索全部抗叶锈基因)..." onkeydown="if(event.key==='Enter') runAiCopilot();" />
+              <input id="ai-copilot-input" class="input" style="flex:1;" placeholder="Ask the Research Agent (e.g., Find all WTK genes + CNV / follow up: 'now compare their EMS & VIGS')..." onkeydown="if(event.key==='Enter') runAiCopilot();" />
               <button class="btn btn-primary" onclick="runAiCopilot()">Run AI Agent</button>
+              <button class="btn btn-outline" onclick="clearAgentChat()" title="Clear conversation memory">New Chat</button>
             </div>
           </div>
         </div>
