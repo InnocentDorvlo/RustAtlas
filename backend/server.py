@@ -65,6 +65,7 @@ from backend.ai_omics_suite import (
     build_jsonld_dataset,
     build_ontology_catalog,
 )
+from backend.ai_agent import run_research_agent
 from phytopath.rgene_hunt import scan_immune_receptors
 from phytopath.effectorscope import profile_effectors
 from phytopath.durablestack.marker_designer import design_diagnostic_markers
@@ -772,10 +773,10 @@ class RustAtlasHandler(BaseHTTPRequestHandler):
                 if not isinstance(cands, list) or not cands:
                     return self._send_json({"error": "Provide a non-empty 'candidates' list."}, status=400)
                 return self._send_json(score_candidates(cands))
-            if parsed.path == "/api/ai/copilot":
+            if parsed.path in ("/api/ai/copilot", "/api/ai/agent"):
                 q = str(payload.get("query", "")).strip()
                 lang = str(payload.get("lang", "en")).strip()
-                return self._send_json(answer_copilot_query(q, lang=lang))
+                return self._send_json(run_research_agent(q, lang=lang, simulate_stack_fn=api_simulate_stack))
             if parsed.path == "/api/submissions":
                 sym = str(payload.get("symbol", "")).strip()
                 if not sym:

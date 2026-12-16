@@ -45,7 +45,7 @@
     'tools/proteinsearch': ['NCBI 与 UniProt 检索', ''],
     'ai/prioritize': ['基因排序 (RF + NN)', ''],
     'ai/network': ['寄主–病原互作网络', ''],
-    'ai/copilot': ['RustAtlas AI 智能助手', ''],
+    'ai/copilot': ['RustAtlas AI 智能代理', ''],
 
     'breeding/registry': ['分子标记登记库', 'KASP / STS / SSR / CAPS 标记及 TSV 导出'],
     'breeding/pyramid': ['基因聚合与持久抗性', '冲突诊断与 20 季双核协同进化模拟'],
@@ -133,8 +133,8 @@
       sub: '交互式四层网络关联锈菌生理小种、Avr 效应子、已克隆小麦 R 基因及 GO/PO 免疫通路，实时计算节点度中心性。',
     },
     'ai/copilot': {
-      title: 'RustAtlas AI 智能助手（零幻觉 RAG 与工具路由）',
-      sub: '严格锚定 48 个已克隆基因、34 个未克隆位点、62 篇 CrossRef 文献与实验工具，支持中英双语精准检索。',
+      title: 'RustAtlas 自主数据库科研 AI 代理（多工具 · 零幻觉）',
+      sub: '逐步调用 SQLite 核验基因库、56 亚基因组 CNV、RF+NN 排序模型、PhytoPathKit 20 季模拟与 62 篇文献，输出完整可溯源工具轨迹。',
     },
     'breeding/registry': {
       title: '已验证诊断分子标记登记库',
@@ -679,7 +679,10 @@
     'Stripe Rust (Pst)': '条锈病 (Pst)',
     'RustAtlas AI Copilot (Database-Grounded RAG & Tool Assistant)': 'RustAtlas AI 智能助手（基于核验数据库的 RAG 与工具助手）',
     'Strictly grounded in your 48 verified cloned R-genes, 34 uncloned loci, 62 CrossRef publications, GO/PO ontology, and live tools — zero hallucinated accessions. Ask in English or 中文.': '严格基于 48 个已核验克隆 R 基因、34 个未克隆位点、62 篇 CrossRef 文献、GO/PO 本体及实时分析工具——零登录号幻觉，支持中英双语提问。',
-    'Ask AI': '提问 AI',
+    'RustAtlas Autonomous Database AI Agent (Multi-Tool · Zero Hallucination)': 'RustAtlas 自主数据库科研 AI 代理（多工具 · 零幻觉）',
+    'Searches your verified SQLite genes (48), uncloned loci (34), 56-subgenome CNV, EMS/PDB records, RF+NN models, 62 CrossRef papers & live NCBI step-by-step with a transparent Tool Trace and strict anti-hallucination verification.': '逐步检索 48 个核验克隆基因、34 个未克隆位点、56 亚基因组 CNV、EMS/PDB 结构、RF+NN 模型、62 篇 CrossRef 文献与实时 NCBI，展示透明工具轨迹并严格零幻觉核验。',
+    'Verified Tool-Use Agent': '多工具零幻觉核验',
+    'Run AI Agent': '运行 AI 代理',
     'GO & PO Ontological Standardization (Stage 2)': 'GO 与 PO 本体标准化注释（第二阶段）',
     'MIAME / MSI Multi-Omics Metadata QC Validator': 'MIAME / MSI 多组学元数据质控核验器',
     'Run Stage 2 QC Audit': '运行第二阶段 QC 审核',

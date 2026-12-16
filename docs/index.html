@@ -70,7 +70,7 @@
           <div class="nav-dropdown"><div class="nav-dropdown-inner">
             <button class="dropdown-item active" data-group="ai" data-sub="prioritize" onclick="navigateTo('ai','prioritize')"><span>Gene Prioritizer (RF + NN)</span></button>
             <button class="dropdown-item" data-group="ai" data-sub="network" onclick="navigateTo('ai','network')"><span>Host–Pathogen Network</span></button>
-            <button class="dropdown-item" data-group="ai" data-sub="copilot" onclick="navigateTo('ai','copilot')"><span>RustAtlas AI Copilot</span></button>
+            <button class="dropdown-item" data-group="ai" data-sub="copilot" onclick="navigateTo('ai','copilot')"><span>RustAtlas AI Agent</span></button>
           </div></div>
         </div>
 
@@ -1432,32 +1432,32 @@
           </div>
         </div>
 
-        <!-- AI: Grounded RustAtlas AI Copilot (EN & 中文) -->
+        <!-- AI: Autonomous Zero-Hallucination Database Research Agent (EN & 中文) -->
         <div id="ai-copilot" class="sub-panel hidden">
           <div class="card">
             <div class="card-header">
               <div>
-                <h3 class="card-title">RustAtlas AI Copilot (Database-Grounded RAG &amp; Tool Assistant)</h3>
-                <p class="small muted" style="margin:0.15rem 0 0;">Strictly grounded in your 48 verified cloned <span class="italic">R</span>-genes, 34 uncloned loci, 62 CrossRef publications, GO/PO ontology, and live tools — zero hallucinated accessions. Ask in English or 中文.</p>
+                <h3 class="card-title">RustAtlas Autonomous Database AI Agent (Multi-Tool · Zero Hallucination)</h3>
+                <p class="small muted" style="margin:0.15rem 0 0;">Searches your verified SQLite genes (48), uncloned loci (34), 56-subgenome CNV, EMS/PDB records, RF+NN models, 62 CrossRef papers &amp; live NCBI step-by-step with a transparent Tool Trace and strict anti-hallucination verification.</p>
               </div>
-              <span class="badge badge-teal">Zero-Hallucination RAG</span>
+              <span class="badge badge-teal">Verified Tool-Use Agent</span>
             </div>
             <div class="flex-row mb-2" style="gap:0.35rem;flex-wrap:wrap;">
-              <button class="tag-pill" onclick="setCopilotPrompt('How was YrNAM cloned via STAM/MutIsoSeq?')">YrNAM STAM cloning</button>
-              <button class="tag-pill" onclick="setCopilotPrompt('Recommend a durable 3-rust gene pyramid avoiding 2BS conflict')">3-Rust Durable Pyramid</button>
-              <button class="tag-pill" onclick="setCopilotPrompt('Cloning strategy and markers for uncloned Lr28 on 4AL')">Uncloned Lr28 (4AL)</button>
-              <button class="tag-pill" onclick="setCopilotPrompt('Compare Lr34 and Lr67 APR mechanisms and GO terms')">Lr34 vs Lr67 APR</button>
-              <button class="tag-pill" onclick="setCopilotPrompt('Design BSMV-VIGS and KASP primers for Lr47')">Lr47 VIGS &amp; KASP</button>
-              <button class="tag-pill" onclick="setCopilotPrompt('请总结 Sr35 与 AvrSr35 抗病小体 PDB 7XE0 互作机制')">中文：Sr35 抗病小体</button>
+              <button class="tag-pill" onclick="setCopilotPrompt('Find all cloned WTK tandem kinase genes, their chromosome arms, CNV tiers, and diagnostic markers')">All WTK Genes + CNV</button>
+              <button class="tag-pill" onclick="setCopilotPrompt('Compare all cloned leaf rust genes on chromosome B and show their verified sequences and GO terms')">Leaf Rust Genes on B Subgenome</button>
+              <button class="tag-pill" onclick="setCopilotPrompt('Recommend a durable 3-rust gene pyramid avoiding 2BS Yr27/Lr13 conflict and simulate 20 seasons')">Simulate 3-Rust Durable Pyramid</button>
+              <button class="tag-pill" onclick="setCopilotPrompt('How was YrNAM cloned via STAM/MutIsoSeq? Run MODP ML prioritization and cite papers')">YrNAM STAM + ML Score</button>
+              <button class="tag-pill" onclick="setCopilotPrompt('Give me the cloned DNA sequence of Lr28 and Lr999')">Test Zero-Hallucination (Lr28 + Lr999)</button>
+              <button class="tag-pill" onclick="setCopilotPrompt('请检索所有抗条锈病的 WTK 与 NAM 基因，列出染色体臂、56亚基因组 CNV 及推荐文献')">中文：条锈 WTK/NAM + CNV</button>
             </div>
             <div id="ai-copilot-feed" class="ai-chat-feed mb-2">
               <div class="ai-chat-bot">
-                <strong>RustAtlas AI Copilot:</strong> Ask me any question about cloned wheat rust resistance genes (<span class="italic">Lr/Sr/Yr</span>), uncloned loci, EMS/MODP cloning strategies, durable gene pyramiding, or VIGS/KASP marker design — in English or 中文!
+                <strong>RustAtlas AI Agent:</strong> Ask any multi-step question in English or 中文! I will query your verified databases step-by-step, show every tool call in my <strong>Evidence Trace</strong>, run real ML/pyramiding models when needed, and refuse to invent data if a gene is uncloned or absent.
               </div>
             </div>
             <div class="flex-row" style="gap:0.5rem;">
-              <input id="ai-copilot-input" class="input" style="flex:1;" placeholder="Ask RustAtlas AI in English or 中文 (e.g., How was YrNAM cloned? / Lr28 推荐克隆策略)..." onkeydown="if(event.key==='Enter') runAiCopilot();" />
-              <button class="btn btn-primary" onclick="runAiCopilot()">Ask AI</button>
+              <input id="ai-copilot-input" class="input" style="flex:1;" placeholder="Ask the Research Agent (e.g., Find all WTK genes + CNV / Give sequence of Lr28 & Lr999 / 检索全部抗叶锈基因)..." onkeydown="if(event.key==='Enter') runAiCopilot();" />
+              <button class="btn btn-primary" onclick="runAiCopilot()">Run AI Agent</button>
             </div>
           </div>
         </div>

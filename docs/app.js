@@ -362,8 +362,8 @@ const PAGE_META = window.PAGE_META = {
     sub: 'Interactive 4-layer network linking rust pathogens, cognate Avr effectors, cloned wheat R-genes, and GO/PO pathways with live hub centrality.',
   },
   'ai/copilot': {
-    title: 'RustAtlas AI Copilot (Grounded RAG & Tool Assistant)',
-    sub: 'Zero-hallucination bilingual (EN / 中文) wheat rust assistant strictly grounded in 48 cloned genes, 34 uncloned loci, 62 CrossRef papers & live tools.',
+    title: 'RustAtlas Autonomous Database AI Agent (Zero Hallucination)',
+    sub: 'Step-by-step multi-tool agent querying SQLite R-genes, uncloned loci, 56-subgenome CNV, RF+NN models, PhytoPathKit simulations & 62 CrossRef papers with strict evidence auditing.',
   },
   'breeding/registry': {
     title: 'Validated Diagnostic Marker Registry',
